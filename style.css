@@ -5525,40 +5525,57 @@ body.dk .pw-split > .pw-head-photo { background: none; }
 }
 
 /* ==========================================================================
-   BUDAYA v33 — HERO: foto berbingkai di kolom kanan (gaya Pariwisata)
+   BUDAYA v34 — HERO: foto besar menempel ke tepi kanan, pudar halus ke kiri
    Hanya mengubah latar/foto hero halaman Budaya. Navbar, teks, dan strip
    daftar topik tidak diubah. Foto tetap dari variabel --bx-photo di <head>.
-   - Desktop / tablet landscape : teks kiri, foto kanan, tanpa gradasi
-   - Tablet potret & HP          : teks di atas, foto selebar layar di bawahnya
+   - Desktop / tablet landscape : teks kiri, foto besar kanan + kilau emas
+   - Tablet potret & HP          : teks di atas, foto selebar layar menyatu
+                                   ke atas (pudar) di bawah teks
    ========================================================================== */
 body.dk[data-page="budaya.html"] .bx-hero {
-  --bx-w: min(1280px, calc(100% - 2 * var(--gutter)));   /* lebar .wrap hero */
   justify-content: center;
   min-height: max(36rem, 90vh);
   padding: var(--nav-h, 88px) 0 0;
 }
-/* foto: kotak 3:2 di kanan, rasio asli (tidak dipotong), tanpa mask */
+
+/* foto: kolom kanan setinggi hero, pudar di kiri / atas / bawah */
 body.dk[data-page="budaya.html"] .bx-hero::before {
   content: ""; position: absolute; z-index: -1;
-  left: auto; bottom: auto; min-width: 0;
-  right: calc((100% - var(--bx-w)) / 2);
-  width: calc(var(--bx-w) * .52);
-  aspect-ratio: 3 / 2;
-  top: calc(var(--nav-h, 88px) / 2 + 50%);
-  transform: translateY(-50%);
-  background: var(--bx-photo) center / cover no-repeat;
-  -webkit-mask-image: none; mask-image: none;
+  top: var(--nav-h, 88px); bottom: 0; right: 0; left: auto;
+  width: 62%; min-width: 0; aspect-ratio: auto; transform: none;
+  background: var(--bx-photo) center center / cover no-repeat;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0, rgba(0,0,0,.5) 14%, #000 38%),
+    linear-gradient(180deg, transparent 0, #000 8%, #000 90%, transparent 100%);
+          mask-image:
+    linear-gradient(90deg, transparent 0, rgba(0,0,0,.5) 14%, #000 38%),
+    linear-gradient(180deg, transparent 0, #000 8%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
   border: 0; border-radius: 0; opacity: 1;
+  transform-origin: 70% 50%;
+  animation: bx-photo-in 1.6s cubic-bezier(.2, .7, .2, 1) both;
 }
-/* gradasi gelap yang sebelumnya menimpa foto: dihapus */
-body.dk[data-page="budaya.html"] .bx-hero::after { content: none; display: none; }
+/* kilau emas hangat di belakang foto (menggantikan gradasi gelap lama) */
+body.dk[data-page="budaya.html"] .bx-hero::after {
+  content: ""; display: block; position: absolute; z-index: -2; inset: 0;
+  width: auto; pointer-events: none; opacity: 1;
+  -webkit-mask-image: none; mask-image: none;
+  background: radial-gradient(58% 72% at 74% 52%, rgba(214, 163, 72, .20), rgba(214, 163, 72, 0) 70%);
+}
+@keyframes bx-photo-in {
+  from { opacity: 0; transform: scale(1.06); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.dk[data-page="budaya.html"] .bx-hero::before { animation: none; }
+}
 
 /* teks mengisi kolom kiri */
-body.dk[data-page="budaya.html"] .bx-hero-text { max-width: calc(var(--bx-w) * .44); }
-body.dk[data-page="budaya.html"] .bx-hero h1 { font-size: clamp(3rem, 4.8vw, 5rem); line-height: 1; }
+body.dk[data-page="budaya.html"] .bx-hero-text { max-width: min(50rem, 46%); }
+body.dk[data-page="budaya.html"] .bx-hero h1 { font-size: clamp(3rem, 5vw, 5.2rem); line-height: 1; }
 body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { max-width: min(31rem, 100%); }
 
-/* ---------- Tablet potret & HP: teks di atas, foto di bawah ---------- */
+/* ---------- Tablet potret & HP: teks di atas, foto menyatu di bawahnya ---------- */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   body.dk[data-page="budaya.html"] .bx-hero {
     justify-content: flex-start; min-height: 0;
@@ -5566,9 +5583,14 @@ body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { max-width: min(31
   }
   body.dk[data-page="budaya.html"] .bx-hero > .wrap { order: 1; }
   body.dk[data-page="budaya.html"] .bx-hero::before {
-    order: 2; position: static; transform: none;
-    align-self: stretch; width: 100%; margin-top: 2rem;
+    order: 2; position: static; z-index: auto;
+    align-self: stretch; width: 100%; aspect-ratio: 3 / 2; margin-top: -.75rem;
+    transform-origin: 50% 50%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.6) 14%, #000 34%);
+            mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.6) 14%, #000 34%);
+    -webkit-mask-composite: source-over; mask-composite: add;
   }
+  body.dk[data-page="budaya.html"] .bx-hero::after { display: none; }
   body.dk[data-page="budaya.html"] .bx-hero-text { max-width: 40rem; }
   body.dk[data-page="budaya.html"] .bx-hero h1 { font-size: clamp(2.9rem, 13vw, 5rem); }
   body.dk[data-page="budaya.html"] .bx-hero .bx-eyebrow { margin-bottom: 1.1rem; }

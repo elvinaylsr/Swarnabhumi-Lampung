@@ -913,3 +913,65 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
     if (e.key === "Escape" && side && d && !d.hidden && c && side.contains(document.activeElement)) c.click();
   });
 })();
+/* =========================================================
+   ANIMASI SCROLL SEMUA ELEMEN
+   Melengkapi .reveal, kartu Pariwisata, dan judul h1 yang sudah beranimasi.
+   Muncul sekali saja. Untuk mematikan bagian ini, hapus blok ini.
+   ========================================================= */
+(function () {
+  "use strict";
+  if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // Mau ubah gaya? Edit angka di sini (durasi & jeda dalam milidetik)
+  var DURASI = 700, JEDA = 90;
+  var GAYA = {
+    naik: [{ opacity: 0, translate: "0 28px" }, { opacity: 1, translate: "0 0" }],
+    zoom: [{ opacity: 0, scale: "0.9" }, { opacity: 1, scale: "1" }],
+    pop:  [{ opacity: 0, scale: "0.7" }, { opacity: 1, scale: "1.05", offset: 0.7 }, { opacity: 1, scale: "1" }]
+  };
+  var TARGET = {
+    pop: ".btn, .pw-chip, .ab-jump a",
+    zoom: "main img",
+    naik: [
+      "main h2", "main h3", ".bx-card", ".bx-index li", ".bx-hero-text > p",
+      ".bx-sec header p", ".bx-facts > div", ".bx-compare dl > div", ".bx-common", ".bx-pair figure > p",
+      ".ab-id-list li", ".ab-compass article", ".highlights > div",
+      ".admin-hint", ".region-picker", ".map-note", ".pw-intro-copy > p", ".pw-end",
+      ".foot-bar > p", ".site-foot-in > p"
+    ].join(",")
+  };
+  // tidak disentuh: sudah punya animasi sendiri
+  var LEWATI = ".pw-card, .region-drawer, .siger-visual, .bd-lightbox, [data-anim='off']";
+
+  var style = document.createElement("style");
+  style.textContent = "@media screen{.sb-hide{opacity:0!important}}";
+  document.head.appendChild(style);
+
+  var io = new IntersectionObserver(function (entries) {
+    var urutan = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      io.unobserve(el);
+      el.classList.remove("sb-hide");
+      el.animate(GAYA[el.sbGaya], {
+        duration: DURASI,
+        delay: Math.min(urutan++, 6) * JEDA,
+        easing: "cubic-bezier(.22,1,.36,1)",
+        fill: "backwards"
+      });
+    });
+  }, { threshold: 0.08 });
+
+  Object.keys(TARGET).forEach(function (gaya) {
+    Array.prototype.forEach.call(document.querySelectorAll(TARGET[gaya]), function (el) {
+      if (el.sbGaya || el.classList.contains("reveal") || el.closest(LEWATI)) return;
+      var kartu = el.closest(".bx-card");
+      if (kartu && kartu !== el) return;
+      el.sbGaya = gaya;
+      el.classList.add("sb-hide");
+      io.observe(el);
+    });
+  });
+})();

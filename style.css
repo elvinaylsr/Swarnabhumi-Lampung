@@ -5523,3 +5523,57 @@ body.dk .pw-split > .pw-head-photo { background: none; }
   body.dk .pw-split > .pw-filter { flex-wrap: nowrap; gap: .3rem; padding-inline: .5rem; }
   body.dk .pw-split .pw-chip { padding: .7rem .5rem; font-size: clamp(.64rem, 2.9vw, .74rem); white-space: nowrap; }
 }
+
+/* ==========================================================================
+   BUDAYA v33 — HERO: foto berbingkai di kolom kanan (gaya Pariwisata)
+   Hanya mengubah latar/foto hero halaman Budaya. Navbar, teks, dan strip
+   daftar topik tidak diubah. Foto tetap dari variabel --bx-photo di <head>.
+   - Desktop / tablet landscape : teks kiri, foto kanan, tanpa gradasi
+   - Tablet potret & HP          : teks di atas, foto selebar layar di bawahnya
+   ========================================================================== */
+body.dk[data-page="budaya.html"] .bx-hero {
+  --bx-w: min(1280px, calc(100% - 2 * var(--gutter)));   /* lebar .wrap hero */
+  justify-content: center;
+  min-height: max(36rem, 90vh);
+  padding: var(--nav-h, 88px) 0 0;
+}
+/* foto: kotak 3:2 di kanan, rasio asli (tidak dipotong), tanpa mask */
+body.dk[data-page="budaya.html"] .bx-hero::before {
+  content: ""; position: absolute; z-index: -1;
+  left: auto; bottom: auto; min-width: 0;
+  right: calc((100% - var(--bx-w)) / 2);
+  width: calc(var(--bx-w) * .52);
+  aspect-ratio: 3 / 2;
+  top: calc(var(--nav-h, 88px) / 2 + 50%);
+  transform: translateY(-50%);
+  background: var(--bx-photo) center / cover no-repeat;
+  -webkit-mask-image: none; mask-image: none;
+  border: 0; border-radius: 0; opacity: 1;
+}
+/* gradasi gelap yang sebelumnya menimpa foto: dihapus */
+body.dk[data-page="budaya.html"] .bx-hero::after { content: none; display: none; }
+
+/* teks mengisi kolom kiri */
+body.dk[data-page="budaya.html"] .bx-hero-text { max-width: calc(var(--bx-w) * .44); }
+body.dk[data-page="budaya.html"] .bx-hero h1 { font-size: clamp(3rem, 4.8vw, 5rem); line-height: 1; }
+body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { max-width: min(31rem, 100%); }
+
+/* ---------- Tablet potret & HP: teks di atas, foto di bawah ---------- */
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  body.dk[data-page="budaya.html"] .bx-hero {
+    justify-content: flex-start; min-height: 0;
+    padding: calc(var(--nav-h, 76px) + 1.75rem) 0 0;
+  }
+  body.dk[data-page="budaya.html"] .bx-hero > .wrap { order: 1; }
+  body.dk[data-page="budaya.html"] .bx-hero::before {
+    order: 2; position: static; transform: none;
+    align-self: stretch; width: 100%; margin-top: 2rem;
+  }
+  body.dk[data-page="budaya.html"] .bx-hero-text { max-width: 40rem; }
+  body.dk[data-page="budaya.html"] .bx-hero h1 { font-size: clamp(2.9rem, 13vw, 5rem); }
+  body.dk[data-page="budaya.html"] .bx-hero .bx-eyebrow { margin-bottom: 1.1rem; }
+  body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { margin-top: 1.25rem; padding-top: 1.1rem; }
+}
+@media (max-width: 480px) {
+  body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { font-size: .95rem; line-height: 1.7; }
+}

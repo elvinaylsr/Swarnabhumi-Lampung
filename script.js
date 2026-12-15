@@ -977,48 +977,119 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
 })();
 
 /* ==========================================================================
-   PAGE TRANSITION — Soft Fade (gaya di style.css, bagian "PAGE TRANSITION")
-   Berlaku untuk tautan antarhalaman internal. Kecualikan tautan dengan atribut data-no-transition.
+   PAGE TRANSITION — "Gerbang Siger"
+   Tirai gelap dengan tepi bergerigi bermotif mahkota Siger naik menutup layar,
+   dengan garis emas tipis di tepinya. Di tengah tampil logo dan nama halaman
+   tujuan. Di halaman tujuan tirai terangkat ke atas. Gaya disuntik lewat JS,
+   jadi tidak perlu mengubah style.css. Kecualikan tautan dengan data-no-transition.
+   Ubah warna di objek C, kecepatan di objek T (milidetik).
    ========================================================================== */
 (function () {
-  var KEY = "sbPT", root = document.documentElement;
-  var store = {
-    get: function () { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } },
-    set: function () { try { sessionStorage.setItem(KEY, "1"); } catch (e) {} },
-    clear: function () { try { sessionStorage.removeItem(KEY); } catch (e) {} }
-  };
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || !document.body) { store.clear(); root.classList.remove("pt-enter"); return; }
+  "use strict";
+  var KEY = "sbPT", LKEY = "sbPTlabel", root = document.documentElement;
+  var C = { ink: "#1F1812", gold: "#E3C58A", text: "#F6EBD3" };
+  var T = { masuk: 820, tahan: 500 };
 
+  var store = {
+    get: function (k) { try { return sessionStorage.getItem(k || KEY); } catch (e) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem(k || KEY, v || "1"); } catch (e) {} },
+    clear: function (k) { try { sessionStorage.removeItem(k || KEY); } catch (e) {} }
+  };
+  var lepas = function () { root.classList.remove("pt-enter", "pt-reveal"); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !document.body) { store.clear(); store.clear(LKEY); lepas(); return; }
+
+  /* ---------- gaya ---------- */
+  var gigi = function (warna) {
+    return 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'48\' height=\'24\' viewBox=\'0 0 48 24\'%3E%3Cpath d=\'M0 24 24 0 48 24z\' fill=\'' + warna.replace("#", "%23") + '\'/%3E%3C/svg%3E")';
+  };
+  var EASE = "cubic-bezier(.76,0,.2,1)";
+  var css = document.createElement("style");
+  css.textContent =
+    ".sbx{position:fixed;inset:0;z-index:2147483000;pointer-events:none;visibility:hidden;overflow:hidden}" +
+    ".sbx.is-on{visibility:visible;pointer-events:all}" +
+    ".sbx-p{position:absolute;inset:0;transform:translate3d(0,calc(100% + 24px),0);will-change:transform}" +
+    ".sbx-p::before,.sbx-p::after{content:'';position:absolute;left:0;right:0;height:24px;background-repeat:repeat-x;background-position:center}" +
+    ".sbx-p::before{top:-23px}" +
+    ".sbx-p::after{bottom:-23px;transform:scaleY(-1)}" +
+    ".sbx-g{background:" + C.gold + "}" +
+    ".sbx-g::before,.sbx-g::after{background-image:" + gigi(C.gold) + "}" +
+    ".sbx-k{background:" + C.ink + "}" +
+    ".sbx-k::before,.sbx-k::after{background-image:" + gigi(C.ink) + "}" +
+    ".sbx.is-in .sbx-p{transform:translate3d(0,0,0);transition:transform .64s " + EASE + "}" +
+    ".sbx.is-in .sbx-k{transition-delay:.11s}" +
+    ".sbx.is-hold .sbx-p{transform:none;transition:none}" +
+    ".sbx.is-out .sbx-p{transform:translate3d(0,calc(-100% - 24px),0);transition:transform .72s " + EASE + "}" +
+    ".sbx.is-out .sbx-g{transition-delay:.11s}" +
+    ".sbx-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:" + C.text + ";opacity:0}" +
+    ".sbx.is-in .sbx-c{opacity:1;transition:opacity .4s ease .36s}" +
+    ".sbx.is-hold .sbx-c{opacity:1}" +
+    ".sbx.is-out .sbx-c{opacity:0;transition:opacity .22s ease}" +
+    ".sbx-i{height:56px;width:auto;display:block}" +
+    ".sbx-t{margin:0;font-size:clamp(1.7rem,4.6vw,2.8rem);line-height:1.1;font-weight:600;letter-spacing:.01em}" +
+    ".sbx-l{display:block;width:132px;height:2px;margin-top:6px;background:" + C.gold + ";transform-origin:left center;transform:scaleX(0)}" +
+    ".sbx.is-in .sbx-l{animation:sbxLine .85s " + EASE + " .3s both}" +
+    ".sbx.is-hold .sbx-l{animation:sbxLine .8s " + EASE + " both}" +
+    "@keyframes sbxLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}";
+  document.head.appendChild(css);
+
+  /* ---------- lapisan ---------- */
+  var brand = document.querySelector("#navbar .brand");
+  var base = brand ? (brand.getAttribute("href") || "").replace(/index\.html.*$/i, "") : "";
+  var judul = document.querySelector("h1, h2");
   var ov = document.createElement("div");
-  ov.className = "pt";
+  ov.className = "sbx";
   ov.setAttribute("aria-hidden", "true");
+  if (judul) ov.style.fontFamily = getComputedStyle(judul).fontFamily;
+  ov.innerHTML =
+    '<div class="sbx-p sbx-g"></div><div class="sbx-p sbx-k"></div>' +
+    '<div class="sbx-c"><img class="sbx-i" alt="" height="56" src="' + base + 'asset/logo.png"><p class="sbx-t"></p><span class="sbx-l"></span></div>';
+  var logo = ov.querySelector(".sbx-i"), tt = ov.querySelector(".sbx-t");
+  logo.addEventListener("error", function () { logo.remove(); });
+  var setLabel = function (s) { tt.textContent = s || "Swarnabhumi Lampung"; };
+  setLabel("");
   root.appendChild(ov);
 
   var busy = false, timer = 0;
   var norm = function (p) { return p.replace(/index\.html$/i, ""); };
+  var labelOf = function (a) {
+    if (a.closest(".brand")) return "Beranda";
+    var t = (a.getAttribute("aria-label") || a.textContent || "").replace(/\s+/g, " ").replace(/[\u2192\u203a\u00bb>]+\s*$/, "").trim();
+    return t && t.length <= 32 ? t : "Swarnabhumi Lampung";
+  };
 
-  function reveal() {
-    if (!ov.classList.contains("pt-hold")) return;
-    ov.className = "pt pt-out";
-    root.classList.remove("pt-enter");
-    root.classList.add("pt-reveal");
-    setTimeout(function () { ov.className = "pt"; root.classList.remove("pt-reveal"); }, 800);
+  /* ---------- tiba di halaman baru: tirai terangkat ---------- */
+  var tuntas = false;
+  function angkat() {
+    if (tuntas) return;
+    tuntas = true;
+    var t0 = angkat.t0, tunggu = Math.max(0, T.tahan - (Date.now() - t0));
+    setTimeout(function () {
+      ov.classList.remove("is-hold");
+      ov.classList.add("is-out");
+      root.classList.add("pt-reveal");
+      setTimeout(function () { ov.className = "sbx"; root.classList.remove("pt-reveal"); }, 1100);
+    }, tunggu);
   }
-
   if (store.get()) {
     store.clear();
-    ov.className = "pt pt-hold";
-    var go = function () { setTimeout(reveal, 60); };
-    if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
-    setTimeout(reveal, 3000); // pengaman bila "load" lambat
-  } else root.classList.remove("pt-enter");
+    setLabel(store.get(LKEY));
+    store.clear(LKEY);
+    ov.className = "sbx is-on is-hold";
+    lepas();                       // tirai sudah menutup, aman membuka halaman di baliknya
+    root.classList.remove("pt-reveal");
+    angkat.t0 = Date.now();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", angkat, { once: true });
+    else angkat();
+    setTimeout(angkat, 2500);      // pengaman
+  } else lepas();
 
-  // Tombol Back/Forward (bfcache): pastikan lapisan tidak menggantung
+  /* Tombol Back/Forward (bfcache): pastikan tirai tidak menggantung */
   addEventListener("pageshow", function (e) {
-    if (e.persisted) { clearTimeout(timer); store.clear(); ov.className = "pt"; root.classList.remove("pt-enter", "pt-reveal"); busy = false; }
+    if (e.persisted) { clearTimeout(timer); store.clear(); ov.className = "sbx"; lepas(); busy = false; }
   });
 
+  /* ---------- klik tautan: tirai naik menutup, lalu pindah halaman ---------- */
   document.addEventListener("click", function (e) {
     if (busy || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest("a[href]");
@@ -1032,9 +1103,14 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
 
     e.preventDefault();
     busy = true;
+    var label = labelOf(a);
     store.set();
-    ov.className = "pt pt-in";
+    store.set(LKEY, label);
+    setLabel(label);
+    ov.className = "sbx is-on";
+    void ov.offsetWidth;           // paksa reflow agar animasi mulai dari bawah layar
+    ov.classList.add("is-in");
     var dest = u.href;
-    timer = setTimeout(function () { location.assign(dest); }, 300);
+    timer = setTimeout(function () { location.assign(dest); }, T.masuk);
   });
 })();

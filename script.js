@@ -975,3 +975,80 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
     });
   });
 })();
+
+/* ==========================================================================
+   PAGE TRANSITION — Gold Curtain Wipe (gaya di style.css, bagian "PAGE TRANSITION")
+   Berlaku untuk semua tautan antarhalaman internal. Tautan bisa dikecualikan dengan atribut data-no-transition.
+   ========================================================================== */
+(function () {
+  var KEY = "sbPT", root = document.documentElement;
+  var store = {
+    get: function () { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } },
+    set: function (v) { try { sessionStorage.setItem(KEY, v); } catch (e) {} },
+    clear: function () { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+  };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !document.body) { store.clear(); root.classList.remove("pt-enter"); return; }
+
+  var brand = document.querySelector("#navbar .brand");
+  var base = brand ? (brand.getAttribute("href") || "").replace(/index\.html.*$/i, "") : "";
+  var ov = document.createElement("div");
+  ov.className = "pt";
+  ov.setAttribute("aria-hidden", "true");
+  ov.innerHTML = '<div class="pt-p pt-gold"></div><div class="pt-p pt-ivory"><img class="pt-logo" alt="" src="' + base + 'asset/logo.png"><span class="pt-line"></span><span class="pt-label"></span></div>';
+  var logo = ov.querySelector(".pt-logo"), label = ov.querySelector(".pt-label");
+  logo.addEventListener("error", function () { logo.remove(); });
+  root.appendChild(ov); // di luar <body> supaya tetap tampil saat body disembunyikan
+
+  var busy = false;
+  var norm = function (p) { return p.replace(/index\.html$/i, ""); };
+
+  function reveal() {
+    if (!ov.classList.contains("pt-hold")) return;
+    ov.className = "pt pt-out";
+    root.classList.remove("pt-enter");
+    root.classList.add("pt-reveal");
+    setTimeout(function () { ov.className = "pt"; root.classList.remove("pt-reveal"); }, 1600);
+  }
+
+  var arrived = store.get();
+  if (arrived) {
+    store.clear();
+    label.textContent = arrived;
+    ov.className = "pt pt-hold";
+    var go = function () { setTimeout(reveal, 250); };
+    if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
+    setTimeout(reveal, 3500); // pengaman bila "load" lambat
+  } else root.classList.remove("pt-enter");
+
+  // Tombol Back/Forward (bfcache): pastikan tirai tidak menggantung
+  addEventListener("pageshow", function (e) {
+    if (e.persisted) { ov.className = "pt"; root.classList.remove("pt-enter", "pt-reveal"); busy = false; }
+  });
+
+  document.addEventListener("click", function (e) {
+    if (busy || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download") || a.hasAttribute("data-no-transition")) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (_) { return; }
+    if (u.protocol !== location.protocol || u.host !== location.host) return;
+    if (norm(u.pathname) === norm(location.pathname) && u.search === location.search) return; // halaman sama / anchor
+    var f = u.pathname.split("/").pop();
+    if (/\.[a-z0-9]+$/i.test(f) && !/\.html?$/i.test(f)) return; // file non-halaman (pdf, gambar, dll.)
+
+    e.preventDefault();
+    busy = true;
+    var name = "Swarnabhumi Lampung";
+    var links = document.querySelectorAll(".nav-link");
+    for (var i = 0; i < links.length; i++) {
+      if (norm(links[i].pathname) === norm(u.pathname)) { name = links[i].textContent.trim() || name; break; }
+    }
+    store.set(name);
+    label.textContent = name;
+    var menu = document.getElementById("navMenu");
+    if (menu) menu.classList.remove("open");
+    ov.className = "pt pt-in";
+    setTimeout(function () { location.href = u.href; }, 760);
+  });
+})();

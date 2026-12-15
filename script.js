@@ -977,30 +977,25 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
 })();
 
 /* ==========================================================================
-   PAGE TRANSITION — Gold Curtain Wipe (gaya di style.css, bagian "PAGE TRANSITION")
-   Berlaku untuk semua tautan antarhalaman internal. Tautan bisa dikecualikan dengan atribut data-no-transition.
+   PAGE TRANSITION — Soft Fade (gaya di style.css, bagian "PAGE TRANSITION")
+   Berlaku untuk tautan antarhalaman internal. Kecualikan tautan dengan atribut data-no-transition.
    ========================================================================== */
 (function () {
   var KEY = "sbPT", root = document.documentElement;
   var store = {
     get: function () { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } },
-    set: function (v) { try { sessionStorage.setItem(KEY, v); } catch (e) {} },
+    set: function () { try { sessionStorage.setItem(KEY, "1"); } catch (e) {} },
     clear: function () { try { sessionStorage.removeItem(KEY); } catch (e) {} }
   };
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !document.body) { store.clear(); root.classList.remove("pt-enter"); return; }
 
-  var brand = document.querySelector("#navbar .brand");
-  var base = brand ? (brand.getAttribute("href") || "").replace(/index\.html.*$/i, "") : "";
   var ov = document.createElement("div");
   ov.className = "pt";
   ov.setAttribute("aria-hidden", "true");
-  ov.innerHTML = '<div class="pt-p pt-gold"></div><div class="pt-p pt-ivory"><img class="pt-logo" alt="" src="' + base + 'asset/logo.png"><span class="pt-line"></span><span class="pt-label"></span></div>';
-  var logo = ov.querySelector(".pt-logo"), label = ov.querySelector(".pt-label");
-  logo.addEventListener("error", function () { logo.remove(); });
-  root.appendChild(ov); // di luar <body> supaya tetap tampil saat body disembunyikan
+  root.appendChild(ov);
 
-  var busy = false;
+  var busy = false, timer = 0;
   var norm = function (p) { return p.replace(/index\.html$/i, ""); };
 
   function reveal() {
@@ -1008,22 +1003,20 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
     ov.className = "pt pt-out";
     root.classList.remove("pt-enter");
     root.classList.add("pt-reveal");
-    setTimeout(function () { ov.className = "pt"; root.classList.remove("pt-reveal"); }, 1600);
+    setTimeout(function () { ov.className = "pt"; root.classList.remove("pt-reveal"); }, 800);
   }
 
-  var arrived = store.get();
-  if (arrived) {
+  if (store.get()) {
     store.clear();
-    label.textContent = arrived;
     ov.className = "pt pt-hold";
-    var go = function () { setTimeout(reveal, 250); };
+    var go = function () { setTimeout(reveal, 60); };
     if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
-    setTimeout(reveal, 3500); // pengaman bila "load" lambat
+    setTimeout(reveal, 3000); // pengaman bila "load" lambat
   } else root.classList.remove("pt-enter");
 
-  // Tombol Back/Forward (bfcache): pastikan tirai tidak menggantung
+  // Tombol Back/Forward (bfcache): pastikan lapisan tidak menggantung
   addEventListener("pageshow", function (e) {
-    if (e.persisted) { ov.className = "pt"; root.classList.remove("pt-enter", "pt-reveal"); busy = false; }
+    if (e.persisted) { clearTimeout(timer); store.clear(); ov.className = "pt"; root.classList.remove("pt-enter", "pt-reveal"); busy = false; }
   });
 
   document.addEventListener("click", function (e) {
@@ -1039,16 +1032,9 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
 
     e.preventDefault();
     busy = true;
-    var name = "Swarnabhumi Lampung";
-    var links = document.querySelectorAll(".nav-link");
-    for (var i = 0; i < links.length; i++) {
-      if (norm(links[i].pathname) === norm(u.pathname)) { name = links[i].textContent.trim() || name; break; }
-    }
-    store.set(name);
-    label.textContent = name;
-    var menu = document.getElementById("navMenu");
-    if (menu) menu.classList.remove("open");
+    store.set();
     ov.className = "pt pt-in";
-    setTimeout(function () { location.href = u.href; }, 760);
+    var dest = u.href;
+    timer = setTimeout(function () { location.assign(dest); }, 300);
   });
 })();

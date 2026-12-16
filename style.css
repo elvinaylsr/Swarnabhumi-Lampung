@@ -5612,3 +5612,35 @@ body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { max-width: min(31
   body.dk .pw-head-photo { transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
   body.dk .pw-split > .pw-filter { position: relative; z-index: 2; }
 }
+
+
+/* ==========================================================================
+   POTENSI DAERAH — HERO (rapikan posisi teks)
+   Teks di tengah secara vertikal, sejajar dengan lebar konten halaman,
+   dan tinggi hero mengikuti layar (tidak terlalu tinggi). Desktop/tablet saja.
+   ========================================================================== */
+@media (min-width: 701px) {
+  body.dk[data-page="potensi.html"] .potensi-hero {
+    align-items: center;
+    min-height: clamp(520px, 80svh, 700px);
+  }
+  body.dk[data-page="potensi.html"] .potensi-hero-inner {
+    align-items: center;
+    width: min(1200px, calc(100% - 2 * var(--gutter)));
+    padding-top: 76px;      /* ruang navbar */
+    padding-bottom: 0;
+  }
+  body.dk[data-page="potensi.html"] .potensi-hero-copy { max-width: 600px; }
+  body.dk[data-page="potensi.html"] .potensi-hero .kicker { margin-bottom: 1.1rem; }
+  body.dk[data-page="potensi.html"] .potensi-hero h1 {
+    max-width: none;
+    font-size: clamp(3rem, 4.6vw, 4.6rem);
+    line-height: 1;
+  }
+  body.dk[data-page="potensi.html"] .potensi-hero-copy > p:last-child {
+    max-width: 480px;
+    margin-top: 1.2rem;
+  }
+  /* kartu sorotan ikut sejajar dengan teks hero */
+  body.dk[data-page="potensi.html"] .highlights { width: 100%; }
+}

@@ -932,7 +932,6 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
   };
   var TARGET = {
     pop: ".btn, .pw-chip, .ab-jump a",
-    zoom: "main img",
     naik: [
       "main h2", "main h3", ".bx-card", ".bx-index li", ".bx-hero-text > p",
       ".bx-sec header p", ".bx-facts > div", ".bx-compare dl > div", ".bx-common", ".bx-pair figure > p",

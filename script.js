@@ -974,3 +974,58 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
     });
   });
 })();
+
+/* =========================================================
+   PARALLAX GAMBAR HERO — Potensi Daerah & Pariwisata
+   Gambar bergeser lebih pelan dari isi halaman saat di-scroll (layar lebar saja).
+   Tanpa zoom. Tidak jalan bila pengguna memilih "kurangi gerakan".
+   Untuk mengatur kekuatan: ubah angka "speed" di daftar ITEMS.
+   ========================================================= */
+(function () {
+  "use strict";
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // [gambar, wadah, speed (0-1), batas geser sebagai pecahan tinggi wadah | piksel tetap]
+  var ITEMS = [
+    [".potensi-hero-image", ".potensi-hero", 0.22, { frac: 0.22 }],
+    [".pw-hero > img",      ".pw-hero",      0.20, { frac: 0.20 }],
+    [".pw-head-photo",      ".pw-head",      0.10, { px: 48 }]
+  ];
+  var wide = matchMedia("(min-width: 901px)");
+  var list = [], ticking = false;
+
+  function init() {
+    ITEMS.forEach(function (it) {
+      var img = document.querySelector(it[0]), host = document.querySelector(it[1]);
+      if (img && host) list.push({ img: img, host: host, speed: it[2], cap: it[3] });
+    });
+    if (!list.length) return;
+    update();
+    addEventListener("scroll", request, { passive: true });
+    addEventListener("resize", request, { passive: true });
+    if (wide.addEventListener) wide.addEventListener("change", request);
+  }
+
+  function request() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+
+  function update() {
+    ticking = false;
+    var on = wide.matches;
+    list.forEach(function (o) {
+      var v = 0;
+      if (on) {
+        var r = o.host.getBoundingClientRect();
+        var cap = o.cap.px != null ? o.cap.px : r.height * o.cap.frac;
+        v = Math.min(Math.max(0, -r.top) * o.speed, cap);
+      }
+      o.img.style.setProperty("--py", v.toFixed(1) + "px");
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

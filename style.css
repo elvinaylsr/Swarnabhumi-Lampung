@@ -5594,3 +5594,21 @@ body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { max-width: min(31
 @media (max-width: 480px) {
   body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { font-size: .95rem; line-height: 1.7; }
 }
+
+/* ==========================================================================
+   PARALLAX GAMBAR HERO — Potensi Daerah & Pariwisata (layar lebar saja)
+   Posisi diatur script.js lewat variabel --py. Gambar dibuat sedikit lebih tinggi
+   dari kotaknya supaya tepinya tidak terbuka saat bergeser.
+   ========================================================================== */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  body.dk[data-page="potensi.html"] .potensi-hero-image {
+    top: -22%; bottom: auto; height: 122%;
+    transform: translate3d(0, var(--py, 0px), 0); will-change: transform;
+  }
+  body.dk .pw-hero > img {
+    top: -20%; bottom: auto; height: 120%;
+    transform: translate3d(0, var(--py, 0px), 0); will-change: transform;
+  }
+  body.dk .pw-head-photo { transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+  body.dk .pw-split > .pw-filter { position: relative; z-index: 2; }
+}

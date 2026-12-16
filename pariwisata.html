@@ -85,7 +85,7 @@ body.dk .pw-split > .pw-head-photo { background: none; }
 }
 
 /* ==========================================================================
-   PARIWISATA — tombol & peta Google Maps
+   PARIWISATA — tombol Google Maps di kartu
    ========================================================================== */
 body.dk .pw-actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .9rem; }
 body.dk .pw-actions .pw-more { margin-top: 0; }
@@ -108,27 +108,11 @@ body.dk .pw-maps img { display: block; width: auto; height: 20px; }
 body.dk .pw-maps:hover, body.dk .pw-maps:focus-visible { background: rgba(37, 37, 37, .85); border-color: var(--d-gold-l, #E0CFAE); transform: translateY(-1px); }
 body.dk .pw-maps:focus-visible { outline: 2px solid var(--d-gold-l, #E0CFAE); outline-offset: 2px; }
 
-body.dk .pw-map-sec { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem); }
-body.dk .pw-map-sec h2 { display: flex; align-items: center; gap: .8rem; font-family: var(--serif); font-weight: 500; color: var(--d-ivory, #F4EDE0); font-size: clamp(1.6rem, 3vw, 2.2rem); }
-body.dk .pw-map-sec h2 img { display: block; width: auto; height: 32px; }
-body.dk .pw-map-lede { margin: .6rem 0 1.2rem; color: rgba(244, 237, 224, .8); font-family: var(--sans); }
-body.dk .pw-map-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
-body.dk .pw-map-tab {
-  padding: .6rem 1rem; border-radius: 999px; cursor: pointer;
-  border: 1px solid rgba(205, 182, 140, .45); background: transparent;
-  color: var(--d-ivory, #F4EDE0); font: 600 .8rem/1 var(--sans); transition: background .25s, color .25s;
-}
-body.dk .pw-map-tab:hover { background: rgba(205, 182, 140, .18); }
-body.dk .pw-map-tab.on { background: var(--d-gold, #C9B084); border-color: var(--d-gold, #C9B084); color: #252525; }
-body.dk .pw-map-frame { display: block; width: 100%; height: clamp(320px, 52vw, 480px); margin-top: 1.1rem; border: 1px solid rgba(205, 182, 140, .35); border-radius: 20px; background: #36322F; }
-body.dk .pw-maps--wide { margin-top: 1rem; }
 
 @media (max-width: 600px) {
   body.dk .pw-actions { flex-wrap: wrap; row-gap: .6rem; }
-  body.dk .pw-map-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; scrollbar-width: thin; }
-  body.dk .pw-map-tab { white-space: nowrap; flex: none; }
 }
-@media (prefers-reduced-motion: reduce) { body.dk .pw-maps, body.dk .pw-map-tab { transition: none; } }
+@media (prefers-reduced-motion: reduce) { body.dk .pw-maps { transition: none; } }
 </style>
 </head>
 
@@ -338,26 +322,6 @@ body.dk .pw-maps--wide { margin-top: 1rem; }
 </section>
 
 
-<section class="wrap pw-map-sec" id="peta" aria-labelledby="peta-title">
-  <h2 id="peta-title"><img src="asset/icon-maps.png" alt="" width="22" height="32"> Peta Destinasi</h2>
-  <p class="pw-map-lede">Pilih destinasi untuk melihat lokasinya di peta.</p>
-  <div class="pw-map-tabs" role="group" aria-label="Pilih destinasi pada peta">
-      <button type="button" class="pw-map-tab on" data-q="Pulau Pahawang, Pesawaran, Lampung" aria-pressed="true">Pulau Pahawang</button>
-      <button type="button" class="pw-map-tab" data-q="Gunung Pesagi, Lampung Barat" aria-pressed="false">Gunung Pesagi</button>
-      <button type="button" class="pw-map-tab" data-q="Curug Gangsa, Way Kanan, Lampung" aria-pressed="false">Curug Gangsa</button>
-      <button type="button" class="pw-map-tab" data-q="Pesisir Krui, Pesisir Barat, Lampung" aria-pressed="false">Pesisir Krui</button>
-      <button type="button" class="pw-map-tab" data-q="Taman Nasional Way Kambas, Lampung Timur" aria-pressed="false">Way Kambas</button>
-      <button type="button" class="pw-map-tab" data-q="Bukit Embun, Liwa, Lampung Barat" aria-pressed="false">Bukit Embun</button>
-      <button type="button" class="pw-map-tab" data-q="Pantai Gigi Hiu, Tanggamus, Lampung" aria-pressed="false">Pantai Gigi Hiu</button>
-      <button type="button" class="pw-map-tab" data-q="Curug Putri Malu, Way Kanan, Lampung" aria-pressed="false">Curug Putri Malu</button>
-      <button type="button" class="pw-map-tab" data-q="Rio by The Beach, Lampung Selatan" aria-pressed="false">Rio by The Beach</button>
-      <button type="button" class="pw-map-tab" data-q="Teluk Kiluan, Tanggamus, Lampung" aria-pressed="false">Teluk Kiluan</button>
-      <button type="button" class="pw-map-tab" data-q="Gunung Pesawaran, Pesawaran, Lampung" aria-pressed="false">Gunung Pesawaran</button>
-  </div>
-  <iframe id="pwMapFrame" class="pw-map-frame" title="Peta lokasi destinasi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-    src="https://www.google.com/maps?q=Pulau+Pahawang%2C+Pesawaran%2C+Lampung&amp;output=embed"></iframe>
-  <a id="pwMapOpen" class="pw-maps pw-maps--wide" href="https://www.google.com/maps/search/?api=1&amp;query=Pulau+Pahawang%2C+Pesawaran%2C+Lampung" target="_blank" rel="noopener"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Buka di Google Maps</span></a>
-</section>
 
 </main>
 
@@ -370,23 +334,6 @@ body.dk .pw-maps--wide { margin-top: 1rem; }
 </footer>
 
 <script src="script.js"></script>
-<script>
-/* Peta destinasi: ganti lokasi pada peta tertanam */
-(function () {
-  var tabs = document.querySelectorAll(".pw-map-tab");
-  var frame = document.getElementById("pwMapFrame");
-  var open = document.getElementById("pwMapOpen");
-  if (!tabs.length || !frame) return;
-  tabs.forEach(function (t) {
-    t.addEventListener("click", function () {
-      var q = encodeURIComponent(t.dataset.q);
-      tabs.forEach(function (x) { x.classList.toggle("on", x === t); x.setAttribute("aria-pressed", String(x === t)); });
-      frame.src = "https://www.google.com/maps?q=" + q + "&output=embed";
-      if (open) open.href = "https://www.google.com/maps/search/?api=1&query=" + q;
-    });
-  });
-})();
-</script>
 
 
 </body>

@@ -1,37 +1,37 @@
 /* =========================================================
    TRANSISI HALAMAN — panel kolom vertikal (bagian dari sistem navigasi)
    Alur: klik tautan internal -> panel naik dari bawah menutup layar
-   (nama halaman tujuan muncul di tengah) -> pindah halaman -> di halaman
-   baru panel yang sama sudah menutup layar, lalu terangkat ke atas.
-   Satu gerakan ke atas yang tersambung antara halaman lama dan baru.
+   -> pindah halaman -> di halaman baru panel yang sama sudah menutup
+   layar, lalu terangkat ke atas. Satu gerakan ke atas yang tersambung
+   antara halaman lama dan baru. Tanpa logo, teks, atau layar loading.
 
-   - Warna panel: --pt-a / --pt-b di style.css (palet espresso Beranda).
+   - Warna panel: --pt-a / --pt-b di style.css (palet espresso situs).
    - Jumlah kolom: --pt-n di style.css (6 desktop, 5 tablet, 4 ponsel).
    - Durasi & jeda: konstanta DUR_IN, DUR_OUT, STAGGER di bawah (ms).
-   - Mematikan di satu tautan: data-pt="off". Nama tujuan manual: data-pt-label="...".
+   - Mematikan di satu tautan: data-pt="off".
    - "Kurangi gerakan" aktif -> transisi dilewati, tautan berjalan biasa.
-   - Animasi masuk halaman (.reveal, judul, kartu) ditunda sampai panel mulai terbuka
-     lewat window.SB.whenRevealed(fn).
+   - Animasi masuk halaman (.reveal, judul, kartu) ditunda sampai panel mulai
+     terbuka lewat window.SB.whenRevealed(fn).
    ========================================================= */
 (function () {
   "use strict";
   var KEY = "sbPT", root = document.documentElement;
-  var DUR_IN = 460, DUR_OUT = 600, STAGGER = 45, HOLD = 220;
+  var DUR_IN = 520, DUR_OUT = 700, STAGGER = 55, HOLD = 120;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var SB = (window.SB = window.SB || {});
 
-  // ---- data kedatangan dari halaman sebelumnya (dibaca sekali, lalu dihapus) ----
-  var incoming = null;
+  // ---- penanda kedatangan dari halaman sebelumnya (dibaca sekali, lalu dihapus) ----
+  var incoming = false;
   try {
     var raw = sessionStorage.getItem(KEY);
     if (raw) {
       sessionStorage.removeItem(KEY);
       var d = JSON.parse(raw);
-      if (d && Date.now() - d.t < 8000) incoming = d;
+      if (d && Date.now() - d.t < 8000) incoming = true;
     }
   } catch (e) {}
 
-  SB.ptActive = !!incoming && !reduce;
+  SB.ptActive = incoming && !reduce;
   SB.ptRevealed = !SB.ptActive;
   // Jalankan fn sekarang, atau setelah panel mulai terbuka bila halaman datang lewat transisi
   SB.whenRevealed = function (fn) {
@@ -45,30 +45,8 @@
     var n = parseInt(getComputedStyle(root).getPropertyValue("--pt-n"), 10);
     return n > 0 ? n : 6;
   }
-  function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-    });
-  }
-  function fileKey(p) {
-    return (p || "").replace(/\/index\.html$/i, "/").toLowerCase();
-  }
 
-  // Nama halaman tujuan: data-pt-label > menu navigasi > judul di dalam tautan > nama situs
-  function labelFor(a, u) {
-    var custom = a.getAttribute("data-pt-label");
-    if (custom) return custom;
-    var navs = document.querySelectorAll("#navMenu .nav-link");
-    for (var i = 0; i < navs.length; i++) {
-      if (fileKey(navs[i].pathname) === fileKey(u.pathname)) return navs[i].textContent.trim();
-    }
-    var h = a.querySelector("h1,h2,h3,h4,.ex-title");
-    if (h && h.textContent.trim()) return h.textContent.trim();
-    var t = a.textContent.replace(/\s+/g, " ").trim();
-    return t && t.length <= 40 ? t : "Swarnabhumi Lampung";
-  }
-
-  function build(label) {
+  function build() {
     count = columns();
     overlay = document.createElement("div");
     overlay.className = "pt";
@@ -78,25 +56,20 @@
     overlay.style.setProperty("--pt-stagger", STAGGER + "ms");
     var html = "";
     for (var i = 0; i < count; i++) html += '<span class="pt-panel" style="--i:' + i + '"></span>';
-    var logo = document.querySelector(".brand-logo");
-    html += '<div class="pt-stage">' +
-      (logo && logo.src ? '<img class="pt-logo" src="' + esc(logo.src) + '" alt="">' : "") +
-      '<span class="pt-rule"></span><span class="pt-kick">Menuju</span>' +
-      '<span class="pt-label">' + esc(label) + "</span></div>";
     overlay.innerHTML = html;
     document.body.appendChild(overlay);
   }
 
   // ---- FASE 1 (halaman lama): panel menutup layar, lalu pindah ----
-  function go(url, label) {
+  function go(url) {
     if (busy) return;
     busy = true;
-    build(label);
+    build();
     if (SB.lenis) { try { SB.lenis.stop(); } catch (e) {} }
     overlay.getBoundingClientRect(); // paksa layout agar transisi CSS berjalan dari posisi awal
     overlay.classList.add("pt-cover");
     var leave = function () {
-      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), l: label })); } catch (e) {}
+      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now() })); } catch (e) {}
       location.assign(url);
       // jaring pengaman: bila pindah halaman gagal, buka kembali layar
       setTimeout(function () {
@@ -105,7 +78,7 @@
         if (SB.lenis) { try { SB.lenis.start(); } catch (e) {} }
       }, 5000);
     };
-    setTimeout(leave, DUR_IN + STAGGER * (count - 1) + 80);
+    setTimeout(leave, DUR_IN + STAGGER * (count - 1) + 60);
   }
   SB.transitionTo = go;
 
@@ -128,7 +101,7 @@
   }
 
   if (SB.ptActive && document.body) {
-    build(incoming.l || "Swarnabhumi Lampung");
+    build();
     overlay.classList.add("pt-covered");
     root.classList.remove("pt-enter"); // penutup statis diganti panel asli pada frame yang sama
     var t0 = Date.now();
@@ -150,7 +123,7 @@
     root.classList.remove("pt-enter");
   }
 
-  // ---- Intersepsi tautan internal ----
+  // ---- Intersepsi tautan internal (semua halaman yang memuat script.js) ----
   if (!reduce) {
     document.addEventListener("click", function (e) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -164,7 +137,7 @@
       if (u.protocol !== "http:" && u.protocol !== "https:" && u.protocol !== "file:") return;
       if (u.pathname === location.pathname && u.search === location.search) return; // gulir dalam halaman
       e.preventDefault();
-      go(u.href, labelFor(a, u));
+      go(u.href);
     });
   }
 

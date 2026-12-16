@@ -11,7 +11,7 @@
 
 <link rel="icon" href="asset/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=39">
 <style>
 /* ==========================================================================
    PARIWISATA — HERO "Editorial Split": teks kiri, foto kanan
@@ -83,6 +83,52 @@ body.dk .pw-split > .pw-head-photo { background: none; }
   body.dk .pw-head.pw-split { grid-template-columns: minmax(0, 32rem) minmax(0, min(40rem, max(420px, calc((100svh - var(--nav-h, 88px) - 170px) * 1.45)))); justify-content: center; column-gap: clamp(1.5rem, 2.5vw, 2.5rem); }
   body.dk .pw-split > .pw-head-photo { max-height: none; }
 }
+
+/* ==========================================================================
+   PARIWISATA — tombol & peta Google Maps
+   ========================================================================== */
+body.dk .pw-actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .9rem; }
+body.dk .pw-actions .pw-more { margin-top: 0; }
+/* seluruh kartu tetap bisa diklik lewat "Lihat cerita" */
+body.dk .pw-card-link { color: inherit; text-decoration: none; }
+body.dk .pw-card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+body.dk .pw-card:has(.pw-card-link:focus-visible) { outline: 3px solid var(--d-gold-l, #E0CFAE); outline-offset: 3px; }
+body.dk .pw-tag, body.dk .pw-price { pointer-events: none; }
+body.dk .pw-card { cursor: pointer; }
+
+body.dk .pw-maps {
+  position: relative; z-index: 3; display: inline-flex; align-items: center; gap: .5rem;
+  padding: .45rem .85rem .45rem .65rem; border-radius: 999px; white-space: nowrap;
+  border: 1px solid rgba(233, 221, 200, .45); background: rgba(37, 37, 37, .55);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--d-ivory, #F4EDE0); font: 600 .76rem/1 var(--sans); text-decoration: none;
+  transition: background .25s, border-color .25s, transform .25s;
+}
+body.dk .pw-maps img { display: block; width: auto; height: 20px; }
+body.dk .pw-maps:hover, body.dk .pw-maps:focus-visible { background: rgba(37, 37, 37, .85); border-color: var(--d-gold-l, #E0CFAE); transform: translateY(-1px); }
+body.dk .pw-maps:focus-visible { outline: 2px solid var(--d-gold-l, #E0CFAE); outline-offset: 2px; }
+
+body.dk .pw-map-sec { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem); }
+body.dk .pw-map-sec h2 { display: flex; align-items: center; gap: .8rem; font-family: var(--serif); font-weight: 500; color: var(--d-ivory, #F4EDE0); font-size: clamp(1.6rem, 3vw, 2.2rem); }
+body.dk .pw-map-sec h2 img { display: block; width: auto; height: 32px; }
+body.dk .pw-map-lede { margin: .6rem 0 1.2rem; color: rgba(244, 237, 224, .8); font-family: var(--sans); }
+body.dk .pw-map-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+body.dk .pw-map-tab {
+  padding: .6rem 1rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(205, 182, 140, .45); background: transparent;
+  color: var(--d-ivory, #F4EDE0); font: 600 .8rem/1 var(--sans); transition: background .25s, color .25s;
+}
+body.dk .pw-map-tab:hover { background: rgba(205, 182, 140, .18); }
+body.dk .pw-map-tab.on { background: var(--d-gold, #C9B084); border-color: var(--d-gold, #C9B084); color: #252525; }
+body.dk .pw-map-frame { display: block; width: 100%; height: clamp(320px, 52vw, 480px); margin-top: 1.1rem; border: 1px solid rgba(205, 182, 140, .35); border-radius: 20px; background: #36322F; }
+body.dk .pw-maps--wide { margin-top: 1rem; }
+
+@media (max-width: 600px) {
+  body.dk .pw-actions { flex-wrap: wrap; row-gap: .6rem; }
+  body.dk .pw-map-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; scrollbar-width: thin; }
+  body.dk .pw-map-tab { white-space: nowrap; flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { body.dk .pw-maps, body.dk .pw-map-tab { transition: none; } }
 </style>
 </head>
 
@@ -132,7 +178,7 @@ body.dk .pw-split > .pw-head-photo { background: none; }
 <section class="wrap" aria-label="Daftar destinasi">
   <div class="pw-grid" id="pwGrid" data-filter="all">
 
-    <a class="pw-card" href="pariwisata/pulau-pahawang.html" data-cat="bahari">
+    <article class="pw-card" data-cat="bahari">
       <img src="asset/pariwisata/pahawang.jpg" alt="Cottage di atas air di perairan Pulau Pahawang" width="800" height="600">
       <span class="pw-tag">Pantai</span>
       <span class="pw-price">Mulai Rp30.000</span>
@@ -140,10 +186,13 @@ body.dk .pw-split > .pw-head-photo { background: none; }
         <p class="pw-loc">Kabupaten Pesawaran</p>
         <h2>Pulau Pahawang</h2>
         <p class="pw-desc">Pulau di Teluk Lampung yang dikenal lewat snorkeling, terumbu karang, dan penginapan tepi laut.</p>
-        <span class="pw-more">Lihat cerita <span aria-hidden="true">→</span></span>
+        <div class="pw-actions">
+          <a class="pw-more pw-card-link" href="pariwisata/pulau-pahawang.html">Lihat cerita <span aria-hidden="true">→</span></a>
+          <a class="pw-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Pulau+Pahawang%2C+Pesawaran%2C+Lampung" target="_blank" rel="noopener" aria-label="Lihat Pulau Pahawang di Google Maps"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Lihat di Maps</span></a>
+        </div>
       </div>
-    </a>
-    <a class="pw-card" href="pariwisata/gunung-pesagi.html" data-cat="alam">
+    </article>
+    <article class="pw-card" data-cat="alam">
       <img src="asset/pariwisata/gunung%20pesagi.jpeg" alt="Gunung Pesagi diselimuti kabut di atas lembah dan sawah" width="800" height="600">
       <span class="pw-tag">Pegunungan</span>
       <span class="pw-price">Gratis</span>
@@ -151,10 +200,13 @@ body.dk .pw-split > .pw-head-photo { background: none; }
         <p class="pw-loc">Kabupaten Lampung Barat</p>
         <h2>Gunung Pesagi</h2>
         <p class="pw-desc">Gunung tertinggi di Lampung dengan dua jalur pendakian dan puncak berhutan lebat.</p>
-        <span class="pw-more">Lihat cerita <span aria-hidden="true">→</span></span>
+        <div class="pw-actions">
+          <a class="pw-more pw-card-link" href="pariwisata/gunung-pesagi.html">Lihat cerita <span aria-hidden="true">→</span></a>
+          <a class="pw-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Gunung+Pesagi%2C+Lampung+Barat" target="_blank" rel="noopener" aria-label="Lihat Gunung Pesagi di Google Maps"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Lihat di Maps</span></a>
+        </div>
       </div>
-    </a>
-    <a class="pw-card" href="pariwisata/curug-gangsa.html" data-cat="alam">
+    </article>
+    <article class="pw-card" data-cat="alam">
       <img src="asset/pariwisata/curug%20gangsa.jpg" alt="Air terjun Curug Gangsa bertingkat dengan gazebo jerami" width="800" height="600">
       <span class="pw-tag">Air Terjun</span>
       <span class="pw-price">Rp10.000</span>
@@ -162,10 +214,13 @@ body.dk .pw-split > .pw-head-photo { background: none; }
         <p class="pw-loc">Kabupaten Way Kanan</p>
         <h2>Curug Gangsa</h2>
         <p class="pw-desc">Air terjun bertingkat di Way Kanan yang tampak paling megah saat debit air sedang tinggi.</p>
-        <span class="pw-more">Lihat cerita <span aria-hidden="true">→</span></span>
+        <div class="pw-actions">
+          <a class="pw-more pw-card-link" href="pariwisata/curug-gangsa.html">Lihat cerita <span aria-hidden="true">→</span></a>
+          <a class="pw-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Curug+Gangsa%2C+Way+Kanan%2C+Lampung" target="_blank" rel="noopener" aria-label="Lihat Curug Gangsa di Google Maps"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Lihat di Maps</span></a>
+        </div>
       </div>
-    </a>
-    <a class="pw-card" href="pariwisata/pesisir-krui.html" data-cat="bahari">
+    </article>
+    <article class="pw-card" data-cat="bahari">
       <img src="asset/pariwisata/krui.jpg" alt="Pantai berpalem dan perahu nelayan di pesisir Krui" loading="lazy" width="800" height="600">
       <span class="pw-tag">Pantai</span>
       <span class="pw-price">Gratis</span>
@@ -173,10 +228,13 @@ body.dk .pw-split > .pw-head-photo { background: none; }
         <p class="pw-loc">Kabupaten Pesisir Barat</p>
         <h2>Pesisir Krui</h2>
         <p class="pw-desc">Garis pantai Samudra Hindia dengan ombak besar yang menjadi tuan rumah ajang selancar internasional.</p>
-        <span class="pw-more">Lihat cerita <span aria-hidden="true">→</span></span>
+        <div class="pw-actions">
+          <a class="pw-more pw-card-link" href="pariwisata/pesisir-krui.html">Lihat cerita <span aria-hidden="true">→</span></a>
+          <a class="pw-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Pesisir+Krui%2C+Pesisir+Barat%2C+Lampung" target="_blank" rel="noopener" aria-label="Lihat Pesisir Krui di Google Maps"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Lihat di Maps</span></a>
+        </div>
       </div>
-    </a>
-    <a class="pw-card" href="pariwisata/way-kambas.html" data-cat="alam">
+    </article>
+    <article class="pw-card" data-cat="alam">
       <img src="asset/pariwisata/way%20kambas.jpeg" alt="Kawanan gajah sumatra di Taman Nasional Way Kambas" loading="lazy" width="800" height="600">
       <span class="pw-tag">Taman Nasional</span>
       <span class="pw-price">Rp20.000</span>
@@ -184,10 +242,13 @@ body.dk .pw-split > .pw-head-photo { background: none; }
         <p class="pw-loc">Kabupaten Lampung Timur</p>
         <h2>Taman Nasional Way Kambas</h2>
         <p class="pw-desc">Kawasan konservasi yang menjadi rumah bagi gajah sumatra dan berbagai satwa liar lainnya.</p>
-        <span class="pw-more">Lihat cerita <span aria-hidden="true">→</span></span>
+        <div class="pw-actions">
+          <a class="pw-more pw-card-link" href="pariwisata/way-kambas.html">Lihat cerita <span aria-hidden="true">→</span></a>
+          <a class="pw-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Taman+Nasional+Way+Kambas%2C+Lampung+Timur" target="_blank" rel="noopener" aria-label="Lihat Taman Nasional Way Kambas di Google Maps"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Lihat di Maps</span></a>
+        </div>
       </div>
-    </a>
-    <a class="pw-card" href="pariwisata/bukit-embun.html" data-cat="alam">
+    </article>
+    <article class="pw-card" data-cat="alam">
       <img src="asset/pariwisata/bukit%20embun.jpg" alt="Lautan awan saat matahari terbit di Bukit Embun" loading="lazy" width="800" height="600">
       <span class="pw-tag">Perbukitan</span>
       <span class="pw-price">Rp10.000</span>
@@ -195,10 +256,13 @@ body.dk .pw-split > .pw-head-photo { background: none; }
         <p class="pw-loc">Kabupaten Lampung Barat</p>
         <h2>Bukit Embun</h2>
         <p class="pw-desc">Bukit di sekitar Liwa untuk menikmati sunrise, lautan awan, dan suasana alam.</p>
-        <span class="pw-more">Lihat cerita <span aria-hidden="true">→</span></span>
+        <div class="pw-actions">
+          <a class="pw-more pw-card-link" href="pariwisata/bukit-embun.html">Lihat cerita <span aria-hidden="true">→</span></a>
+          <a class="pw-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Bukit+Embun%2C+Liwa%2C+Lampung+Barat" target="_blank" rel="noopener" aria-label="Lihat Bukit Embun di Google Maps"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Lihat di Maps</span></a>
+        </div>
       </div>
-    </a>
-    <a class="pw-card" href="pariwisata/pantai-gigi-hiu.html" data-cat="bahari">
+    </article>
+    <article class="pw-card" data-cat="bahari">
       <img src="asset/pariwisata/gigi%20hiu.jpg" alt="Batu karang runcing Pantai Gigi Hiu saat senja" loading="lazy" width="800" height="600">
       <span class="pw-tag">Pantai</span>
       <span class="pw-price">Rp10.000–25.000</span>
@@ -206,10 +270,13 @@ body.dk .pw-split > .pw-head-photo { background: none; }
         <p class="pw-loc">Kabupaten Tanggamus</p>
         <h2>Pantai Gigi Hiu</h2>
         <p class="pw-desc">Deretan batu karang runcing di tepi laut dengan ombak besar, terkenal indah saat senja.</p>
-        <span class="pw-more">Lihat cerita <span aria-hidden="true">→</span></span>
+        <div class="pw-actions">
+          <a class="pw-more pw-card-link" href="pariwisata/pantai-gigi-hiu.html">Lihat cerita <span aria-hidden="true">→</span></a>
+          <a class="pw-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Pantai+Gigi+Hiu%2C+Tanggamus%2C+Lampung" target="_blank" rel="noopener" aria-label="Lihat Pantai Gigi Hiu di Google Maps"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Lihat di Maps</span></a>
+        </div>
       </div>
-    </a>
-    <a class="pw-card" href="pariwisata/curug-putri-malu.html" data-cat="alam">
+    </article>
+    <article class="pw-card" data-cat="alam">
       <img src="asset/pariwisata/curug%20putri%20malu.jpg" alt="Air terjun Curug Putri Malu di tebing batu" loading="lazy" width="800" height="600">
       <span class="pw-tag">Air Terjun</span>
       <span class="pw-price">Rp15.000</span>
@@ -217,10 +284,13 @@ body.dk .pw-split > .pw-head-photo { background: none; }
         <p class="pw-loc">Kabupaten Way Kanan</p>
         <h2>Curug Putri Malu</h2>
         <p class="pw-desc">Air terjun tunggal setinggi sekitar 80 meter di dalam hutan, dicapai dengan trekking.</p>
-        <span class="pw-more">Lihat cerita <span aria-hidden="true">→</span></span>
+        <div class="pw-actions">
+          <a class="pw-more pw-card-link" href="pariwisata/curug-putri-malu.html">Lihat cerita <span aria-hidden="true">→</span></a>
+          <a class="pw-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Curug+Putri+Malu%2C+Way+Kanan%2C+Lampung" target="_blank" rel="noopener" aria-label="Lihat Curug Putri Malu di Google Maps"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Lihat di Maps</span></a>
+        </div>
       </div>
-    </a>
-    <a class="pw-card" href="pariwisata/pantai-rio-by-the-beach.html" data-cat="bahari">
+    </article>
+    <article class="pw-card" data-cat="bahari">
       <img src="asset/pariwisata/rio%20by%20the%20beach.jpg" alt="Payung putih dan pantai berpasir putih di Rio by The Beach" loading="lazy" width="800" height="600">
       <span class="pw-tag">Pantai</span>
       <span class="pw-price">Mulai Rp180.000</span>
@@ -228,10 +298,13 @@ body.dk .pw-split > .pw-head-photo { background: none; }
         <p class="pw-loc">Kabupaten Lampung Selatan</p>
         <h2>Rio by The Beach</h2>
         <p class="pw-desc">Pantai berpasir putih dengan payung, gazebo, dan bean bag yang ramai dikunjungi saat sore hari.</p>
-        <span class="pw-more">Lihat cerita <span aria-hidden="true">→</span></span>
+        <div class="pw-actions">
+          <a class="pw-more pw-card-link" href="pariwisata/pantai-rio-by-the-beach.html">Lihat cerita <span aria-hidden="true">→</span></a>
+          <a class="pw-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Rio+by+The+Beach%2C+Lampung+Selatan" target="_blank" rel="noopener" aria-label="Lihat Rio by The Beach di Google Maps"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Lihat di Maps</span></a>
+        </div>
       </div>
-    </a>
-    <a class="pw-card" href="pariwisata/teluk-kiluan.html" data-cat="bahari">
+    </article>
+    <article class="pw-card" data-cat="bahari">
       <img src="asset/pariwisata/teluk%20kiluan.jpg" alt="Keindahan Teluk Kiluan, Kabupaten Tanggamus" loading="lazy" width="800" height="600">
       <span class="pw-tag">Wisata Bahari</span>
       <span class="pw-price">Mulai Rp5.000</span>
@@ -239,10 +312,13 @@ body.dk .pw-split > .pw-head-photo { background: none; }
         <p class="pw-loc">Kabupaten Tanggamus</p>
         <h2>Teluk Kiluan</h2>
         <p class="pw-desc">Destinasi bahari dengan keindahan laut dan kesempatan menyaksikan lumba-lumba di habitat aslinya.</p>
-        <span class="pw-more">Lihat cerita <span aria-hidden="true">→</span></span>
+        <div class="pw-actions">
+          <a class="pw-more pw-card-link" href="pariwisata/teluk-kiluan.html">Lihat cerita <span aria-hidden="true">→</span></a>
+          <a class="pw-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Teluk+Kiluan%2C+Tanggamus%2C+Lampung" target="_blank" rel="noopener" aria-label="Lihat Teluk Kiluan di Google Maps"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Lihat di Maps</span></a>
+        </div>
       </div>
-    </a>
-    <a class="pw-card" href="pariwisata/gunung-pesawaran.html" data-cat="alam">
+    </article>
+    <article class="pw-card" data-cat="alam">
       <img src="asset/pariwisata/gunung%20pesawaran.jpg" alt="Gunung Pesawaran" loading="lazy" width="800" height="600">
       <span class="pw-tag">Pegunungan</span>
       <span class="pw-price">Rp5.000–20.000</span>
@@ -250,12 +326,37 @@ body.dk .pw-split > .pw-head-photo { background: none; }
         <p class="pw-loc">Kabupaten Pesawaran</p>
         <h2>Gunung Pesawaran</h2>
         <p class="pw-desc">Panorama alam pegunungan dengan suasana sejuk dan pemandangan yang indah.</p>
-        <span class="pw-more">Lihat cerita <span aria-hidden="true">→</span></span>
+        <div class="pw-actions">
+          <a class="pw-more pw-card-link" href="pariwisata/gunung-pesawaran.html">Lihat cerita <span aria-hidden="true">→</span></a>
+          <a class="pw-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Gunung+Pesawaran%2C+Pesawaran%2C+Lampung" target="_blank" rel="noopener" aria-label="Lihat Gunung Pesawaran di Google Maps"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Lihat di Maps</span></a>
+        </div>
       </div>
-    </a>
+    </article>
 
   </div>
   <p class="pw-end">Masih banyak tempat lain di Lampung yang layak dikunjungi.</p>
+</section>
+
+
+<section class="wrap pw-map-sec" id="peta" aria-labelledby="peta-title">
+  <h2 id="peta-title"><img src="asset/icon-maps.png" alt="" width="22" height="32"> Peta Destinasi</h2>
+  <p class="pw-map-lede">Pilih destinasi untuk melihat lokasinya di peta.</p>
+  <div class="pw-map-tabs" role="group" aria-label="Pilih destinasi pada peta">
+      <button type="button" class="pw-map-tab on" data-q="Pulau Pahawang, Pesawaran, Lampung" aria-pressed="true">Pulau Pahawang</button>
+      <button type="button" class="pw-map-tab" data-q="Gunung Pesagi, Lampung Barat" aria-pressed="false">Gunung Pesagi</button>
+      <button type="button" class="pw-map-tab" data-q="Curug Gangsa, Way Kanan, Lampung" aria-pressed="false">Curug Gangsa</button>
+      <button type="button" class="pw-map-tab" data-q="Pesisir Krui, Pesisir Barat, Lampung" aria-pressed="false">Pesisir Krui</button>
+      <button type="button" class="pw-map-tab" data-q="Taman Nasional Way Kambas, Lampung Timur" aria-pressed="false">Way Kambas</button>
+      <button type="button" class="pw-map-tab" data-q="Bukit Embun, Liwa, Lampung Barat" aria-pressed="false">Bukit Embun</button>
+      <button type="button" class="pw-map-tab" data-q="Pantai Gigi Hiu, Tanggamus, Lampung" aria-pressed="false">Pantai Gigi Hiu</button>
+      <button type="button" class="pw-map-tab" data-q="Curug Putri Malu, Way Kanan, Lampung" aria-pressed="false">Curug Putri Malu</button>
+      <button type="button" class="pw-map-tab" data-q="Rio by The Beach, Lampung Selatan" aria-pressed="false">Rio by The Beach</button>
+      <button type="button" class="pw-map-tab" data-q="Teluk Kiluan, Tanggamus, Lampung" aria-pressed="false">Teluk Kiluan</button>
+      <button type="button" class="pw-map-tab" data-q="Gunung Pesawaran, Pesawaran, Lampung" aria-pressed="false">Gunung Pesawaran</button>
+  </div>
+  <iframe id="pwMapFrame" class="pw-map-frame" title="Peta lokasi destinasi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+    src="https://www.google.com/maps?q=Pulau+Pahawang%2C+Pesawaran%2C+Lampung&amp;output=embed"></iframe>
+  <a id="pwMapOpen" class="pw-maps pw-maps--wide" href="https://www.google.com/maps/search/?api=1&amp;query=Pulau+Pahawang%2C+Pesawaran%2C+Lampung" target="_blank" rel="noopener"><img src="asset/icon-maps.png" alt="" width="14" height="20"><span>Buka di Google Maps</span></a>
 </section>
 
 </main>
@@ -269,6 +370,24 @@ body.dk .pw-split > .pw-head-photo { background: none; }
 </footer>
 
 <script src="script.js"></script>
+<script>
+/* Peta destinasi: ganti lokasi pada peta tertanam */
+(function () {
+  var tabs = document.querySelectorAll(".pw-map-tab");
+  var frame = document.getElementById("pwMapFrame");
+  var open = document.getElementById("pwMapOpen");
+  if (!tabs.length || !frame) return;
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      var q = encodeURIComponent(t.dataset.q);
+      tabs.forEach(function (x) { x.classList.toggle("on", x === t); x.setAttribute("aria-pressed", String(x === t)); });
+      frame.src = "https://www.google.com/maps?q=" + q + "&output=embed";
+      if (open) open.href = "https://www.google.com/maps/search/?api=1&query=" + q;
+    });
+  });
+})();
+</script>
+
 
 </body>
 </html>

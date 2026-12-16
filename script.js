@@ -1,3 +1,183 @@
+/* =========================================================
+   TRANSISI HALAMAN — panel kolom vertikal (bagian dari sistem navigasi)
+   Alur: klik tautan internal -> panel naik dari bawah menutup layar
+   (nama halaman tujuan muncul di tengah) -> pindah halaman -> di halaman
+   baru panel yang sama sudah menutup layar, lalu terangkat ke atas.
+   Satu gerakan ke atas yang tersambung antara halaman lama dan baru.
+
+   - Warna panel: --pt-a / --pt-b di style.css (palet espresso Beranda).
+   - Jumlah kolom: --pt-n di style.css (6 desktop, 5 tablet, 4 ponsel).
+   - Durasi & jeda: konstanta DUR_IN, DUR_OUT, STAGGER di bawah (ms).
+   - Mematikan di satu tautan: data-pt="off". Nama tujuan manual: data-pt-label="...".
+   - "Kurangi gerakan" aktif -> transisi dilewati, tautan berjalan biasa.
+   - Animasi masuk halaman (.reveal, judul, kartu) ditunda sampai panel mulai terbuka
+     lewat window.SB.whenRevealed(fn).
+   ========================================================= */
+(function () {
+  "use strict";
+  var KEY = "sbPT", root = document.documentElement;
+  var DUR_IN = 460, DUR_OUT = 600, STAGGER = 45, HOLD = 220;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SB = (window.SB = window.SB || {});
+
+  // ---- data kedatangan dari halaman sebelumnya (dibaca sekali, lalu dihapus) ----
+  var incoming = null;
+  try {
+    var raw = sessionStorage.getItem(KEY);
+    if (raw) {
+      sessionStorage.removeItem(KEY);
+      var d = JSON.parse(raw);
+      if (d && Date.now() - d.t < 8000) incoming = d;
+    }
+  } catch (e) {}
+
+  SB.ptActive = !!incoming && !reduce;
+  SB.ptRevealed = !SB.ptActive;
+  // Jalankan fn sekarang, atau setelah panel mulai terbuka bila halaman datang lewat transisi
+  SB.whenRevealed = function (fn) {
+    if (SB.ptRevealed) fn();
+    else document.addEventListener("sb:pt-reveal", function () { fn(); }, { once: true });
+  };
+
+  var overlay = null, count = 6, busy = false, released = false;
+
+  function columns() {
+    var n = parseInt(getComputedStyle(root).getPropertyValue("--pt-n"), 10);
+    return n > 0 ? n : 6;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function fileKey(p) {
+    return (p || "").replace(/\/index\.html$/i, "/").toLowerCase();
+  }
+
+  // Nama halaman tujuan: data-pt-label > menu navigasi > judul di dalam tautan > nama situs
+  function labelFor(a, u) {
+    var custom = a.getAttribute("data-pt-label");
+    if (custom) return custom;
+    var navs = document.querySelectorAll("#navMenu .nav-link");
+    for (var i = 0; i < navs.length; i++) {
+      if (fileKey(navs[i].pathname) === fileKey(u.pathname)) return navs[i].textContent.trim();
+    }
+    var h = a.querySelector("h1,h2,h3,h4,.ex-title");
+    if (h && h.textContent.trim()) return h.textContent.trim();
+    var t = a.textContent.replace(/\s+/g, " ").trim();
+    return t && t.length <= 40 ? t : "Swarnabhumi Lampung";
+  }
+
+  function build(label) {
+    count = columns();
+    overlay = document.createElement("div");
+    overlay.className = "pt";
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.style.setProperty("--pt-in", DUR_IN + "ms");
+    overlay.style.setProperty("--pt-out", DUR_OUT + "ms");
+    overlay.style.setProperty("--pt-stagger", STAGGER + "ms");
+    var html = "";
+    for (var i = 0; i < count; i++) html += '<span class="pt-panel" style="--i:' + i + '"></span>';
+    var logo = document.querySelector(".brand-logo");
+    html += '<div class="pt-stage">' +
+      (logo && logo.src ? '<img class="pt-logo" src="' + esc(logo.src) + '" alt="">' : "") +
+      '<span class="pt-rule"></span><span class="pt-kick">Menuju</span>' +
+      '<span class="pt-label">' + esc(label) + "</span></div>";
+    overlay.innerHTML = html;
+    document.body.appendChild(overlay);
+  }
+
+  // ---- FASE 1 (halaman lama): panel menutup layar, lalu pindah ----
+  function go(url, label) {
+    if (busy) return;
+    busy = true;
+    build(label);
+    if (SB.lenis) { try { SB.lenis.stop(); } catch (e) {} }
+    overlay.getBoundingClientRect(); // paksa layout agar transisi CSS berjalan dari posisi awal
+    overlay.classList.add("pt-cover");
+    var leave = function () {
+      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), l: label })); } catch (e) {}
+      location.assign(url);
+      // jaring pengaman: bila pindah halaman gagal, buka kembali layar
+      setTimeout(function () {
+        if (!overlay) return;
+        overlay.remove(); overlay = null; busy = false;
+        if (SB.lenis) { try { SB.lenis.start(); } catch (e) {} }
+      }, 5000);
+    };
+    setTimeout(leave, DUR_IN + STAGGER * (count - 1) + 80);
+  }
+  SB.transitionTo = go;
+
+  // ---- FASE 3 (halaman baru): panel sudah menutup layar, lalu terangkat ----
+  function release() {
+    if (released || !overlay) return;
+    released = true;
+    overlay.getBoundingClientRect();
+    overlay.classList.remove("pt-covered");
+    overlay.classList.add("pt-reveal");
+    setTimeout(function () {
+      SB.ptRevealed = true;
+      document.dispatchEvent(new Event("sb:pt-reveal"));
+    }, Math.round(DUR_OUT * 0.3));
+    setTimeout(function () {
+      if (overlay) overlay.remove();
+      overlay = null;
+      SB.ptActive = false;
+    }, DUR_OUT + STAGGER * (count - 1) + 150);
+  }
+
+  if (SB.ptActive && document.body) {
+    build(incoming.l || "Swarnabhumi Lampung");
+    overlay.classList.add("pt-covered");
+    root.classList.remove("pt-enter"); // penutup statis diganti panel asli pada frame yang sama
+    var t0 = Date.now();
+    var cap = function (p, ms) {
+      return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]);
+    };
+    var fontsP = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    var loadP = new Promise(function (r) {
+      if (document.readyState === "complete") r();
+      else addEventListener("load", r, { once: true });
+    });
+    Promise.all([cap(fontsP, 900), cap(loadP, 1100)]).then(function () {
+      setTimeout(release, Math.max(0, HOLD - (Date.now() - t0)));
+    });
+    setTimeout(release, 2400); // batas aman
+  } else {
+    SB.ptActive = false;
+    SB.ptRevealed = true;
+    root.classList.remove("pt-enter");
+  }
+
+  // ---- Intersepsi tautan internal ----
+  if (!reduce) {
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.hasAttribute("download") || a.getAttribute("data-pt") === "off") return;
+      var tg = a.getAttribute("target");
+      if (tg && tg !== "_self") return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (err) { return; }
+      if (u.protocol !== location.protocol || u.host !== location.host) return; // eksternal, mailto, tel
+      if (u.protocol !== "http:" && u.protocol !== "https:" && u.protocol !== "file:") return;
+      if (u.pathname === location.pathname && u.search === location.search) return; // gulir dalam halaman
+      e.preventDefault();
+      go(u.href, labelFor(a, u));
+    });
+  }
+
+  // Tombol kembali/maju (bfcache): pastikan penutup tidak menyangkut
+  addEventListener("pageshow", function (ev) {
+    if (!ev.persisted) return;
+    busy = false;
+    root.classList.remove("pt-enter");
+    if (overlay) { overlay.remove(); overlay = null; }
+    if (SB.lenis) { try { SB.lenis.start(); } catch (e) {} }
+  });
+})();
+
 document.addEventListener("DOMContentLoaded", () => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const navbar = $("#navbar"), toggle = $("#navToggle"), menu = $("#navMenu"), bar = $("#scrollProgress");
@@ -138,13 +318,17 @@ document.addEventListener("DOMContentLoaded", () => {
       if (r.top < innerHeight * 0.98) el.classList.add("visible");
     });
   };
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
-    }), { threshold: 0.05 });
-    reveals.forEach(el => io.observe(el));
-    showInView();
-  } else reveals.forEach(el => el.classList.add("visible"));
+  const startReveals = () => {
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+      }), { threshold: 0.05 });
+      reveals.forEach(el => io.observe(el));
+      showInView();
+    } else reveals.forEach(el => el.classList.add("visible"));
+  };
+  // Bila halaman datang lewat transisi, animasi masuk menunggu panel mulai terbuka
+  window.SB.whenRevealed(startReveals);
 
   addEventListener("resize", () => {
     showInView();
@@ -654,7 +838,7 @@ document.addEventListener("DOMContentLoaded", () => {
           showCard(e.target, (seen++ % 3) * 0.08, 28);
         });
       }, { threshold: 0.08 });
-      cards.forEach(function (c) { io.observe(c); });
+      window.SB.whenRevealed(function () { cards.forEach(function (c) { io.observe(c); }); });
     } else cards.forEach(function (c) { c.style.opacity = ""; });
 
     $$(".pw-chip").forEach(function (chip) {
@@ -764,7 +948,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }, { threshold: 0.2, rootMargin: "0px 0px -6% 0px" });
     // jeda singkat agar transisi halaman masuk selesai dulu
-    setTimeout(function () { heads.forEach(function (h) { io.observe(h); }); }, 150);
+    window.SB.whenRevealed(function () {
+      setTimeout(function () { heads.forEach(function (h) { io.observe(h); }); }, 150);
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
@@ -947,6 +1133,7 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
   var style = document.createElement("style");
   style.textContent = "@media screen{.sb-hide{opacity:0!important}}";
   document.head.appendChild(style);
+  var held = [];
 
   var io = new IntersectionObserver(function (entries) {
     var urutan = 0;
@@ -971,7 +1158,8 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
       if (kartu && kartu !== el) return;
       el.sbGaya = gaya;
       el.classList.add("sb-hide");
-      io.observe(el);
+      held.push(el);
     });
   });
+  window.SB.whenRevealed(function () { held.forEach(function (el) { io.observe(el); }); });
 })();

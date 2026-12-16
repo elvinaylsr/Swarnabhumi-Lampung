@@ -1776,7 +1776,7 @@ body[data-page="potensi.html"] #potensi a.pcard:focus-visible { outline: 3px sol
 .about .ab-jump a:hover::after { transform: translateY(3px); }
 .about .ab-jump a { box-shadow: var(--shadow); }
 .about .ab-photo { box-shadow: 0 34px 60px -30px rgba(42, 33, 25, .55); }
-.about .ab-photo img { animation: abZoom 24s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+
 .about .ab-badge { display: inline-flex; align-items: center; box-shadow: 0 8px 20px -10px rgba(42, 33, 25, .5); }
 .about .ab-badge::before { content: ""; width: 7px; height: 7px; margin-right: .55rem; border-radius: 50%; background: var(--muted-terracotta); }
 @keyframes abZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
@@ -2297,7 +2297,7 @@ body[data-page="budaya.html"] { --bx-nav: var(--nav-h, 88px); }
 .skip-link:focus { top: 1rem; outline: 3px solid var(--antique-gold); outline-offset: 2px; }
 
 /* Foto pembuka: zoom pelan sekali saja, bukan berulang tanpa henti */
-.about .ab-photo img { animation: abZoom 18s ease-out 1 forwards; }
+
 
 /* Pilihan cepat wilayah: sentuhan nyaman di layar sentuh, status terpilih jelas */
 .about .region-chips { gap: .5rem; }
@@ -5558,7 +5558,7 @@ body.dk[data-page="budaya.html"] .bx-hero::after {
   background: radial-gradient(58% 72% at 74% 52%, rgba(214, 163, 72, .20), rgba(214, 163, 72, 0) 70%);
 }
 @keyframes bx-photo-in {
-  from { opacity: 0; transform: scale(1.06); }
+  from { opacity: 0; }
   to   { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {

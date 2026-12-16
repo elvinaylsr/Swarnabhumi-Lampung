@@ -5595,20 +5595,42 @@ body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { max-width: min(31
   body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { font-size: .95rem; line-height: 1.7; }
 }
 
-
 /* ==========================================================================
-   TRANSISI HALAMAN — View Transitions API bawaan browser (lintas dokumen)
-   Tidak ada elemen, overlay, atau JavaScript tambahan. Browser memotret halaman
-   lama dan halaman baru, lalu menyambungkannya dengan crossfade halus.
-   Semua halaman yang memuat style.css otomatis ikut (termasuk subfolder).
-   Browser yang belum mendukung mengabaikan aturan ini: navigasi tetap normal.
+   TRANSISI HALAMAN — panel espresso naik menutup layar, lalu terangkat
+   membuka halaman baru. Nama brand dan ornamen emas diambil dari footer situs.
+   - Panel menutup layar di halaman lama: diatur script.js (blok di paling bawah).
+   - Panel terangkat di halaman baru: diatur CSS View Transitions (tanpa kedip).
    ========================================================================== */
 @view-transition { navigation: auto; }
 
-::view-transition-group(root) { animation-duration: .45s; }
-::view-transition-old(root),
-::view-transition-new(root) { animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+.pt-panel { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+  background: var(--deep-espresso, #2A2623); color: var(--warm-ivory, #ECE5DB);
+  box-shadow: 0 -3px 0 var(--antique-gold, #BFA576);
+  transform: translateY(101%); pointer-events: none; will-change: transform;
+  transition: transform .6s cubic-bezier(.76, 0, .24, 1); }
+.pt-panel.is-in { transform: translateY(0); pointer-events: auto; }
+.pt-panel.is-out { transform: translateY(-101%); }
+
+.pt-mark { display: grid; justify-items: center; gap: 1.1rem; opacity: 0; transform: translateY(12px);
+  transition: opacity .35s ease .22s, transform .55s cubic-bezier(.22, .61, .36, 1) .22s; }
+.pt-panel.is-in .pt-mark { opacity: 1; transform: none; }
+.pt-orn { display: block; position: relative; width: min(180px, 50vw); height: 9px; }
+.pt-orn::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+  background: linear-gradient(90deg, transparent, #BFA576 30%, #BFA576 70%, transparent); }
+.pt-orn::after { content: ""; position: absolute; left: 50%; top: 0; width: 9px; height: 9px; background: #BFA576;
+  transform: translateX(-50%) rotate(45deg); box-shadow: 0 0 0 5px #2A2623; }
+.pt-name { margin: 0; padding-left: .16em; font: 600 clamp(1.2rem, 2.6vw, 1.7rem)/1.1 "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  letter-spacing: .16em; text-transform: uppercase; }
+.pt-name span { color: #E0CFAE; }
+
+/* Halaman baru: snapshot lama (yang masih tertutup panel) terangkat ke atas, membuka halaman baru di bawahnya */
+::view-transition-group(root) { animation-duration: .7s; }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 2; animation: pt-lift .7s cubic-bezier(.76, 0, .24, 1) both; }
+::view-transition-new(root) { animation: none; }
+@keyframes pt-lift { to { clip-path: inset(0 0 100% 0); } }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  @view-transition { navigation: none; }
+  .pt-panel { display: none; }
 }

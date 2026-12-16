@@ -5597,37 +5597,18 @@ body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { max-width: min(31
 
 
 /* ==========================================================================
-   TRANSISI HALAMAN — panel kolom vertikal (logika di script.js, blok "TRANSISI HALAMAN")
-   Panel naik dari bawah menutup layar, halaman berpindah di baliknya, lalu panel
-   yang sama terangkat ke atas. Hanya panel: tanpa logo, teks, atau ornamen.
+   TRANSISI HALAMAN — View Transitions API bawaan browser (lintas dokumen)
+   Tidak ada elemen, overlay, atau JavaScript tambahan. Browser memotret halaman
+   lama dan halaman baru, lalu menyambungkannya dengan crossfade halus.
+   Semua halaman yang memuat style.css otomatis ikut (termasuk subfolder).
+   Browser yang belum mendukung mengabaikan aturan ini: navigasi tetap normal.
    ========================================================================== */
-:root { --pt-n: 6; --pt-a: #292522; --pt-b: #36322F; }
-@media (max-width: 900px) { :root { --pt-n: 5; } }
-@media (max-width: 600px) { :root { --pt-n: 4; } }
+@view-transition { navigation: auto; }
 
-/* Penutup statis: menutup layar sejak paint pertama halaman tujuan (kelas dipasang skrip kecil di <head>) */
-html.pt-enter::after {
-  content: ""; position: fixed; inset: 0; z-index: 9998; pointer-events: none;
-  background: repeating-linear-gradient(90deg,
-    var(--pt-a) 0, var(--pt-a) calc(100% / var(--pt-n)),
-    var(--pt-b) calc(100% / var(--pt-n)), var(--pt-b) calc(200% / var(--pt-n)));
-  animation: pt-failsafe .01s linear 3.5s forwards; /* jaring pengaman bila JS gagal */
+::view-transition-group(root) { animation-duration: .45s; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
-@keyframes pt-failsafe { to { opacity: 0; visibility: hidden; } }
-
-.pt { --pt-ease: cubic-bezier(.76, 0, .24, 1);
-  position: fixed; inset: 0; z-index: 9999; display: flex; overflow: hidden;
-  touch-action: none; overscroll-behavior: contain; }
-.pt-panel { --bg: var(--pt-a); position: relative; flex: 1 1 0; background: var(--bg);
-  box-shadow: 1px 0 0 var(--bg); /* menutup celah antar kolom */
-  transform: translate3d(0, 100%, 0); will-change: transform; }
-.pt-panel:nth-child(even) { --bg: var(--pt-b); }
-
-.pt-cover .pt-panel { transform: translate3d(0, 0, 0);
-  transition: transform var(--pt-in, 520ms) var(--pt-ease) calc(var(--i) * var(--pt-stagger, 55ms)); }
-.pt-covered .pt-panel { transform: translate3d(0, 0, 0); }
-.pt-reveal .pt-panel { transform: translate3d(0, -100%, 0);
-  transition: transform var(--pt-out, 700ms) var(--pt-ease) calc(var(--i) * var(--pt-stagger, 55ms)); }
-
-@media (prefers-reduced-motion: reduce) { html.pt-enter::after, .pt { display: none; } }
-@media print { html.pt-enter::after, .pt { display: none; } }

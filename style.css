@@ -5860,3 +5860,23 @@ body.dk[data-page="tentang.html"] .ab-gal-cap { display: none; }
   body.dk[data-page="tentang.html"] .ab-stats dt { font-size: .7rem; }
   body.dk[data-page="tentang.html"] .ab-jump a { padding-inline: .9rem; font-size: .8rem; }
 }
+
+/* ==========================================================================
+   TENTANG v42 — foto tidak membesar/terpotong di HP (<= 900px)
+   Background hero dibatasi setinggi layar (bukan setinggi seluruh section),
+   lalu memudar ke warna gelap. Foto galeri diberi rasio tetap.
+   ========================================================================== */
+@media (max-width: 900px) {
+  body.dk[data-page="tentang.html"] .ab-intro {
+    background:
+      linear-gradient(180deg, rgba(30, 26, 24, .72) 0, rgba(30, 26, 24, .6) 45%, rgba(38, 34, 32, 0) 100%) 0 0 / 100% min(100svh, 760px) no-repeat,
+      linear-gradient(180deg, rgba(38, 34, 32, 0) 0, #262220 100%) 0 0 / 100% min(100svh, 760px) no-repeat,
+      var(--hero-bg, url("asset/bandar%20lampung%20city%20light.jpeg")) 50% 0 / auto min(100svh, 760px) no-repeat,
+      #262220;
+  }
+  body.dk[data-page="tentang.html"] .ab-gallery { max-width: 100%; }
+  body.dk[data-page="tentang.html"] .ab-gallery figure { max-height: none; }
+  body.dk[data-page="tentang.html"] .ab-gallery img {
+    width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; max-height: 46svh;
+  }
+}

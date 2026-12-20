@@ -339,6 +339,20 @@
     if(img.complete&&img.naturalWidth===0){next(img);}
   });
 })();
+/* Background hero: foto city light dicari otomatis ke beberapa ekstensi umum (CSS tidak bisa fallback sendiri). */
+(function(){
+  var hero=document.querySelector('.ab-intro');
+  if(!hero) return;
+  var base='asset/bandar%20lampung%20city%20light.';
+  var exts=['jpeg','jpg','png','webp','JPEG','JPG','PNG','WEBP'];
+  (function tryNext(i){
+    if(i>=exts.length) return;
+    var im=new Image();
+    im.onload=function(){hero.style.setProperty('--hero-bg','url("'+base+exts[i]+'")');};
+    im.onerror=function(){tryNext(i+1);};
+    im.src=base+exts[i];
+  })(0);
+})();
 </script>
 <script src="script.js?v=17"></script>
 </body>

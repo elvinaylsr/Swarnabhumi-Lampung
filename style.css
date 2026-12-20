@@ -3491,11 +3491,12 @@ body.dk .pw-card { border: 1px solid rgba(205, 182, 140, .35); border-radius: 22
 body.dk .pw-card:hover { transform: translateY(-6px); border-color: var(--d-gold); box-shadow: 0 44px 70px -34px rgba(0, 0, 0, .98), 0 0 0 1px rgba(205, 182, 140, .3); }
 body.dk .pw-card::before { content: ""; position: absolute; inset: .75rem; z-index: 1; border: 1px solid rgba(233, 221, 200, 0); border-radius: 15px; pointer-events: none; transition: border-color .5s, inset .6s var(--d-ease); }
 body.dk .pw-card:hover::before { border-color: rgba(233, 221, 200, .45); inset: .55rem; }
-body.dk .pw-card::after { background: linear-gradient(to top, rgba(var(--pw-shade), .96) 0%, rgba(var(--pw-shade), .7) 36%, rgba(var(--pw-shade), .1) 72%, rgba(var(--pw-shade), .25) 100%); }
+body.dk .pw-card::after { background: linear-gradient(to top, rgba(var(--pw-shade), .97) 0%, rgba(var(--pw-shade), .9) 28%, rgba(var(--pw-shade), .62) 50%, rgba(var(--pw-shade), .14) 76%, rgba(var(--pw-shade), .3) 100%); }
 body.dk .pw-card:focus-visible { outline-color: var(--d-gold-l); }
-body.dk .pw-tag { background: rgba(37, 37, 37, .55); color: var(--d-champ); border: 1px solid rgba(233, 221, 200, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-family: var(--sans); letter-spacing: .1em; text-transform: uppercase; font-size: .68rem; z-index: 2; }
+body.dk .pw-tag { background: rgba(30, 27, 25, .78); color: #F5EEDF; border: 1px solid rgba(233, 221, 200, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-family: var(--sans); letter-spacing: .1em; text-transform: uppercase; font-size: .68rem; z-index: 2; }
 body.dk .pw-price { background: var(--d-gold); color: #252525; font-family: var(--sans); font-weight: 700; z-index: 2; -webkit-backdrop-filter: none; backdrop-filter: none; }
-body.dk .pw-loc { color: var(--d-gold-l); font-family: var(--sans); }
+body.dk .pw-loc { color: var(--d-gold-l); font-family: var(--sans); text-shadow: 0 1px 8px rgba(20, 17, 15, .75); }
+body.dk .pw-card h2, body.dk .pw-card h3, body.dk .pw-desc { text-shadow: 0 1px 14px rgba(20, 17, 15, .55); }
 body.dk .pw-card h2, body.dk .pw-card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.85rem; line-height: 1.05; letter-spacing: -.01em; color: var(--d-ivory); }
 body.dk .pw-card--feature h2 { font-size: clamp(2.2rem, 3.4vw, 3rem); }
 body.dk .pw-desc { color: rgba(244, 237, 224, .88); font-family: var(--sans); }

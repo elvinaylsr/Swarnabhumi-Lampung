@@ -5775,3 +5775,22 @@ body.dk[data-page="tentang.html"] .ab-gal-cap { display: none; }
   body.dk[data-page="tentang.html"] .ab-gal-main::before { translate: -9px -9px; }
   body.dk[data-page="tentang.html"] .ab-gal-b img { border-width: 4px; }
 }
+
+/* =========================================================
+   PAGE TRANSITION — View Transitions API bawaan browser
+   Pindah halaman (index, tentang, budaya, potensi, pariwisata, dan
+   halaman detail) memudar halus tanpa overlay atau elemen tambahan.
+   Browser yang belum mendukung otomatis memakai perpindahan biasa.
+   Untuk mematikan: hapus blok ini.
+   ========================================================= */
+@view-transition { navigation: auto; }
+
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in  { from { opacity: 0; transform: translateY(10px); } }
+
+::view-transition-old(root) { animation: vt-out .28s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in .5s cubic-bezier(.22, 1, .36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

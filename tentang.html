@@ -57,13 +57,15 @@
     </header>
     <div class="ab-gallery reveal">
       <figure class="ab-gal-main">
-        <img src="asset/bandar%20lampung%20city%20light.jpg" alt="Gemerlap lampu Kota Bandar Lampung" width="1200" height="900" fetchpriority="high">
-        <figcaption>Bandar Lampung</figcaption>
+        <img src="asset/bandar lampung.jpg" alt="Pemandangan Kota Bandar Lampung saat senja">
       </figure>
-      <figure class="ab-gal-side">
-        <img src="asset/bukit%20aslan.jpg" alt="Pemandangan Bukit Aslan" width="900" height="600" loading="lazy">
-        <figcaption>Bukit Aslan</figcaption>
+      <figure class="ab-gal-a">
+        <img src="asset/bandar%20lampung%20city%20light.jpg" data-alt-ext alt="Gemerlap lampu Kota Bandar Lampung" loading="lazy">
       </figure>
+      <figure class="ab-gal-b">
+        <img src="asset/bukit%20aslan.jpg" data-alt-ext alt="Pemandangan Bukit Aslan" loading="lazy">
+      </figure>
+      <p class="ab-gal-cap">Bandar Lampung &middot; Bukit Aslan</p>
     </div>
   </div>
 </section>
@@ -326,6 +328,23 @@
 <button type="button" class="to-top" id="toTop" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* Foto galeri hero: kalau ekstensi file belum cocok, coba ekstensi umum lain; kalau tetap tidak ada, kotaknya disembunyikan.
+   Hapus blok ini setelah nama file di asset/ dipastikan benar. */
+(function(){
+  var exts=['jpeg','png','webp','JPG','PNG'];
+  function next(img){
+    var i=+(img.getAttribute('data-try')||0);
+    if(i>=exts.length){img.closest('figure').hidden=true;return;}
+    img.setAttribute('data-try',i+1);
+    img.src=img.src.replace(/\.[A-Za-z]+(\?.*)?$/,'.'+exts[i]);
+  }
+  document.querySelectorAll('.ab-gallery img[data-alt-ext]').forEach(function(img){
+    img.addEventListener('error',function(){next(img);});
+    if(img.complete&&img.naturalWidth===0){next(img);}
+  });
+})();
+</script>
 <script src="script.js?v=17"></script>
 </body>
 </html>

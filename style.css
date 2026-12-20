@@ -5656,19 +5656,19 @@ body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { max-width: min(31
 .about .ab-gallery {
   --gal-gap: 6px;
   --gal-r: 6px;
-  --pos-main: 50% 50%;   /* titik fokus foto besar (x y) */
-  --pos-a: 50% 50%;      /* titik fokus foto kecil kiri */
-  --pos-b: 50% 50%;      /* titik fokus foto kecil kanan */
+  --pos-main: 50% 45%;   /* titik fokus foto besar (x y) */
+  --pos-a: 50% 88%;      /* foto kecil kiri: turun ke arah lampu kota */
+  --pos-b: 50% 62%;      /* foto kecil kanan: langit senja + bunga */
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gal-gap);
   width: 100%;
   min-width: 0;
 }
 .about .ab-gallery figure { position: relative; margin: 0; min-width: 0; overflow: hidden; border-radius: var(--gal-r); background: #3a3430; }
-.about .ab-gal-main { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 3; }
-.about .ab-gal-a { grid-column: 1 / span 2; grid-row: 2; align-self: stretch; }
-.about .ab-gal-b { grid-column: 3 / -1; grid-row: 2; aspect-ratio: 3 / 2; }
+.about .ab-gal-main { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 10 / 9; }
+.about .ab-gal-a { grid-column: 1; grid-row: 2; aspect-ratio: 5 / 4; }
+.about .ab-gal-b { grid-column: 2; grid-row: 2; aspect-ratio: 5 / 4; }
 .about .ab-gallery img {
   position: absolute; inset: 0;
   display: block; width: 100%; height: 100%;
@@ -5678,6 +5678,8 @@ body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { max-width: min(31
 .about .ab-gal-main img { object-position: var(--pos-main); }
 .about .ab-gal-a img { object-position: var(--pos-a); }
 .about .ab-gal-b img { object-position: var(--pos-b); }
+.about .ab-gal-a img { filter: saturate(1.05) contrast(1.04) brightness(1.1); }  /* foto malam diangkat sedikit agar seimbang dengan foto senja */
+.about .ab-gal-b img { filter: saturate(.94) contrast(1.02) brightness(.98); }
 .about .ab-gal-cap {
   grid-column: 1 / -1; grid-row: 3;
   margin: .55rem 0 0;
@@ -5690,5 +5692,5 @@ body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { max-width: min(31
   .about .ab-gallery { max-width: 640px; margin-inline: auto; }
 }
 @media (max-width: 520px) {
-  .about .ab-gal-main { aspect-ratio: 5 / 4; }
+  .about .ab-gal-main { aspect-ratio: 1 / 1; }
 }

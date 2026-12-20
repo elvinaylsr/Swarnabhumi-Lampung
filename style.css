@@ -5802,3 +5802,61 @@ body.dk[data-page="tentang.html"] .ab-gal-cap { display: none; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
+
+/* ==========================================================================
+   TENTANG v41 — hero tidak kepotong di HP (<= 900px)
+   Hanya halaman tentang.html; desktop tidak berubah. Blok ini sengaja paling bawah.
+   - isi hero tidak tertutup tab bar bawah
+   - kartu angka & tombol melipat rapi, tidak melebar keluar layar
+   - bingkai emas foto tidak terpotong overflow section
+   - tujuan tombol "Letak geografis" tidak tertutup navbar saat scroll
+   ========================================================================== */
+@media (max-width: 900px) {
+  body.dk[data-page="tentang.html"] .ab-intro {
+    overflow: visible;                       /* bingkai emas & bayangan foto tidak terpotong */
+    overflow-x: clip;                        /* tetap cegah geser horizontal */
+    min-height: 0;
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));   /* ruang untuk tab bar */
+  }
+  body.dk[data-page="tentang.html"] .ab-hero {
+    padding-block: 2rem 2.5rem;
+    gap: 2rem;
+  }
+  body.dk[data-page="tentang.html"] .ab-hero-text { min-width: 0; }
+
+  /* judul: ukuran mengikuti lebar layar, kata panjang tidak melewati tepi */
+  body.dk[data-page="tentang.html"] .ab-hero h1 {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    overflow-wrap: anywhere;
+  }
+
+  /* kartu angka: tinggi mengikuti isi, jumlah kolom mengikuti banyak kartu */
+  body.dk[data-page="tentang.html"] .ab-stats {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    max-width: 100%;
+    gap: .6rem;
+  }
+  body.dk[data-page="tentang.html"] .ab-stats > div { min-width: 0; padding: .8rem .75rem; }
+  body.dk[data-page="tentang.html"] .ab-stats dd { font-size: clamp(1.7rem, 8vw, 2.1rem); }
+
+  /* tombol: melipat ke baris berikutnya bila tidak muat */
+  body.dk[data-page="tentang.html"] .ab-jump { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: flex-start; }
+  body.dk[data-page="tentang.html"] .ab-jump a { min-width: 0; max-width: 100%; white-space: normal; }
+
+  /* foto: sedikit ruang kiri-atas untuk bingkai emas, lebar tidak melebihi layar */
+  body.dk[data-page="tentang.html"] .ab-gallery {
+    width: 100%; max-width: 100%; box-sizing: border-box;
+    padding: 14px 0 0 14px; justify-self: stretch;
+  }
+  body.dk[data-page="tentang.html"] .ab-gallery img { max-width: 100%; }
+
+  /* tujuan anchor tidak menyelip di bawah header saat tombol ditekan */
+  body.dk[data-page="tentang.html"] [id] { scroll-margin-top: calc(var(--nav-h, 72px) + 12px); }
+}
+
+@media (max-width: 380px) {
+  body.dk[data-page="tentang.html"] .ab-hero h1 { font-size: 2.35rem; }
+  body.dk[data-page="tentang.html"] .ab-stats dt { font-size: .7rem; }
+  body.dk[data-page="tentang.html"] .ab-jump a { padding-inline: .9rem; font-size: .8rem; }
+}

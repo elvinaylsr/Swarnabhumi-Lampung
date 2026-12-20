@@ -976,34 +976,92 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
 })();
 
 /* =========================================================
-   PARALLAX GAMBAR HERO — Potensi Daerah & Pariwisata
-   Gambar bergeser lebih pelan dari isi halaman saat di-scroll (layar lebar saja).
-   Tanpa zoom. Tidak jalan bila pengguna memilih "kurangi gerakan".
-   Untuk mengatur kekuatan: ubah angka "speed" di daftar ITEMS.
+   PARALLAX GAMBAR HERO — Potensi Daerah & detail Pariwisata
+   Gambar hero (<img> yang memenuhi wadahnya) bergeser lebih pelan dari
+   isi halaman saat di-scroll. Gerakan dipasang langsung lewat inline
+   transform, jadi tidak butuh aturan CSS tambahan. Hanya layar > 900px.
+   Tidak jalan bila pengguna memilih "kurangi gerakan".
+   Parallax Menara Siger (Beranda) ada di blok "EFEK GERAK" dan tidak diubah.
+
+   Atur lewat atribut HTML (opsional):
+     data-parallax="img" | "bg"  -> ikutkan elemen ini (bg = background-image CSS)
+     data-parallax="off"         -> jangan diberi parallax
+     data-parallax-speed="0.2"   -> kekuatan efek (default 0.15)
    ========================================================= */
 (function () {
   "use strict";
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // [gambar, wadah, speed (0-1), batas geser sebagai pecahan tinggi wadah | piksel tetap]
-  var ITEMS = [
-    [".potensi-hero-image", ".potensi-hero", 0.22, { frac: 0.22 }],
-    [".pw-hero > img",      ".pw-hero",      0.20, { frac: 0.20 }],
-    [".pw-head-photo",      ".pw-head",      0.10, { px: 48 }]
-  ];
-  var wide = matchMedia("(min-width: 901px)");
-  var list = [], ticking = false;
+  var SPEED = 0.15;       // kekuatan default (0.05 halus ... 0.3 kuat)
+  var ONLY_WIDE = true;   // true = hanya layar > 900px
+  var IMG_SELECTORS = [".potensi-hero > img", ".pw-hero > img", "[data-parallax='img']"];
+  var BG_SELECTOR = "[data-parallax='bg']";
+  // .pw-head-photo sengaja tidak ikut: fotonya ditampilkan utuh tanpa dipotong
+  var SKIP = ".siger-visual, .siger-hero, .pw-card, .bd-lightbox, [data-parallax='off']";
 
-  function init() {
-    ITEMS.forEach(function (it) {
-      var img = document.querySelector(it[0]), host = document.querySelector(it[1]);
-      if (img && host) list.push({ img: img, host: host, speed: it[2], cap: it[3] });
+  var wide = matchMedia("(min-width: 901px)");
+  var items = [], ticking = false;
+
+  function has(el) { return items.some(function (o) { return o.el === el; }); }
+  function speedOf(el) {
+    var s = parseFloat(el.getAttribute("data-parallax-speed"));
+    return isNaN(s) ? SPEED : s;
+  }
+
+  function collect() {
+    IMG_SELECTORS.forEach(function (sel) {
+      Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
+        if (el.tagName !== "IMG" || has(el) || el.closest(SKIP)) return;
+        var host = el.closest("[data-parallax-host]") || el.parentElement;
+        if (!host) return;
+        if (getComputedStyle(host).overflow === "visible") host.style.overflow = "hidden";
+        el.style.willChange = "transform";
+        items.push({ el: el, host: host, mode: "img", speed: speedOf(el), top: false });
+      });
     });
-    if (!list.length) return;
-    update();
-    addEventListener("scroll", request, { passive: true });
-    addEventListener("resize", request, { passive: true });
-    if (wide.addEventListener) wide.addEventListener("change", request);
+    Array.prototype.forEach.call(document.querySelectorAll(BG_SELECTOR), function (el) {
+      if (has(el) || el.closest(SKIP)) return;
+      if (!el.style.backgroundSize) el.style.backgroundSize = "cover";
+      items.push({ el: el, host: el, mode: "bg", speed: speedOf(el), top: false });
+    });
+  }
+
+  // Hero di bagian paling atas halaman: mulai dari posisi 0 lalu bergeser turun.
+  // Hero di tengah halaman: bergerak dua arah mengikuti posisinya di layar.
+  function measure() {
+    items.forEach(function (o) {
+      o.top = o.host.getBoundingClientRect().top + scrollY < innerHeight * 0.6;
+      if (o.mode === "img") o.el.style.transformOrigin = o.top ? "50% 100%" : "50% 50%";
+    });
+  }
+
+  function reset(o) {
+    if (o.mode === "img") o.el.style.transform = "";
+    else o.el.style.backgroundPosition = "";
+  }
+
+  function update() {
+    ticking = false;
+    var on = !ONLY_WIDE || wide.matches, vh = innerHeight;
+    items.forEach(function (o) {
+      if (!on) { reset(o); return; }
+      var r = o.host.getBoundingClientRect();
+      if (r.bottom < -150 || r.top > vh + 150) return;
+      var k;
+      if (o.top) {
+        k = Math.max(0, Math.min(1, -r.top / r.height));              // 0 ... 1
+      } else {
+        var p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+        k = (p - 0.5) * 2;                                             // -1 ... +1
+      }
+      if (o.mode === "img") {
+        var y = k * r.height * o.speed;
+        var sc = o.top ? 1 + o.speed : 1 + 2 * o.speed;
+        o.el.style.transform = "translate3d(0," + y.toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ")";
+      } else {
+        o.el.style.backgroundPosition = "center " + (50 + k * o.speed * 160).toFixed(1) + "%";
+      }
+    });
   }
 
   function request() {
@@ -1012,20 +1070,16 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
     requestAnimationFrame(update);
   }
 
-  function update() {
-    ticking = false;
-    var on = wide.matches;
-    list.forEach(function (o) {
-      var v = 0;
-      if (on) {
-        var r = o.host.getBoundingClientRect();
-        var cap = o.cap.px != null ? o.cap.px : r.height * o.cap.frac;
-        v = Math.min(Math.max(0, -r.top) * o.speed, cap);
-      }
-      o.img.style.setProperty("--py", v.toFixed(1) + "px");
-    });
+  function init() {
+    collect();
+    if (!items.length) return;
+    measure();
+    update();
+    addEventListener("scroll", request, { passive: true });
+    addEventListener("resize", function () { measure(); request(); }, { passive: true });
+    if (wide.addEventListener) wide.addEventListener("change", request);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  if (document.readyState === "complete") init();
+  else addEventListener("load", init);
 })();

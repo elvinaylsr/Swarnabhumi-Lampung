@@ -5648,52 +5648,47 @@ body.dk[data-page="budaya.html"] .bx-hero p:not(.bx-eyebrow) { max-width: min(31
 }
 
 /* ==========================================================================
-   TENTANG — foto hero editorial: satu foto utama besar + satu foto pendukung.
-   Class baru (.ab-gallery), tidak memakai .ab-photo agar tidak bentrok dengan
-   aturan lama. Atur potongan foto lewat --pos-main / --pos-side.
+   TENTANG — foto hero editorial ala travel magazine:
+   satu foto besar di atas, dua foto lebih kecil berdampingan di bawahnya,
+   jarak antarfoto tipis. Class baru (.ab-gallery), tidak memakai .ab-photo.
+   Atur potongan foto lewat --pos-main / --pos-a / --pos-b.
    ========================================================================== */
 .about .ab-gallery {
-  --gal-gap: clamp(.6rem, 1.2vw, .9rem);
-  --pos-main: 50% 55%;   /* titik fokus foto utama (x y) */
-  --pos-side: 50% 45%;   /* titik fokus foto pendukung (x y) */
+  --gal-gap: 6px;
+  --gal-r: 6px;
+  --pos-main: 50% 50%;   /* titik fokus foto besar (x y) */
+  --pos-a: 50% 50%;      /* titik fokus foto kecil kiri */
+  --pos-b: 50% 50%;      /* titik fokus foto kecil kanan */
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gal-gap);
-  row-gap: clamp(1rem, 2vw, 1.4rem);
-  align-items: start;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gal-gap);
   width: 100%;
   min-width: 0;
 }
-.about .ab-gal-main { grid-column: 1 / span 11; grid-row: 1; margin: 0; min-width: 0; }
-.about .ab-gal-side { grid-column: 6 / -1; grid-row: 2; margin: 0; min-width: 0; }
-.about .ab-gal-main img,
-.about .ab-gal-side img {
-  display: block;
-  width: 100%;
-  height: auto;
+.about .ab-gallery figure { position: relative; margin: 0; min-width: 0; overflow: hidden; border-radius: var(--gal-r); background: #3a3430; }
+.about .ab-gal-main { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 3; }
+.about .ab-gal-a { grid-column: 1 / span 2; grid-row: 2; align-self: stretch; }
+.about .ab-gal-b { grid-column: 3 / -1; grid-row: 2; aspect-ratio: 3 / 2; }
+.about .ab-gallery img {
+  position: absolute; inset: 0;
+  display: block; width: 100%; height: 100%;
   object-fit: cover;
-  border-radius: var(--r);
-  background: var(--cream);
   filter: saturate(1.03) contrast(1.04) brightness(.96);
 }
-.about .ab-gal-main img { aspect-ratio: 4 / 3; max-height: min(64svh, 520px); object-position: var(--pos-main); }
-.about .ab-gal-side img { aspect-ratio: 3 / 2; max-height: min(34svh, 260px); object-position: var(--pos-side); }
-.about .ab-gal-main figcaption,
-.about .ab-gal-side figcaption {
-  margin-top: .7rem;
+.about .ab-gal-main img { object-position: var(--pos-main); }
+.about .ab-gal-a img { object-position: var(--pos-a); }
+.about .ab-gal-b img { object-position: var(--pos-b); }
+.about .ab-gal-cap {
+  grid-column: 1 / -1; grid-row: 3;
+  margin: .55rem 0 0;
   font: 600 .68rem/1.4 var(--sans);
   letter-spacing: .16em;
   text-transform: uppercase;
-  text-align: left;
-  color: var(--muted);
+  color: var(--d-ivory-70, #CBC2B8);
 }
 @media (max-width: 960px) {
   .about .ab-gallery { max-width: 640px; margin-inline: auto; }
-  .about .ab-gal-main img { aspect-ratio: 16 / 10; max-height: 56svh; }
 }
 @media (max-width: 520px) {
-  .about .ab-gal-main { grid-column: 1 / -1; }
-  .about .ab-gal-side { grid-column: 5 / -1; }
-  .about .ab-gal-main img { aspect-ratio: 4 / 3; max-height: 46svh; border-radius: 14px; }
-  .about .ab-gal-side img { border-radius: 14px; }
+  .about .ab-gal-main { aspect-ratio: 5 / 4; }
 }

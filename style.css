@@ -4678,14 +4678,14 @@ body.dk[data-page="tentang.html"] .ab-gallery img {
   position: static; display: block; width: 100%; height: auto;
   object-fit: contain; border-radius: 4px;
 }
-body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 1 / 10; grid-row: 1; box-shadow: none; }
+body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 1 / 8; grid-row: 1; box-shadow: none; }
 body.dk[data-page="tentang.html"] .ab-gal-main img { filter: saturate(1.06) contrast(1.04) brightness(1.06); box-shadow: 0 30px 56px -26px rgba(0, 0, 0, .8); }
 /* garis emas tipis bergeser di belakang foto utama (identitas Swarnabhumi) */
 body.dk[data-page="tentang.html"] .ab-gal-main::before {
   content: ""; position: absolute; inset: 0; z-index: -1; translate: -14px -14px;
   border: 1px solid rgba(201, 176, 132, .8); border-radius: 4px;
 }
-body.dk[data-page="tentang.html"] .ab-gal-b { grid-column: 6 / -1; grid-row: 2; }
+body.dk[data-page="tentang.html"] .ab-gal-b { grid-column: 6 / -1; grid-row: 2; }   /* lebar sama (7 kolom) dengan foto utama */
 body.dk[data-page="tentang.html"] .ab-gal-b img {
   filter: saturate(.98) contrast(1.03) brightness(1.02);
   border: 5px solid #ECE5DB; box-shadow: 0 26px 46px -22px rgba(0, 0, 0, .7);
@@ -4704,7 +4704,7 @@ body.dk[data-page="tentang.html"] .ab-gal-cap { display: none; }
   body.dk[data-page="tentang.html"] .ab-gallery { justify-self: center; max-width: 520px; margin-inline: auto; padding: 14px 0 0 14px; }
 }
 @media (max-width: 520px) {
-  body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 1 / 11; }
+  body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 1 / 10; }
   body.dk[data-page="tentang.html"] .ab-gal-b { grid-column: 4 / -1; }
   body.dk[data-page="tentang.html"] .ab-hero h1 em { margin-left: .5em; }
   body.dk[data-page="tentang.html"] .ab-gal-main::before { translate: -9px -9px; }

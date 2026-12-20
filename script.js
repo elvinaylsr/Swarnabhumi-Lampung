@@ -977,22 +977,23 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
 
 /* =========================================================
    PARALLAX GAMBAR HERO — Potensi Daerah & detail Pariwisata
-   Gambar hero (<img> yang memenuhi wadahnya) bergeser lebih pelan dari
-   isi halaman saat di-scroll. Gerakan dipasang langsung lewat inline
-   transform, jadi tidak butuh aturan CSS tambahan. Hanya layar > 900px.
-   Tidak jalan bila pengguna memilih "kurangi gerakan".
+   Tanpa zoom: yang digeser adalah posisi gambar di dalam bingkainya
+   (object-position), jadi tampilan awal sama persis dengan aslinya dan
+   gambar baru bergeser lebih pelan dari isi halaman saat di-scroll.
+   Hanya untuk gambar ber-object-fit: cover yang punya sisa tinggi.
+   Hanya layar > 900px. Tidak jalan bila pengguna memilih "kurangi gerakan".
    Parallax Menara Siger (Beranda) ada di blok "EFEK GERAK" dan tidak diubah.
 
    Atur lewat atribut HTML (opsional):
      data-parallax="img" | "bg"  -> ikutkan elemen ini (bg = background-image CSS)
      data-parallax="off"         -> jangan diberi parallax
-     data-parallax-speed="0.2"   -> kekuatan efek (default 0.15)
+     data-parallax-speed="0.3"   -> kekuatan efek (default 0.2)
    ========================================================= */
 (function () {
   "use strict";
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  var SPEED = 0.15;       // kekuatan default (0.05 halus ... 0.3 kuat)
+  var SPEED = 0.2;        // kekuatan default (0.1 halus ... 0.4 kuat)
   var ONLY_WIDE = true;   // true = hanya layar > 900px
   var IMG_SELECTORS = [".potensi-hero > img", ".pw-hero > img", "[data-parallax='img']"];
   var BG_SELECTOR = "[data-parallax='bg']";
@@ -1013,10 +1014,12 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
       Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
         if (el.tagName !== "IMG" || has(el) || el.closest(SKIP)) return;
         var host = el.closest("[data-parallax-host]") || el.parentElement;
-        if (!host) return;
-        if (getComputedStyle(host).overflow === "visible") host.style.overflow = "hidden";
-        el.style.willChange = "transform";
-        items.push({ el: el, host: host, mode: "img", speed: speedOf(el), top: false });
+        var cs = getComputedStyle(el);
+        if (!host || cs.objectFit !== "cover") return;   // tanpa cover = harus di-zoom, jadi dilewati
+        var pos = (cs.objectPosition || "50% 50%").split(" ");
+        var y0 = parseFloat(pos[1]);
+        if (isNaN(y0) || String(pos[1]).indexOf("%") === -1) y0 = 50;
+        items.push({ el: el, host: host, mode: "img", speed: speedOf(el), top: false, x: pos[0] || "50%", y0: y0 });
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll(BG_SELECTOR), function (el) {
@@ -1026,17 +1029,16 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
     });
   }
 
-  // Hero di bagian paling atas halaman: mulai dari posisi 0 lalu bergeser turun.
+  // Hero di bagian paling atas halaman: mulai dari posisi aslinya lalu bergeser.
   // Hero di tengah halaman: bergerak dua arah mengikuti posisinya di layar.
   function measure() {
     items.forEach(function (o) {
       o.top = o.host.getBoundingClientRect().top + scrollY < innerHeight * 0.6;
-      if (o.mode === "img") o.el.style.transformOrigin = o.top ? "50% 100%" : "50% 50%";
     });
   }
 
   function reset(o) {
-    if (o.mode === "img") o.el.style.transform = "";
+    if (o.mode === "img") o.el.style.objectPosition = "";
     else o.el.style.backgroundPosition = "";
   }
 
@@ -1055,9 +1057,14 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
         k = (p - 0.5) * 2;                                             // -1 ... +1
       }
       if (o.mode === "img") {
-        var y = k * r.height * o.speed;
-        var sc = o.top ? 1 + o.speed : 1 + 2 * o.speed;
-        o.el.style.transform = "translate3d(0," + y.toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ")";
+        var nw = o.el.naturalWidth, nh = o.el.naturalHeight;
+        if (!nw || !nh) return;
+        var bw = o.el.clientWidth, bh = o.el.clientHeight;
+        var over = nh * Math.max(bw / nw, bh / nh) - bh;               // sisa tinggi gambar di luar bingkai
+        if (over < 2) return;
+        var shift = k * bh * o.speed;
+        var y = Math.max(0, Math.min(100, o.y0 - shift / over * 100));
+        o.el.style.objectPosition = o.x + " " + y.toFixed(2) + "%";
       } else {
         o.el.style.backgroundPosition = "center " + (50 + k * o.speed * 160).toFixed(1) + "%";
       }

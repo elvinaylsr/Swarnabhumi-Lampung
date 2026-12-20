@@ -4647,37 +4647,45 @@ body.dk[data-page="tentang.html"] .ab-intro::before,
 body.dk[data-page="tentang.html"] .ab-hero::after { content: none; display: none; }   /* motif dan glow dihapus */
 body.dk[data-page="tentang.html"] .ab-hero { padding-block: clamp(3rem, 6vw, 5.5rem) clamp(3.5rem, 7vw, 6rem); }
 
-/* ---------- foto pendukung: komposisi editorial asimetris ---------- */
+/* ---------- judul: lebih ramping agar tidak menabrak area foto ---------- */
+body.dk[data-page="tentang.html"] .ab-hero {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5.2fr);
+  gap: clamp(2rem, 4.5vw, 5rem);
+  align-items: center;
+}
+body.dk[data-page="tentang.html"] .ab-hero h1 { font-size: clamp(2.7rem, 4.6vw, 4.8rem); max-width: 100%; text-wrap: balance; }
+
+/* ---------- foto pendukung: asimetris, rasio mengikuti foto asli (tidak di-crop) ----------
+   Foto memakai tinggi otomatis, jadi container selalu seukuran gambarnya.
+   city light di kanan atas, Bukit Aslan di kiri bawah; keduanya tidak saling menimpa. */
 body.dk[data-page="tentang.html"] .ab-gallery {
-  display: block; position: relative; width: 100%; max-width: 560px; justify-self: end;
-  aspect-ratio: 1 / 1.04;
-  --pos-main: 50% 38%; --pos-b: 50% 62%;
+  display: grid; position: relative;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  row-gap: clamp(1.1rem, 2.2vw, 2rem);
+  width: 100%; max-width: 600px; justify-self: end; align-self: center;
+  aspect-ratio: auto;
 }
-body.dk[data-page="tentang.html"] .ab-gallery figure { position: absolute; margin: 0; grid-area: auto; background: #3a3430; }
-/* city light: portrait tinggi di kanan, dengan garis emas tipis bergeser di belakangnya */
-body.dk[data-page="tentang.html"] .ab-gal-main {
-  top: 0; right: 0; width: 62%; aspect-ratio: 4 / 5; border-radius: 3px;
-  box-shadow: 0 30px 56px -26px rgba(0, 0, 0, .8);
-  overflow: hidden;
+body.dk[data-page="tentang.html"] .ab-gallery figure {
+  position: relative; margin: 0; min-width: 0; overflow: visible; background: transparent;
+  aspect-ratio: auto; border-radius: 4px;
 }
-body.dk[data-page="tentang.html"] .ab-gallery img { width: 100%; height: 100%; object-fit: cover; }
-body.dk[data-page="tentang.html"] .ab-gal-main img { filter: saturate(1.06) contrast(1.04) brightness(1.08); border-radius: 3px; }
-body.dk[data-page="tentang.html"] .ab-gallery::before {
-  content: ""; position: absolute; top: 0; right: 0; width: 62%; aspect-ratio: 4 / 5; translate: -16px 16px;
-  border: 1px solid rgba(201, 176, 132, .8); border-radius: 3px;
+body.dk[data-page="tentang.html"] .ab-gallery img {
+  position: static; display: block; width: 100%; height: auto;
+  object-fit: contain; border-radius: 4px;
 }
-/* Bukit Aslan: lanskap lebih lebar, turun ke kiri-bawah dan menimpa sudut foto utama */
-body.dk[data-page="tentang.html"] .ab-gal-b {
-  left: 0; bottom: 0; width: 56%; aspect-ratio: 5 / 4; border-radius: 3px;
-  border: 5px solid #ECE5DB;
-  box-shadow: 0 26px 46px -22px rgba(0, 0, 0, .7);
+body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 4 / -1; grid-row: 1; box-shadow: none; }
+body.dk[data-page="tentang.html"] .ab-gal-main img { filter: saturate(1.06) contrast(1.04) brightness(1.06); box-shadow: 0 30px 56px -26px rgba(0, 0, 0, .8); }
+/* garis emas tipis bergeser di belakang foto utama (identitas Swarnabhumi) */
+body.dk[data-page="tentang.html"] .ab-gal-main::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; translate: -14px 14px;
+  border: 1px solid rgba(201, 176, 132, .8); border-radius: 4px;
 }
-body.dk[data-page="tentang.html"] .ab-gal-b img { inset: 0; filter: saturate(.98) contrast(1.03) brightness(1.02); }
-/* keterangan vertikal di sisi kiri foto utama */
-body.dk[data-page="tentang.html"] .ab-gal-cap {
-  position: absolute; left: calc(38% - 3.5rem); top: 3%; z-index: 2; color: #E3D3B4; text-transform: uppercase; width: auto; margin: 0; grid-area: auto;
-  white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg);
+body.dk[data-page="tentang.html"] .ab-gal-b { grid-column: 1 / 9; grid-row: 2; }
+body.dk[data-page="tentang.html"] .ab-gal-b img {
+  filter: saturate(.98) contrast(1.03) brightness(1.02);
+  border: 5px solid #ECE5DB; box-shadow: 0 26px 46px -22px rgba(0, 0, 0, .7);
 }
+body.dk[data-page="tentang.html"] .ab-gal-cap { display: none; }
 
 @media (max-width: 960px) {
   body.dk[data-page="tentang.html"] .ab-intro {
@@ -4686,11 +4694,13 @@ body.dk[data-page="tentang.html"] .ab-gal-cap {
       url("asset/bandar%20lampung.jpg") 50% 40% / cover no-repeat,
       #262220;
   }
-  body.dk[data-page="tentang.html"] .ab-gallery { justify-self: center; max-width: 520px; margin-inline: auto; }
+  body.dk[data-page="tentang.html"] .ab-hero { grid-template-columns: minmax(0, 1fr); }
+  body.dk[data-page="tentang.html"] .ab-hero h1 { font-size: clamp(2.4rem, 8vw, 3.6rem); }
+  body.dk[data-page="tentang.html"] .ab-gallery { justify-self: center; max-width: 520px; margin-inline: auto; padding-bottom: 14px; }
 }
 @media (max-width: 520px) {
-  body.dk[data-page="tentang.html"] .ab-gal-main { width: 68%; }
-  body.dk[data-page="tentang.html"] .ab-gallery::before { width: 68%; translate: -10px 10px; }
-  body.dk[data-page="tentang.html"] .ab-gal-b { width: 58%; border-width: 4px; }
-  body.dk[data-page="tentang.html"] .ab-gal-cap { font-size: .58rem; left: calc(32% - 2.6rem); }
+  body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 3 / -1; }
+  body.dk[data-page="tentang.html"] .ab-gal-b { grid-column: 1 / 10; }
+  body.dk[data-page="tentang.html"] .ab-gal-main::before { translate: -9px 9px; }
+  body.dk[data-page="tentang.html"] .ab-gal-b img { border-width: 4px; }
 }

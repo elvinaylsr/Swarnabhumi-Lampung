@@ -5880,3 +5880,31 @@ body.dk[data-page="tentang.html"] .ab-gal-cap { display: none; }
     width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; max-height: 46svh;
   }
 }
+
+/* ==========================================================================
+   TENTANG v43 — galeri HP dirapikan (<= 900px)
+   Foto utama selebar kolom dengan bingkai emas sejajar, foto kedua menumpuk
+   sedikit di kanan bawahnya (gaya editorial), tanpa celah kosong besar.
+   Header diberi latar gradasi gelap agar teks tidak menabrak logo saat scroll.
+   ========================================================================== */
+@media (max-width: 900px) {
+  body.dk[data-page="tentang.html"] .ab-gallery {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: 0; padding: 12px 0 0 12px; max-width: 520px; margin-inline: auto;
+  }
+  body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 1 / -1; grid-row: 1; }
+  body.dk[data-page="tentang.html"] .ab-gal-main::before { translate: -12px -12px; }
+  body.dk[data-page="tentang.html"] .ab-gal-main img { aspect-ratio: 4 / 3; max-height: none; object-fit: cover; }
+  body.dk[data-page="tentang.html"] .ab-gal-b { grid-column: 5 / -1; grid-row: 2; margin-top: -2.25rem; position: relative; z-index: 1; }
+  body.dk[data-page="tentang.html"] .ab-gal-b img { aspect-ratio: 3 / 2; max-height: none; object-fit: cover; }
+
+  /* header: latar gradasi gelap supaya konten yang lewat di bawahnya tidak menabrak logo */
+  body.dk[data-page="tentang.html"] .nav {
+    background: linear-gradient(180deg, rgba(30, 26, 24, .94) 0%, rgba(30, 26, 24, .8) 60%, rgba(30, 26, 24, 0) 100%);
+  }
+}
+@media (max-width: 520px) {
+  body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 1 / -1; }
+  body.dk[data-page="tentang.html"] .ab-gal-b { grid-column: 5 / -1; }
+  body.dk[data-page="tentang.html"] .ab-gal-main::before { translate: -9px -9px; }
+}

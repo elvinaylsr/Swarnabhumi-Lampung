@@ -4736,7 +4736,7 @@ body.dk .nav.scrolled {
 body.dk .nav:has(.menu.open) { background: rgba(37, 33, 30, .98); }
 body.dk .brand-text, body.dk .nav .nav-link { text-shadow: 0 1px 10px rgba(37, 33, 30, .55); }
 /* bagian pertama setiap halaman memberi ruang untuk navbar yang menimpanya */
-body.dk main > :first-child { padding-top: calc(var(--nav-h, 88px) + clamp(2rem, 4vw, 3.5rem)); }
+body.dk main > :first-child:not(.dh):not(:has(> .dh)) { padding-top: calc(var(--nav-h, 88px) + clamp(2rem, 4vw, 3.5rem)); }
 
 
 /* ==========================================================================
@@ -5271,7 +5271,7 @@ body.dk:has(.dh) .nav {
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  min-height: clamp(540px, calc(100svh - var(--nav-h, 88px)), 740px);
+  min-height: clamp(620px, 100svh, 820px);   /* sudah termasuk area navbar yang menimpa hero */
   background: var(--dh-light);
   overflow: hidden;
 }
@@ -5282,7 +5282,7 @@ body.dk:has(.dh) .nav {
   display: flex;
   align-items: center;
   background: var(--dh-dark);
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 2.5rem) clamp(3.5rem, 6vw, 5rem) clamp(4.25rem, 8vw, 8.5rem);
+  padding: calc(var(--nav-h, 88px) + clamp(1.5rem, 3vw, 2.5rem)) clamp(1.25rem, 3vw, 2.5rem) clamp(3.5rem, 6vw, 5rem) clamp(4.25rem, 8vw, 8.5rem);
 }
 .dh-text::after {               /* garis emas kecil penutup panel */
   content: "";
@@ -5304,7 +5304,7 @@ body.dk:has(.dh) .nav {
   letter-spacing: .3em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: rgba(236, 229, 219, .42);
+  color: rgba(236, 229, 219, .68);
 }
 .dh-text-in {
   width: 100%;
@@ -5369,21 +5369,22 @@ body.dk:has(.dh) .nav {
 /* tautan kembali */
 .dh-back {
   display: inline-flex; align-items: center; gap: .7rem;
-  padding: .3rem 0 .55rem;
+  min-height: 48px;
+  padding: .85rem 1.5rem;
   font: 600 .74rem/1 var(--sans, "DM Sans", sans-serif);
   letter-spacing: .2em;
   text-transform: uppercase;
   color: var(--dh-gold);
-  border-bottom: 1px solid rgba(201, 176, 132, .55);
-  transition: color .25s, border-color .25s, gap .25s;
+  border: 1px solid var(--dh-gold);
+  transition: color .25s, background-color .25s, border-color .25s, gap .25s;
 }
-.dh-back:hover { color: var(--dh-champ); border-color: var(--dh-champ); gap: 1rem; }
+.dh-back:hover, .dh-back:focus-visible { background: var(--dh-gold); color: var(--dh-dark); border-color: var(--dh-gold); gap: 1rem; }
 
 /* ---------------------------------------------------------- PANEL FOTO */
 .dh-media {
   display: flex; flex-direction: column; justify-content: center;
   background: var(--dh-light);
-  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3.25rem) 0;
+  padding: calc(var(--nav-h, 88px) + clamp(1.5rem, 3vw, 2.5rem)) clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3.25rem) 0;
 }
 .dh-fig {
   position: relative;
@@ -5394,7 +5395,7 @@ body.dk:has(.dh) .nav {
   content: "";
   position: absolute;
   inset: var(--dh-frame) calc(-1 * var(--dh-frame)) calc(-1 * var(--dh-frame)) var(--dh-frame);
-  border: 1px solid rgba(176, 141, 79, .85);
+  border: 1.5px solid var(--dh-gold);
   z-index: -1;
   pointer-events: none;
 }
@@ -5424,11 +5425,11 @@ body.dk:has(.dh) .nav {
   .dh { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .dh-side { display: none; }
   .dh-text {
-    padding: 2.25rem var(--gutter, 20px) 4.25rem;
+    padding: calc(var(--nav-h, 72px) + 2rem) var(--gutter, 20px) 4.25rem;
   }
   .dh-text::after { left: var(--gutter, 20px); bottom: 1.75rem; }
   .dh-text-in { max-width: 36rem; padding-right: 0; }
-  .dh-media { padding: 0 calc(var(--gutter, 20px) + var(--dh-frame)) 2.25rem var(--gutter, 20px); }
+  .dh-media { padding: 0 calc(var(--gutter, 20px) + var(--dh-frame)) 2.25rem var(--gutter, 20px); }  /* ruang navbar sudah di .dh-text */
   .dh-fig { margin: -2.25rem 0 0; }  /* foto sedikit menjorok naik ke panel gelap */
   .dh-fig img { aspect-ratio: 4 / 3; }
   .dh-fig figcaption { text-align: left; }

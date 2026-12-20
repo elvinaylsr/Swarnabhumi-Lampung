@@ -4649,11 +4649,16 @@ body.dk[data-page="tentang.html"] .ab-hero { padding-block: clamp(3rem, 6vw, 5.5
 
 /* ---------- judul: lebih ramping agar tidak menabrak area foto ---------- */
 body.dk[data-page="tentang.html"] .ab-hero {
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5.2fr);
-  gap: clamp(2rem, 4.5vw, 5rem);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 4vw, 4.5rem);
   align-items: center;
 }
-body.dk[data-page="tentang.html"] .ab-hero h1 { font-size: clamp(2.7rem, 4.6vw, 4.8rem); max-width: 100%; text-wrap: balance; }
+body.dk[data-page="tentang.html"] .ab-hero h1 {
+  font-size: clamp(3.1rem, 6vw, 6rem); line-height: .94; letter-spacing: -.025em; font-weight: 500; max-width: 100%;
+}
+/* "Mengenal" kecil sebagai pembuka, "Provinsi" (italic emas) menjorok, "Lampung" besar di bawahnya */
+body.dk[data-page="tentang.html"] .ab-hero h1::first-line { font-size: .44em; line-height: 1.5; letter-spacing: .01em; color: #D6CDC3; }
+body.dk[data-page="tentang.html"] .ab-hero h1 em { display: block; margin: .06em 0 0 .72em; }
 
 /* ---------- foto pendukung: asimetris, rasio mengikuti foto asli (tidak di-crop) ----------
    Foto memakai tinggi otomatis, jadi container selalu seukuran gambarnya.
@@ -4661,8 +4666,8 @@ body.dk[data-page="tentang.html"] .ab-hero h1 { font-size: clamp(2.7rem, 4.6vw, 
 body.dk[data-page="tentang.html"] .ab-gallery {
   display: grid; position: relative;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  row-gap: clamp(1.1rem, 2.2vw, 2rem);
-  width: 100%; max-width: 600px; justify-self: end; align-self: center;
+  row-gap: 0;
+  width: 100%; max-width: 700px; justify-self: end; align-self: center;
   aspect-ratio: auto;
 }
 body.dk[data-page="tentang.html"] .ab-gallery figure {
@@ -4673,14 +4678,14 @@ body.dk[data-page="tentang.html"] .ab-gallery img {
   position: static; display: block; width: 100%; height: auto;
   object-fit: contain; border-radius: 4px;
 }
-body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 4 / -1; grid-row: 1; box-shadow: none; }
+body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 3 / -1; grid-row: 1; box-shadow: none; }
 body.dk[data-page="tentang.html"] .ab-gal-main img { filter: saturate(1.06) contrast(1.04) brightness(1.06); box-shadow: 0 30px 56px -26px rgba(0, 0, 0, .8); }
 /* garis emas tipis bergeser di belakang foto utama (identitas Swarnabhumi) */
 body.dk[data-page="tentang.html"] .ab-gal-main::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; translate: -14px 14px;
+  content: ""; position: absolute; inset: 0; z-index: -1; translate: 14px -14px;
   border: 1px solid rgba(201, 176, 132, .8); border-radius: 4px;
 }
-body.dk[data-page="tentang.html"] .ab-gal-b { grid-column: 1 / 9; grid-row: 2; }
+body.dk[data-page="tentang.html"] .ab-gal-b { grid-column: 1 / 7; grid-row: 2; margin-top: calc(-1 * clamp(1rem, 2.2vw, 2rem)); z-index: 2; }
 body.dk[data-page="tentang.html"] .ab-gal-b img {
   filter: saturate(.98) contrast(1.03) brightness(1.02);
   border: 5px solid #ECE5DB; box-shadow: 0 26px 46px -22px rgba(0, 0, 0, .7);
@@ -4695,12 +4700,13 @@ body.dk[data-page="tentang.html"] .ab-gal-cap { display: none; }
       #262220;
   }
   body.dk[data-page="tentang.html"] .ab-hero { grid-template-columns: minmax(0, 1fr); }
-  body.dk[data-page="tentang.html"] .ab-hero h1 { font-size: clamp(2.4rem, 8vw, 3.6rem); }
+  body.dk[data-page="tentang.html"] .ab-hero h1 { font-size: clamp(2.9rem, 13vw, 4.6rem); }
   body.dk[data-page="tentang.html"] .ab-gallery { justify-self: center; max-width: 520px; margin-inline: auto; padding-bottom: 14px; }
 }
 @media (max-width: 520px) {
-  body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 3 / -1; }
-  body.dk[data-page="tentang.html"] .ab-gal-b { grid-column: 1 / 10; }
-  body.dk[data-page="tentang.html"] .ab-gal-main::before { translate: -9px 9px; }
+  body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 2 / -1; }
+  body.dk[data-page="tentang.html"] .ab-gal-b { grid-column: 1 / 8; }
+  body.dk[data-page="tentang.html"] .ab-hero h1 em { margin-left: .5em; }
+  body.dk[data-page="tentang.html"] .ab-gal-main::before { translate: 9px -9px; }
   body.dk[data-page="tentang.html"] .ab-gal-b img { border-width: 4px; }
 }

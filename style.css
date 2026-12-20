@@ -5908,3 +5908,28 @@ body.dk[data-page="tentang.html"] .ab-gal-cap { display: none; }
   body.dk[data-page="tentang.html"] .ab-gal-b { grid-column: 5 / -1; }
   body.dk[data-page="tentang.html"] .ab-gal-main::before { translate: -9px -9px; }
 }
+
+/* ==========================================================================
+   TENTANG v44 — galeri HP: foto tidak dipotong & tidak saling menumpuk
+   (menimpa blok v42 dan v43, hanya layar <= 900px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  body.dk[data-page="tentang.html"] .ab-gallery {
+    row-gap: 1rem;
+    padding: 12px 0 0 12px;
+  }
+  body.dk[data-page="tentang.html"] .ab-gal-main { grid-column: 1 / -1; }
+  body.dk[data-page="tentang.html"] .ab-gal-b {
+    grid-column: 4 / -1;
+    margin-top: 0;
+    position: static;
+  }
+  body.dk[data-page="tentang.html"] .ab-gal-main img,
+  body.dk[data-page="tentang.html"] .ab-gal-b img {
+    aspect-ratio: auto;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+  body.dk[data-page="tentang.html"] .ab-hero { padding-bottom: 1rem; }
+}

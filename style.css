@@ -5936,75 +5936,88 @@ body.dk[data-page="tentang.html"] .ab-gal-cap { display: none; }
 
 
 /* ==========================================================================
-   hero-terang.css v2 — Hero Beranda: foto penuh, overlay netral & transparan
-   Tanpa tint cokelat. Tempel di paling bawah style.css (ganti blok v1),
-   atau pasang sebagai file terpisah setelah home-hero.css.
+   hero-terang.css v3 — foto terang & penuh, teks tetap terbaca
+   Tempel di paling bawah style.css (ganti blok v1/v2), atau pasang sebagai
+   file terpisah setelah home-hero.css.
    Knob cepat:
-     - kegelapan sisi kiri : .42 / .2 di ".siger-visual::after"
-     - posisi menara       : width: 118% (lebih besar = menara makin ke kanan)
+     - gelap di belakang teks : .55 / .35 di ".siger-text::before"
+     - gelap sisi kiri foto   : .5 / .3 di ".siger-visual::after"
+     - posisi menara          : width: 118% (lebih besar = menara makin ke kanan)
    ========================================================================== */
 
 body.home {
   --ht-ivory: #FFFFFF;
-  --ht-gold-l: #F3E2B3;
+  --ht-gold-l: #F6E7BC;
 }
 
-/* latar netral (hanya terlihat sebelum foto termuat) */
 body.home .siger-hero { background: #1E1E1E; }
 body.home .siger-hero::before { opacity: .03; }
 
 /* ---------- Navbar kaca netral (desktop). Di HP tetap tab bar bawah ---------- */
 @media (min-width: 901px) {
   body.home .nav {
-    background: rgba(0, 0, 0, .14);
+    background: rgba(0, 0, 0, .16);
     -webkit-backdrop-filter: blur(12px) saturate(1.1);
     backdrop-filter: blur(12px) saturate(1.1);
     border-bottom: 1px solid rgba(255, 255, 255, .16);
   }
   body.home .nav.scrolled {
-    background: rgba(30, 30, 30, .8);
+    background: rgba(30, 30, 30, .82);
     border-bottom-color: rgba(255, 255, 255, .12);
   }
 }
 
-/* ---------- Foto: penuh, tanpa fade/mask ke warna lain ---------- */
+/* ---------- Foto: penuh, menara digeser ke kanan ---------- */
 @media (min-width: 861px) {
   body.home .siger-hero .siger-visual img {
-    inset: 0 auto 0 0;          /* menempel kiri, melebar ke kanan */
-    left: 0;
-    width: 118%;                /* menara bergeser ke kanan, menjauh dari judul */
-    height: 100%;
+    inset: 0 auto 0 0 !important;
+    left: 0 !important;
+    width: 118% !important;
+    height: 100% !important;
     object-fit: cover;
     object-position: 50% 35%;
     transform: none;
-    filter: brightness(1.06) saturate(1.08);
+    filter: brightness(1.04) saturate(1.08);
     -webkit-mask-image: none;
             mask-image: none;
   }
-  /* Overlay netral transparan: hanya sedikit di belakang teks, hilang sebelum menara */
+  /* overlay netral di sisi kiri foto, memudar sebelum menara */
   body.home .siger-hero .siger-visual::after {
     background:
-      linear-gradient(90deg, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, .2) 30%, rgba(0, 0, 0, 0) 55%),
+      linear-gradient(90deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .3) 32%, rgba(0, 0, 0, .08) 56%, rgba(0, 0, 0, 0) 70%),
       linear-gradient(180deg, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, 0) 18%);
   }
 }
 @media (max-width: 860px) {
-  body.home .siger-hero .siger-visual img { filter: brightness(1.06) saturate(1.08); }
+  body.home .siger-hero .siger-visual img { filter: brightness(1.05) saturate(1.08); }
 }
 
-/* ---------- Teks ---------- */
-body.home .siger-text .kicker { color: var(--ht-gold-l); }
+/* ---------- Teks: scrim lembut di belakang blok teks (tidak menggelapkan foto lain) ---------- */
+body.home .siger-text { position: relative; isolation: isolate; }
+body.home .siger-text::before {
+  content: "";
+  position: absolute; z-index: -1; pointer-events: none;
+  inset: -3.5rem -7rem -3.5rem -9rem;
+  background: radial-gradient(ellipse 62% 58% at 38% 50%,
+    rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .35) 42%, rgba(0, 0, 0, 0) 100%);
+}
+
+body.home .siger-text .kicker {
+  color: var(--ht-gold-l);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .7);
+}
 body.home .siger-text h1 {
   color: var(--ht-ivory);
-  text-shadow: 0 2px 18px rgba(0, 0, 0, .4);
+  text-shadow: 0 2px 22px rgba(0, 0, 0, .6), 0 1px 3px rgba(0, 0, 0, .4);
 }
 body.home .siger-text h1 em { color: var(--ht-gold-l); }   /* warna solid: aman untuk animasi kata */
 body.home .siger-text .lead {
-  color: rgba(255, 255, 255, .95);
+  color: #FFFFFF;
+  font-weight: 500;
   border-left-color: var(--ht-gold-l);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, .45);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .75), 0 1px 2px rgba(0, 0, 0, .5);
 }
-body.home .siger-text .lead b { color: var(--ht-gold-l); }
+body.home .siger-text .lead b { color: var(--ht-gold-l); font-weight: 700; }
 
 @media (min-width: 861px) {
   body.home .siger-text { max-width: min(40rem, 100%); }
@@ -6023,6 +6036,9 @@ body.home .siger-text .lead b { color: var(--ht-gold-l); }
     padding-block: clamp(1.5rem, 4vh, 3rem) clamp(5rem, 12vh, 7.5rem);
   }
 }
+@media (max-width: 860px) {
+  body.home .siger-text::before { inset: -1.5rem -1rem; background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0,0,0,.4), rgba(0,0,0,0) 100%); }
+}
 
 /* ---------- Tombol ---------- */
 body.home .siger-text .hero-actions .btn {
@@ -6031,12 +6047,10 @@ body.home .siger-text .hero-actions .btn {
   box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .4);
 }
 body.home .siger-text .hero-actions .btn span { color: #231A0B; }
-body.home .siger-text .hero-actions .btn:hover {
-  background: linear-gradient(135deg, #FBEBBD, #EAC062);
-}
+body.home .siger-text .hero-actions .btn:hover { background: linear-gradient(135deg, #FBEBBD, #EAC062); }
 body.home .siger-text .hero-actions .btn-ghost {
-  border: 1.5px solid rgba(255, 255, 255, .7);
-  background: rgba(255, 255, 255, .1);
+  border: 1.5px solid rgba(255, 255, 255, .75);
+  background: rgba(0, 0, 0, .18);
   color: #fff;
 }
 body.home .siger-text .hero-actions .btn-ghost:hover {
@@ -6045,4 +6059,4 @@ body.home .siger-text .hero-actions .btn-ghost:hover {
   color: var(--ht-gold-l);
 }
 
-body.home .hero-scroll { color: var(--ht-gold-l); }
+body.home .hero-scroll { color: var(--ht-gold-l); text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }

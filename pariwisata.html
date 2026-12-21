@@ -115,7 +115,7 @@ body.dk .pw-maps:focus-visible { outline: 2px solid var(--d-gold-l, #E0CFAE); ou
 @media (prefers-reduced-motion: reduce) { body.dk .pw-maps { transition: none; } }
 
 /* background + kolase foto */
-body.dk .pw-head.pw-split { background: linear-gradient(90deg, rgba(30,27,25,.93), rgba(30,27,25,.75) 45%, rgba(30,27,25,.4)), url("asset/background.jpg") center/cover no-repeat; }
+body.dk .pw-head.pw-split { background: linear-gradient(90deg, rgba(30,27,25,.68), rgba(30,27,25,.42) 45%, rgba(30,27,25,.08)), url("asset/background.jpg") center/cover no-repeat; }
 body.dk .pw-head.pw-split::before { content: none; }
 .kl-collage { position: relative; width: 100%; aspect-ratio: 100/90; }
 body.dk .kl-collage img { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h);
@@ -123,6 +123,8 @@ body.dk .kl-collage img { position: absolute; left: var(--x); top: var(--y); wid
 .kl-tape { position: absolute; z-index: 1; right: 9%; top: -1.5%; width: 13%; height: 5%; background: rgba(214,198,166,.75); transform: rotate(3deg); }
 @media (max-width: 900px) { body.dk .kl-collage { width: auto; margin-inline: var(--gutter); } }
 @media (min-width: 901px) { body.dk .pw-split > .pw-collage { grid-area: 1 / 2; } }
+body.dk .pw-split .pw-chip[aria-pressed="false"] { background: rgba(37,33,30,.72); }
+body.dk .pw-split h1, body.dk .pw-split .pw-lede, body.dk .pw-split .pw-kicker { text-shadow: 0 2px 14px rgba(20,17,16,.8); }
 </style>
 </head>
 

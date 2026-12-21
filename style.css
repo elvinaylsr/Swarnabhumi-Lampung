@@ -6099,3 +6099,19 @@ body.dk[data-page="tentang.html"] .ab-intro .ab-gallery figure img {
     max-width: 560px; justify-self: center; margin-inline: auto;
   }
 }
+
+/* TENTANG v46 — bingkai berisi foto, dua foto ditumpuk di atasnya (seperti referensi) */
+body.dk[data-page="tentang.html"] .ab-intro .ab-gallery {
+  display: flex; flex-direction: column; justify-content: center;
+  aspect-ratio: 19 / 20; max-width: 600px; padding: 7%;
+  background:
+    linear-gradient(rgba(30, 26, 24, .12), rgba(30, 26, 24, .28)),
+    var(--hero-bg, url("asset/bandar%20lampung%20city%20light.jpeg")) 50% 60% / auto 100% no-repeat,
+    #262220;
+}
+body.dk[data-page="tentang.html"] .ab-intro .ab-gallery .ab-gal-main { width: 82%; align-self: flex-start; flex: none; }
+body.dk[data-page="tentang.html"] .ab-intro .ab-gallery .ab-gal-b { width: 70%; align-self: flex-end; flex: none; margin: -6% 0 0; }
+body.dk[data-page="tentang.html"] .ab-intro .ab-gallery figure img { outline: 1px solid rgba(236, 229, 219, .85); }
+@media (max-width: 960px) {
+  body.dk[data-page="tentang.html"] .ab-intro .ab-gallery { max-width: 520px; }
+}

@@ -6060,3 +6060,42 @@ body.home .siger-text .hero-actions .btn-ghost:hover {
 }
 
 body.home .hero-scroll { color: var(--ht-gold-l); text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+
+/* ==========================================================================
+   TENTANG v45 — kolase editorial berbingkai (hanya foto hero Tentang)
+   Hapus blok ini untuk kembali ke tampilan sebelumnya.
+   ========================================================================== */
+body.dk[data-page="tentang.html"] .ab-intro .ab-gallery {
+  display: block; box-sizing: border-box;
+  width: 100%; max-width: 680px; justify-self: end; align-self: center;
+  margin-inline: 0;
+  padding: clamp(14px, 2.4vw, 36px);
+  background: rgba(30, 26, 24, .5);
+  border: 1px solid rgba(201, 176, 132, .45);
+  border-radius: 4px;
+}
+body.dk[data-page="tentang.html"] .ab-intro .ab-gallery figure {
+  display: block; margin: 0; padding: 0; overflow: visible; background: none;
+}
+body.dk[data-page="tentang.html"] .ab-intro .ab-gallery figure::before { content: none; }
+body.dk[data-page="tentang.html"] .ab-intro .ab-gallery figure[hidden] { display: none; }
+
+/* foto gedung: utama, kiri atas */
+body.dk[data-page="tentang.html"] .ab-intro .ab-gallery .ab-gal-main { width: 82%; }
+/* foto sunset: kanan bawah, menimpa sedikit tepi bawah foto gedung */
+body.dk[data-page="tentang.html"] .ab-intro .ab-gallery .ab-gal-b {
+  position: relative; z-index: 1;
+  width: 68%; margin: -5% 0 0 auto;
+}
+/* rasio asli, tanpa crop, tanpa filter */
+body.dk[data-page="tentang.html"] .ab-intro .ab-gallery figure img {
+  position: static; display: block;
+  width: 100%; height: auto; max-height: none; aspect-ratio: auto;
+  border: 0; border-radius: 2px; filter: none;
+  box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .85);
+}
+@media (max-width: 960px) {
+  body.dk[data-page="tentang.html"] .ab-intro .ab-gallery {
+    max-width: 560px; justify-self: center; margin-inline: auto;
+  }
+}

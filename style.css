@@ -5933,3 +5933,129 @@ body.dk[data-page="tentang.html"] .ab-gal-cap { display: none; }
   }
   body.dk[data-page="tentang.html"] .ab-hero { padding-bottom: 1rem; }
 }
+
+
+/* ==========================================================================
+   hero-terang.css — Hero Beranda lebih terang, hangat, dan rapi
+   Pasang SETELAH style.css dan home-hero.css di index.html:
+     <link rel="stylesheet" href="hero-terang.css?v=1">
+   Hanya menyentuh body.home. Halaman lain tidak terpengaruh.
+   Knob cepat (cari di file ini):
+     - kegelapan sisi kiri  : angka .5 / .22 di ".siger-visual::after"
+     - lebar foto di kanan  : width: 72% di ".siger-visual img"
+     - kecerahan foto       : brightness(1.1)
+   ========================================================================== */
+
+body.home {
+  --ht-ivory: #FBF3E4;
+  --ht-gold: #E9C46A;
+  --ht-gold-l: #F3DCA2;
+  --ht-warm: 36, 24, 16;           /* cokelat hangat, pengganti hitam charcoal */
+}
+
+/* ---------- Latar & butir film ---------- */
+body.home .siger-hero {
+  background: linear-gradient(105deg, #34261C 0%, #503B29 48%, #7A5A38 100%);
+}
+body.home .siger-hero::before { opacity: .04; }
+
+/* ---------- Navbar kaca (desktop). Di HP tetap pakai tab bar bawah ---------- */
+@media (min-width: 901px) {
+  body.home .nav {
+    background: rgba(var(--ht-warm), .26);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    backdrop-filter: blur(14px) saturate(1.15);
+    border-bottom: 1px solid rgba(255, 244, 225, .16);
+  }
+  body.home .nav.scrolled {
+    background: rgba(var(--ht-warm), .84);
+    border-bottom-color: rgba(233, 196, 106, .28);
+  }
+}
+
+/* ---------- Foto: bergeser ke kanan supaya menara tidak bertabrakan dengan judul ---------- */
+@media (min-width: 861px) {
+  body.home .siger-hero .siger-visual img {
+    inset: 0 0 0 auto;
+    left: auto;
+    width: 72%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 32%;
+    transform: none;
+    filter: brightness(1.1) saturate(1.12) contrast(1.03);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .55) 14%, #000 36%);
+            mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .55) 14%, #000 36%);
+    -webkit-mask-composite: source-over;
+            mask-composite: add;
+  }
+  /* Overlay hangat & tipis: kuat hanya di belakang teks, hilang sebelum menara */
+  body.home .siger-hero .siger-visual::after {
+    background:
+      linear-gradient(90deg, rgba(var(--ht-warm), .5) 0%, rgba(var(--ht-warm), .22) 30%, rgba(var(--ht-warm), 0) 56%),
+      linear-gradient(180deg, rgba(var(--ht-warm), .42) 0%, rgba(var(--ht-warm), 0) 20%),
+      linear-gradient(0deg, rgba(var(--ht-warm), .38) 0%, rgba(var(--ht-warm), 0) 26%),
+      radial-gradient(55% 60% at 78% 38%, rgba(255, 214, 140, .16), transparent 70%);
+  }
+}
+@media (max-width: 860px) {
+  body.home .siger-hero .siger-visual img { filter: brightness(1.08) saturate(1.1); }
+}
+
+/* ---------- Teks ---------- */
+body.home .siger-text .kicker { color: var(--ht-gold-l); }
+body.home .siger-text h1 {
+  color: var(--ht-ivory);
+  text-shadow: 0 2px 20px rgba(var(--ht-warm), .5);
+}
+body.home .siger-text h1 em { color: var(--ht-gold-l); }   /* warna solid: aman untuk animasi kata (mt-i) */
+body.home .siger-text .lead {
+  color: rgba(255, 248, 235, .95);
+  border-left-color: var(--ht-gold);
+  text-shadow: 0 1px 12px rgba(var(--ht-warm), .5);
+}
+body.home .siger-text .lead b { color: var(--ht-gold-l); }
+
+@media (min-width: 861px) {
+  body.home .siger-text { max-width: min(40rem, 100%); }
+  body.home .siger-text h1 {
+    font-size: clamp(2.5rem, 4.5vw, 4.4rem);
+    line-height: 1.05;
+    margin-bottom: 1.3rem;
+  }
+  body.home .siger-text .lead {
+    max-width: 34rem;
+    font-size: clamp(1rem, 1.15vw, 1.1rem);
+    line-height: 1.75;
+    margin-bottom: 1.9rem;
+  }
+  /* ruang bawah dikurangi agar tombol selalu terlihat di layar pertama */
+  body.home .siger-grid {
+    padding-block: clamp(1.5rem, 4vh, 3rem) clamp(5rem, 12vh, 7.5rem);
+  }
+}
+
+/* ---------- Tombol ---------- */
+body.home .siger-text .hero-actions .btn {
+  background: linear-gradient(135deg, #F6DE9E, #E0AE45);
+  color: #2B1B0B;
+  box-shadow: 0 14px 30px -12px rgba(224, 174, 69, .7), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+body.home .siger-text .hero-actions .btn span { color: #2B1B0B; }
+body.home .siger-text .hero-actions .btn:hover {
+  background: linear-gradient(135deg, #FBE8B4, #E8B955);
+  box-shadow: 0 18px 36px -12px rgba(224, 174, 69, .85), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+body.home .siger-text .hero-actions .btn-ghost {
+  border: 1.5px solid rgba(255, 244, 225, .7);
+  background: rgba(255, 244, 225, .12);
+  color: var(--ht-ivory);
+}
+body.home .siger-text .hero-actions .btn-ghost:hover {
+  background: rgba(255, 244, 225, .24);
+  border-color: var(--ht-gold-l);
+  color: var(--ht-gold-l);
+}
+
+/* ---------- Petunjuk gulir ---------- */
+body.home .hero-scroll { color: var(--ht-gold-l); }

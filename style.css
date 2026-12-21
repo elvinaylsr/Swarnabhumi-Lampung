@@ -6228,3 +6228,5 @@ body.home .siger-hero .orn { opacity: .17; }
 body.home .siger-hero .siger-text::before {
   background: radial-gradient(ellipse 38% 50% at 40% 50%, rgba(0,0,0,.34), rgba(0,0,0,.2) 42%, rgba(0,0,0,0) 100%);
 }
+
+body.home .nav:not(.scrolled) { background: rgba(30, 27, 25, .38); }

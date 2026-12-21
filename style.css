@@ -6142,3 +6142,69 @@ body.dk[data-page="tentang.html"] .ab-intro .ab-gallery .ab-gal-b { width: 70%; 
 @media (min-width: 901px) {
   .about .ab-id .ab-id-list li { padding-top: .5rem; }
 }
+
+
+/* ==========================================================================
+   TENTANG v42 — peta wilayah: Clean Editorial Minimalist
+   Hanya berlaku di #wilayah pada tentang.html
+   ========================================================================== */
+body.dk[data-page="tentang.html"] #wilayah { --m-ivory:#F8F5EE; --m-fill:#EDE6DA; --m-line:#DDD4C6; --m-edge:#8A7B6C; --m-ink:#302923; --m-text:#5A524C; --m-rose:#B98579; --m-rose-ink:#80524A; }
+
+/* kartu peta */
+body.dk[data-page="tentang.html"] #wilayah .interactive-map-box { background:var(--m-ivory); border:1px solid var(--m-line); border-radius:10px; box-shadow:none; }
+body.dk[data-page="tentang.html"] #wilayah .interactive-map-box::before, body.dk[data-page="tentang.html"] #wilayah .ab-map-title::before { display:none; }
+body.dk[data-page="tentang.html"] #wilayah .map-toolbar { align-items:flex-end; justify-content:space-between; padding:0 0 .9rem; margin:0; border:0; border-bottom:1px solid var(--m-line); }
+body.dk[data-page="tentang.html"] #wilayah .ab-map-title { font-family:var(--serif); font-size:1.65rem; color:var(--m-ink); margin:0 0 .15rem; }
+body.dk[data-page="tentang.html"] #wilayah .map-hover-label { color:var(--m-text); font-weight:500; margin:0; }
+
+/* legenda */
+body.dk[data-page="tentang.html"] #wilayah .map-legend { display:flex; flex-wrap:wrap; gap:1rem; font-size:.78rem; color:var(--m-text); }
+body.dk[data-page="tentang.html"] #wilayah .map-legend span { display:inline-flex; align-items:center; gap:.4rem; padding:0; border:0; border-radius:0; background:none; color:var(--m-text); }
+body.dk[data-page="tentang.html"] #wilayah .map-legend i { width:11px; height:11px; border:1px solid var(--m-edge); border-radius:2px; }
+body.dk[data-page="tentang.html"] #wilayah .map-legend .lg-kab { background:var(--m-fill); border-color:var(--m-edge); }
+body.dk[data-page="tentang.html"] #wilayah .map-legend .lg-kota { width:9px; height:9px; background:var(--m-ink); border-color:var(--m-ink); border-radius:0; transform:rotate(45deg); }
+body.dk[data-page="tentang.html"] #wilayah .map-legend .lg-on { background:var(--m-rose); border-color:#6F453D; }
+
+/* peta: jalan dan nama tempat dibuat samar */
+body.dk[data-page="tentang.html"] #wilayah .svg-map-wrap { margin-top:.9rem; background:var(--m-ivory); border:0; border-radius:4px; box-shadow:none; }
+body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet { background:var(--m-ivory); }
+body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-tile-pane { filter:grayscale(1) contrast(.72) brightness(1.12); opacity:.3; }
+body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-tooltip.lp-label { color:var(--m-text); font:500 .68rem/1.2 var(--sans); text-shadow:none; }
+body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-tooltip.lp-label.is-selected { color:#1F1A16; font-weight:700; }
+body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-bar { border:1px solid var(--m-line); border-radius:4px; box-shadow:none; }
+body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-bar a { background:var(--m-ivory); color:var(--m-ink); border-bottom-color:var(--m-line); }
+body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-bar a:hover { background:var(--m-fill); }
+body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-control-attribution { background:rgba(248,245,238,.85); color:var(--m-text); }
+body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-control-attribution a { color:var(--m-ink); }
+body.dk[data-page="tentang.html"] #wilayah .lp-pin i { width:10px; height:10px; margin:7px; background:var(--m-ink); border:1.5px solid var(--m-ivory); box-shadow:none; }
+body.dk[data-page="tentang.html"] #wilayah .lp-pin.active i { background:var(--m-rose); border-color:#6F453D; transform:rotate(45deg) scale(1.6); }
+body.dk[data-page="tentang.html"] #wilayah .map-note { color:var(--m-text); }
+
+/* daftar wilayah */
+body.dk[data-page="tentang.html"] #wilayah .atlas-side { gap:1rem; }
+body.dk[data-page="tentang.html"] #wilayah .atlas-side .admin-hint { display:none; }
+body.dk[data-page="tentang.html"] #wilayah .region-picker { padding:1.25rem; background:var(--m-ivory); border:1px solid var(--m-line); border-radius:10px; }
+body.dk[data-page="tentang.html"] #wilayah .region-chips-label { color:var(--m-ink); text-transform:none; letter-spacing:0; font-size:.9rem; }
+body.dk[data-page="tentang.html"] #wilayah .region-chips { gap:.4rem; }
+body.dk[data-page="tentang.html"] #wilayah .region-chip { background:transparent; border:1px solid var(--m-line); border-radius:4px; color:var(--m-ink); font-weight:500; }
+body.dk[data-page="tentang.html"] #wilayah .region-chip:hover { background:var(--m-fill); border-color:var(--m-edge); color:var(--m-ink); }
+body.dk[data-page="tentang.html"] #wilayah .region-chip.is-kota::before { background:var(--m-ink); }
+body.dk[data-page="tentang.html"] #wilayah .region-chip.active { background:var(--m-rose); border-color:var(--m-rose); color:#1F1A16; }
+body.dk[data-page="tentang.html"] #wilayah .region-chip.active::after { content:none; }
+
+/* panel informasi */
+body.dk[data-page="tentang.html"] #wilayah .region-drawer { padding:1.5rem; background:var(--m-ivory); color:var(--m-ink); border:1px solid var(--m-line); border-top:3px solid var(--m-rose); border-radius:10px; box-shadow:none; }
+body.dk[data-page="tentang.html"] #wilayah .region-drawer::before, body.dk[data-page="tentang.html"] #wilayah .region-drawer::after { display:none; }
+body.dk[data-page="tentang.html"] #wilayah .region-drawer-top { margin-bottom:.6rem; }
+body.dk[data-page="tentang.html"] #wilayah .region-badge { padding:0; background:none; border:0; color:var(--m-rose-ink); font:600 .82rem var(--sans); letter-spacing:0; text-transform:none; }
+body.dk[data-page="tentang.html"] #wilayah .region-title { font-size:clamp(1.8rem,2.6vw,2.3rem) !important; color:var(--m-ink); }
+body.dk[data-page="tentang.html"] #wilayah .region-capital { color:var(--m-text) !important; border-bottom-color:var(--m-line); margin:.4rem 0 1.1rem; padding-bottom:1rem; }
+body.dk[data-page="tentang.html"] #wilayah .region-detail-list { gap:1rem; }
+body.dk[data-page="tentang.html"] #wilayah .region-detail-list h3 { color:var(--m-ink) !important; font:700 .85rem/1.4 var(--sans); letter-spacing:0; text-transform:none; margin-bottom:.2rem; }
+body.dk[data-page="tentang.html"] #wilayah .region-detail-list h3::before { display:none; }
+body.dk[data-page="tentang.html"] #wilayah .region-detail-list p { color:var(--m-text) !important; font-size:.92rem !important; line-height:1.7; }
+body.dk[data-page="tentang.html"] #wilayah .region-detail-list > div:last-child { padding:0; background:none; box-shadow:none; border-radius:0; }
+body.dk[data-page="tentang.html"] #wilayah .region-nav-bar { border-top-color:var(--m-line); }
+body.dk[data-page="tentang.html"] #wilayah .region-drawer .region-counter { color:var(--m-text) !important; }
+body.dk[data-page="tentang.html"] #wilayah .region-drawer .region-close, body.dk[data-page="tentang.html"] #wilayah .region-drawer .region-step, body.dk[data-page="tentang.html"] #wilayah .region-drawer #regionNext { color:var(--m-ink) !important; -webkit-text-fill-color:var(--m-ink) !important; background:transparent !important; border:1px solid var(--m-line) !important; border-radius:4px; }
+body.dk[data-page="tentang.html"] #wilayah .region-drawer .region-close:hover, body.dk[data-page="tentang.html"] #wilayah .region-drawer .region-step:hover, body.dk[data-page="tentang.html"] #wilayah .region-drawer #regionNext:hover { background:var(--m-fill) !important; border-color:var(--m-edge) !important; }

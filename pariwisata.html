@@ -125,6 +125,14 @@ body.dk .kl-collage img { position: absolute; left: var(--x); top: var(--y); wid
 @media (min-width: 901px) { body.dk .pw-split > .pw-collage { grid-area: 1 / 2; } }
 body.dk .pw-split .pw-chip[aria-pressed="false"] { background: rgba(37,33,30,.72); }
 body.dk .pw-split h1, body.dk .pw-split .pw-lede, body.dk .pw-split .pw-kicker { text-shadow: 0 2px 14px rgba(20,17,16,.8); }
+/* tulisan hero lebih jelas */
+body.dk .pw-split > .pw-intro-copy { position: relative; isolation: isolate; }
+body.dk .pw-split > .pw-intro-copy::before { content: ""; position: absolute; z-index: -1; inset: -5rem -4rem; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(20,17,16,.62), rgba(20,17,16,.45) 55%, rgba(20,17,16,0)); }
+body.dk .pw-split h1 { color: #FFF; }
+body.dk .pw-split .pw-lede { color: #FFF; font-weight: 500; border-left: 2px solid #E0CFAE; }
+body.dk .pw-split .pw-kicker { color: #F6E7BC; }
+body.dk .pw-split h1, body.dk .pw-split .pw-lede, body.dk .pw-split .pw-kicker { text-shadow: 0 1px 3px rgba(0,0,0,.85), 0 2px 18px rgba(0,0,0,.7); }
 </style>
 </head>
 

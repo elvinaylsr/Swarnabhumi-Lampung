@@ -847,7 +847,7 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
 (function(){
   var el=document.getElementById("lampungLeaflet");
   if(!el||!window.L||!window.LAMPUNG_GEO){ if(el) el.textContent="Peta tidak dapat dimuat. Periksa koneksi internet."; return; }
-  var FILL="#EDE6DA",HOVER="#E0D6C6",ROSE="#B98579",EDGE="#8A7B6C",ROSE_EDGE="#6F453D";
+  var FILL="#E9DDC6",HOVER="#DCCBAC",ROSE="#C98F83",EDGE="#FFFFFF";
   var LABEL_FIX={"pesisir-barat":[-5.6,104.3]};
   var KOTA=[["bandar-lampung","Bandar Lampung",-5.43,105.26],["metro","Metro",-5.11,105.31]];
   var bounds=L.latLngBounds([[-6.2,103.5],[-3.7,106.3]]);
@@ -860,19 +860,18 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
   var labels={};
   function st(l){
     var on=sel&&sel.value===l.feature.properties.id;
-    return {color:on?ROSE_EDGE:EDGE,weight:on?2:1,fillColor:on?ROSE:FILL,fillOpacity:on?.9:.78};
+    return {color:EDGE,weight:on?2.2:1.4,opacity:1,fillColor:on?ROSE:FILL,fillOpacity:on?.82:.52};
   }
-  L.geoJSON(window.LAMPUNG_GEO,{style:function(){ return {color:EDGE,weight:1,fillColor:FILL,fillOpacity:.78}; },onEachFeature:function(f,l){
+  L.geoJSON(window.LAMPUNG_GEO,{style:function(){ return {color:EDGE,weight:1.4,opacity:1,fillColor:FILL,fillOpacity:.52}; },onEachFeature:function(f,l){
     var p=f.properties; layers[p.id]=l;
     if(p.kota) l.bindTooltip(p.name,{sticky:true});
     else labels[p.id]=L.tooltip({permanent:true,direction:"center",className:"lp-label"}).setLatLng(LABEL_FIX[p.id]||p.lab).setContent(p.name).addTo(map);
     l.on("click",function(){ pick(p.id); });
-    l.on("mouseover",function(){ if(!sel||sel.value!==p.id) l.setStyle({fillColor:HOVER,fillOpacity:.9}); });
+    l.on("mouseover",function(){ if(!sel||sel.value!==p.id) l.setStyle({fillColor:HOVER,fillOpacity:.65}); });
     l.on("mouseout",function(){ l.setStyle(st(l)); });
   }}).addTo(map);
   KOTA.forEach(function(r){
-    var m=L.marker([r[2],r[3]],{title:r[1],icon:L.divIcon({className:"lp-pin is-kota",html:"<i></i>",iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map);
-    m.bindTooltip(r[1],{direction:"top",offset:[0,-10]});
+    var m=L.marker([r[2],r[3]],{title:r[1],icon:L.divIcon({className:"lp-pin lp-city",html:"<span>"+r[1]+"</span>",iconSize:[104,24],iconAnchor:[52,12]})}).addTo(map);
     m.on("click",function(){ pick(r[0]); });
     markers[r[0]]=m;
   });

@@ -852,7 +852,7 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
   var KOTA=[["bandar-lampung","Bandar Lampung",-5.43,105.26],["metro","Metro",-5.11,105.31]];
   var bounds=L.latLngBounds([[-6.2,103.5],[-3.7,106.3]]);
   var map=L.map(el,{scrollWheelZoom:false,zoomSnap:.25,minZoom:7,maxZoom:15,maxBounds:[[-8,101.5],[-2,108]]});
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Tiles &copy; Esri"}).addTo(map);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>OpenStreetMap</a> contributors"}).addTo(map);
   map.attributionControl.setPrefix(false);
   map.fitBounds(bounds);
   var sel=document.getElementById("regionSelect"),layers={},markers={};

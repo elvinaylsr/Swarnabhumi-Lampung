@@ -847,7 +847,7 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
 (function(){
   var el=document.getElementById("lampungLeaflet");
   if(!el||!window.L||!window.LAMPUNG_GEO){ if(el) el.textContent="Peta tidak dapat dimuat. Periksa koneksi internet."; return; }
-  var PAL=["#E3C58A","#E6A98C","#B5C9A0","#9DBBC4","#C9B8D6","#E8DCC9"];
+  var FILL="#EDE6DA",HOVER="#E0D6C6",ROSE="#B98579",EDGE="#8A7B6C",ROSE_EDGE="#6F453D";
   var LABEL_FIX={"pesisir-barat":[-5.6,104.3]};
   var KOTA=[["bandar-lampung","Bandar Lampung",-5.43,105.26],["metro","Metro",-5.11,105.31]];
   var bounds=L.latLngBounds([[-6.2,103.5],[-3.7,106.3]]);
@@ -857,18 +857,17 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
   map.fitBounds(bounds);
   var sel=document.getElementById("regionSelect"),layers={},markers={};
   function pick(id){ if(sel){ sel.value=id; sel.dispatchEvent(new Event("change")); } }
+  var labels={};
   function st(l){
-    var p=l.feature.properties,a=sel&&sel.value,s={color:"#FFFFFF",weight:1.6,fillColor:PAL[p.c],fillOpacity:.8};
-    if(!a) return s;
-    if(a===p.id) return {color:"#2A2119",weight:3,fillColor:PAL[p.c],fillOpacity:1};
-    s.fillOpacity=.4; return s;
+    var on=sel&&sel.value===l.feature.properties.id;
+    return {color:on?ROSE_EDGE:EDGE,weight:on?2:1,fillColor:on?ROSE:FILL,fillOpacity:on?.9:.78};
   }
-  L.geoJSON(window.LAMPUNG_GEO,{style:function(f){ return {color:"#FFFFFF",weight:1.6,fillColor:PAL[f.properties.c],fillOpacity:.8}; },onEachFeature:function(f,l){
+  L.geoJSON(window.LAMPUNG_GEO,{style:function(){ return {color:EDGE,weight:1,fillColor:FILL,fillOpacity:.78}; },onEachFeature:function(f,l){
     var p=f.properties; layers[p.id]=l;
     if(p.kota) l.bindTooltip(p.name,{sticky:true});
-    else map.openTooltip(p.name,LABEL_FIX[p.id]||p.lab,{permanent:true,direction:"center",className:"lp-label"});
+    else labels[p.id]=L.tooltip({permanent:true,direction:"center",className:"lp-label"}).setLatLng(LABEL_FIX[p.id]||p.lab).setContent(p.name).addTo(map);
     l.on("click",function(){ pick(p.id); });
-    l.on("mouseover",function(){ if(!sel||sel.value!==p.id) l.setStyle({fillOpacity:1}); });
+    l.on("mouseover",function(){ if(!sel||sel.value!==p.id) l.setStyle({fillColor:HOVER,fillOpacity:.9}); });
     l.on("mouseout",function(){ l.setStyle(st(l)); });
   }}).addTo(map);
   KOTA.forEach(function(r){
@@ -880,6 +879,7 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
   function sync(){
     var id=sel&&sel.value;
     Object.keys(markers).forEach(function(k){ var e=markers[k].getElement(); if(e) e.classList.toggle("active",k===id); });
+    Object.keys(labels).forEach(function(k){ var e=labels[k].getElement(); if(e) e.classList.toggle("is-selected",k===id); });
     Object.keys(layers).forEach(function(k){ layers[k].setStyle(st(layers[k])); });
     if(id&&layers[id]){ layers[id].bringToFront(); map.flyToBounds(layers[id].getBounds(),{padding:[24,24],maxZoom:11,duration:.8}); }
     else map.flyToBounds(bounds,{duration:.8});

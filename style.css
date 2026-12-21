@@ -6135,3 +6135,10 @@ body.dk[data-page="tentang.html"] .ab-intro .ab-gallery figure img {
 body.dk[data-page="tentang.html"] .ab-intro .ab-gallery { aspect-ratio: auto; padding: 6%; }
 body.dk[data-page="tentang.html"] .ab-intro .ab-gallery .ab-gal-main { width: 86%; }
 body.dk[data-page="tentang.html"] .ab-intro .ab-gallery .ab-gal-b { width: 70%; margin-top: 4%; }
+
+/* TENTANG: rapatkan jarak judul "Sejarah Singkat" dengan kolom timeline */
+.about #sekilas.sec { padding-bottom: 0; }
+.about #sekilas .ab-head { margin-bottom: 2.5rem; }
+@media (min-width: 901px) {
+  .about .ab-id .ab-id-list li { padding-top: .5rem; }
+}

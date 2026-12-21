@@ -6216,7 +6216,7 @@ body.dk[data-page="tentang.html"] #wilayah .region-chip.is-kota::before { displa
 body.dk[data-page="tentang.html"] #wilayah .map-legend .lg-kab { background:#E9DDC6; }
 
 /* ===== Rapikan hero beranda ===== */
-body.home .siger-hero .orn { display: none !important; }
+body.home .siger-hero .orn { opacity: .17; }
 @media (min-width: 861px) {
   body.home .siger-hero .siger-text h1 { font-size: clamp(2.5rem, 3.7vw, 3.7rem); }
   body.home .siger-hero .siger-text .lead { max-width: 31rem; font-weight: 400; }
@@ -6226,5 +6226,5 @@ body.home .siger-hero .orn { display: none !important; }
   }
 }
 body.home .siger-hero .siger-text::before {
-  background: radial-gradient(ellipse 62% 58% at 38% 50%, rgba(0,0,0,.34), rgba(0,0,0,.2) 42%, rgba(0,0,0,0) 100%);
+  background: radial-gradient(ellipse 38% 50% at 40% 50%, rgba(0,0,0,.34), rgba(0,0,0,.2) 42%, rgba(0,0,0,0) 100%);
 }

@@ -6148,7 +6148,7 @@ body.dk[data-page="tentang.html"] .ab-intro .ab-gallery .ab-gal-b { width: 70%; 
    TENTANG v42 — peta wilayah: Clean Editorial Minimalist
    Hanya berlaku di #wilayah pada tentang.html
    ========================================================================== */
-body.dk[data-page="tentang.html"] #wilayah { --m-ivory:#F8F5EE; --m-fill:#EDE6DA; --m-line:#DDD4C6; --m-edge:#8A7B6C; --m-ink:#302923; --m-text:#5A524C; --m-rose:#B98579; --m-rose-ink:#80524A; }
+body.dk[data-page="tentang.html"] #wilayah { --m-ivory:#F8F5EE; --m-fill:#EDE6DA; --m-line:#DDD4C6; --m-edge:#8A7B6C; --m-ink:#302923; --m-text:#5A524C; --m-rose:#C98F83; --m-rose-ink:#80524A; }
 
 /* kartu peta */
 body.dk[data-page="tentang.html"] #wilayah .interactive-map-box { background:var(--m-ivory); border:1px solid var(--m-line); border-radius:10px; box-shadow:none; }
@@ -6163,12 +6163,12 @@ body.dk[data-page="tentang.html"] #wilayah .map-legend span { display:inline-fle
 body.dk[data-page="tentang.html"] #wilayah .map-legend i { width:11px; height:11px; border:1px solid var(--m-edge); border-radius:2px; }
 body.dk[data-page="tentang.html"] #wilayah .map-legend .lg-kab { background:var(--m-fill); border-color:var(--m-edge); }
 body.dk[data-page="tentang.html"] #wilayah .map-legend .lg-kota { width:9px; height:9px; background:var(--m-ink); border-color:var(--m-ink); border-radius:0; transform:rotate(45deg); }
-body.dk[data-page="tentang.html"] #wilayah .map-legend .lg-on { background:var(--m-rose); border-color:#6F453D; }
+body.dk[data-page="tentang.html"] #wilayah .map-legend .lg-on { background:var(--m-rose); border-color:var(--m-rose); }
 
 /* peta: jalan dan nama tempat dibuat samar */
 body.dk[data-page="tentang.html"] #wilayah .svg-map-wrap { margin-top:.9rem; background:var(--m-ivory); border:0; border-radius:4px; box-shadow:none; }
 body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet { background:var(--m-ivory); }
-body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-tile-pane { filter:grayscale(1) contrast(.72) brightness(1.12); opacity:.3; }
+body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-tile-pane { filter:grayscale(.85) sepia(.15) brightness(.8) contrast(1.5); opacity:.95; }
 body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-tooltip.lp-label { color:var(--m-text); font:500 .68rem/1.2 var(--sans); text-shadow:none; }
 body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-tooltip.lp-label.is-selected { color:#1F1A16; font-weight:700; }
 body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-bar { border:1px solid var(--m-line); border-radius:4px; box-shadow:none; }
@@ -6208,3 +6208,9 @@ body.dk[data-page="tentang.html"] #wilayah .region-nav-bar { border-top-color:va
 body.dk[data-page="tentang.html"] #wilayah .region-drawer .region-counter { color:var(--m-text) !important; }
 body.dk[data-page="tentang.html"] #wilayah .region-drawer .region-close, body.dk[data-page="tentang.html"] #wilayah .region-drawer .region-step, body.dk[data-page="tentang.html"] #wilayah .region-drawer #regionNext { color:var(--m-ink) !important; -webkit-text-fill-color:var(--m-ink) !important; background:transparent !important; border:1px solid var(--m-line) !important; border-radius:4px; }
 body.dk[data-page="tentang.html"] #wilayah .region-drawer .region-close:hover, body.dk[data-page="tentang.html"] #wilayah .region-drawer .region-step:hover, body.dk[data-page="tentang.html"] #wilayah .region-drawer #regionNext:hover { background:var(--m-fill) !important; border-color:var(--m-edge) !important; }
+
+/* v43 — kota hanya berupa nama, tanpa simbol */
+body.dk[data-page="tentang.html"] #wilayah .lp-city span { display:block; text-align:center; white-space:nowrap; font:700 .7rem/24px var(--sans); color:#302923; text-shadow:0 0 3px #F8F5EE, 0 0 4px #F8F5EE; }
+body.dk[data-page="tentang.html"] #wilayah .lp-city:focus-visible span { outline:2px solid #302923; border-radius:3px; }
+body.dk[data-page="tentang.html"] #wilayah .region-chip.is-kota::before { display:none; }
+body.dk[data-page="tentang.html"] #wilayah .map-legend .lg-kab { background:#E9DDC6; }

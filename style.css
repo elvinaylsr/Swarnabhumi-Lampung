@@ -6214,3 +6214,16 @@ body.dk[data-page="tentang.html"] #wilayah .lp-city span { display:block; text-a
 body.dk[data-page="tentang.html"] #wilayah .lp-city:focus-visible span { outline:2px solid #302923; border-radius:3px; }
 body.dk[data-page="tentang.html"] #wilayah .region-chip.is-kota::before { display:none; }
 body.dk[data-page="tentang.html"] #wilayah .map-legend .lg-kab { background:#E9DDC6; }
+
+/* ===== Rapikan hero beranda ===== */
+body.home .siger-hero .orn { display: none !important; }
+@media (min-width: 861px) {
+  /* menara digeser ke kanan supaya tidak tertimpa judul */
+  body.home .siger-hero .siger-visual img {
+    width: 100% !important; left: 14% !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%) !important;
+            mask-image: linear-gradient(90deg, transparent 0, #000 24%) !important;
+  }
+  body.home .siger-hero .siger-text h1 { font-size: clamp(2.5rem, 4vw, 4rem); }
+  body.home .siger-hero .siger-text .lead { max-width: 31rem; font-weight: 400; }
+}

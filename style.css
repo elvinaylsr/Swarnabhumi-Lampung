@@ -6230,3 +6230,31 @@ body.home .siger-hero .siger-text::before {
 }
 
 body.home .nav:not(.scrolled) { background: rgba(30, 27, 25, .38); }
+
+
+/* ===== TENTANG: rapikan hero di desktop. Hapus blok ini untuk kembali ===== */
+@media (min-width: 961px) {
+  /* menu mentok kanan */
+  body.dk[data-page="tentang.html"] .nav .menu { margin: 0 0 0 auto; justify-content: flex-end; }
+
+  /* kurangi ruang kosong */
+  body.dk[data-page="tentang.html"] .ab-intro { min-height: 0; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-hero { min-height: 0; padding-block: 1.25rem 1.5rem; align-items: center; }
+
+  /* judul dan teks lebih ringkas */
+  body.dk[data-page="tentang.html"] .ab-intro .ab-hero h1 { font-size: clamp(2.8rem, min(5.2vw, 9.5vh), 5.2rem); line-height: 1; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-hero h1 em { display: inline; margin: 0; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-hero-text > p:not(.ab-kicker) { margin-top: 1rem; font-size: 1.05rem; line-height: 1.7; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-stats { margin-top: 1.25rem; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-stats > div { padding: .7rem 1rem; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-stats dd { font-size: 2.3rem; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-jump { margin-top: 1.25rem; }
+
+  /* kotak foto tetap ada, pas membungkus dan muat di layar */
+  body.dk[data-page="tentang.html"] .ab-intro .ab-gallery {
+    width: 100%; max-width: min(620px, 66vh); height: auto; min-height: 0;
+    padding: 1.25rem; justify-self: end; align-self: center;
+  }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-gallery .ab-gal-main { width: 90%; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-gallery .ab-gal-b { width: 75%; margin-top: 1rem; }
+}

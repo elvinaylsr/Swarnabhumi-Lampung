@@ -6277,3 +6277,386 @@ body.home .nav:not(.scrolled) { background: rgba(30, 27, 25, .38); }
 /* ===== TENTANG: peta berwarna asli (mirip Google Maps) ===== */
 body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-tile-pane { filter: none; opacity: 1; }
 body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet { background: #AAD3DF; }
+
+/* ==========================================================================
+   BUDAYA — BAGIAN ADAT: EDITORIAL MAJALAH (Pepadun & Saibatin)
+   Hanya menyasar #adat di halaman budaya.html.
+   Palet & tipografi mengikuti identitas Swarnabhumi (--we-*, --bx-serif, --sans).
+   ========================================================================== */
+
+/* Sub-navigasi tipis menuju dua kelompok adat */
+body.dk[data-page="budaya.html"] #adat .ad-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 2.25rem;
+  margin: -1.25rem 0 clamp(2.5rem, 5vw, 4rem);
+  padding: .9rem 0;
+  border-top: 1px solid var(--we-line);
+  border-bottom: 1px solid var(--we-line);
+}
+body.dk[data-page="budaya.html"] #adat .ad-subnav a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .6rem;
+  font: 500 1.25rem/1.2 var(--bx-serif);
+  color: var(--we-char);
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color .25s var(--ease), border-color .25s var(--ease);
+}
+body.dk[data-page="budaya.html"] #adat .ad-subnav a span {
+  font: 600 .7rem/1 var(--sans);
+  letter-spacing: .16em;
+  color: var(--we-gold-ink);
+}
+body.dk[data-page="budaya.html"] #adat .ad-subnav a:hover,
+body.dk[data-page="budaya.html"] #adat .ad-subnav a:focus-visible {
+  color: var(--we-gold-ink);
+  border-bottom-color: var(--we-gold);
+}
+
+/* Kerangka tiap kelompok adat */
+body.dk[data-page="budaya.html"] #adat .ad-group {
+  scroll-margin-top: calc(var(--nav-h, 88px) + var(--bx-bar, 76px) + 1rem);
+}
+body.dk[data-page="budaya.html"] #adat .ad-saibatin {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(3rem, 6vw, 5rem) 0;
+}
+body.dk[data-page="budaya.html"] #adat .ad-saibatin::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--we-cream);
+}
+
+/* Feature utama: foto pengantin besar + pengantar & ciri khas */
+body.dk[data-page="budaya.html"] #adat .ad-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 4.75rem);
+  align-items: start;
+}
+body.dk[data-page="budaya.html"] #adat .ad-feature-reverse {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+}
+
+/* Figur & caption editorial */
+body.dk[data-page="budaya.html"] #adat figure {
+  margin: 0;
+}
+body.dk[data-page="budaya.html"] #adat figcaption {
+  margin-top: .7rem;
+  font: 400 .8rem/1.55 var(--sans);
+  color: var(--we-text);
+}
+
+/* Override proporsi foto khusus #adat agar tidak terpotong & tetap tajam */
+body.dk[data-page="budaya.html"] #adat .bx-zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--we-cream);
+  overflow: hidden;
+}
+body.dk[data-page="budaya.html"] #adat .ad-saibatin .bx-zoom {
+  background: var(--we-ivory);
+}
+body.dk[data-page="budaya.html"] #adat .bx-zoom img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+  background: transparent;
+}
+body.dk[data-page="budaya.html"] #adat .ad-portrait {
+  aspect-ratio: 3 / 4;
+}
+body.dk[data-page="budaya.html"] #adat .ad-portrait img {
+  object-position: center top;
+}
+body.dk[data-page="budaya.html"] #adat .ad-wide .bx-zoom {
+  aspect-ratio: 3 / 2;
+}
+body.dk[data-page="budaya.html"] #adat .ad-wide .bx-zoom img {
+  object-position: center 35%;
+}
+body.dk[data-page="budaya.html"] #adat .ad-ratio-4x3 {
+  aspect-ratio: 4 / 3;
+}
+body.dk[data-page="budaya.html"] #adat .ad-ratio-4x3 img {
+  object-position: center top;
+}
+body.dk[data-page="budaya.html"] #adat .ad-ratio-16x10 {
+  aspect-ratio: 16 / 10;
+}
+body.dk[data-page="budaya.html"] #adat .ad-ratio-16x10 img {
+  object-position: center;
+}
+
+/* Fallback halus bila file foto gagal dimuat */
+body.dk[data-page="budaya.html"] #adat .bx-zoom.is-missing {
+  background: var(--we-cream);
+  border: 1px dashed var(--we-line-strong);
+  cursor: default;
+}
+body.dk[data-page="budaya.html"] #adat .bx-zoom.is-missing img {
+  opacity: 0;
+}
+body.dk[data-page="budaya.html"] #adat .bx-zoom.is-missing::after {
+  content: none;
+}
+
+/* Tipografi editorial kolom pengantar */
+body.dk[data-page="budaya.html"] #adat .ad-intro {
+  padding-top: .25rem;
+}
+body.dk[data-page="budaya.html"] #adat .ad-kicker {
+  margin: 0 0 .85rem;
+  font: 600 .72rem/1.4 var(--sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--we-gold-ink);
+}
+body.dk[data-page="budaya.html"] #adat .ad-intro h3 {
+  margin: 0;
+  font: 500 clamp(2.5rem, 4.4vw, 3.9rem)/.98 var(--bx-serif);
+  letter-spacing: -.018em;
+  color: var(--we-char);
+}
+body.dk[data-page="budaya.html"] #adat .ad-intro h3::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin: 1.25rem 0 1.35rem;
+  background: var(--we-gold);
+}
+body.dk[data-page="budaya.html"] #adat .ad-lead {
+  margin: 0;
+  max-width: 38rem;
+  font: 400 1.03rem/1.85 var(--sans);
+  color: var(--we-text);
+}
+
+/* Daftar ciri khas & karakteristik dengan garis rambut */
+body.dk[data-page="budaya.html"] #adat .ad-traits {
+  margin: 2.25rem 0 0;
+  border-top: 1px solid var(--we-line-strong);
+}
+body.dk[data-page="budaya.html"] #adat .ad-traits > div {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  gap: .35rem 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--we-line);
+  align-items: baseline;
+}
+body.dk[data-page="budaya.html"] #adat .ad-traits dt {
+  font: 600 .72rem/1.45 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--we-gold-ink);
+}
+body.dk[data-page="budaya.html"] #adat .ad-traits dd {
+  margin: 0;
+  font: 400 .95rem/1.7 var(--sans);
+  color: var(--we-text);
+}
+
+/* Label pengantar galeri tradisi */
+body.dk[data-page="budaya.html"] #adat .ad-traditions {
+  margin-top: clamp(3rem, 6vw, 4.75rem);
+}
+body.dk[data-page="budaya.html"] #adat .ad-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 clamp(1.75rem, 3.5vw, 2.75rem);
+  font: 600 .72rem/1.4 var(--sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--we-gold-ink);
+}
+body.dk[data-page="budaya.html"] #adat .ad-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--we-line-strong);
+}
+
+/* Galeri Pepadun: baris editorial berselang-seling (bukan kartu) */
+body.dk[data-page="budaya.html"] #adat .ad-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+body.dk[data-page="budaya.html"] #adat .ad-row + .ad-row {
+  margin-top: clamp(2.5rem, 5vw, 4.25rem);
+  padding-top: clamp(2.5rem, 5vw, 4.25rem);
+  border-top: 1px solid var(--we-line);
+}
+body.dk[data-page="budaya.html"] #adat .ad-row-flip {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+body.dk[data-page="budaya.html"] #adat .ad-note-tag {
+  display: block;
+  margin-bottom: .55rem;
+  font: 600 .7rem/1.4 var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--we-terra);
+}
+body.dk[data-page="budaya.html"] #adat .ad-note h4,
+body.dk[data-page="budaya.html"] #adat .ad-spread-item h4 {
+  margin: 0 0 .85rem;
+  font: 500 clamp(1.75rem, 2.7vw, 2.35rem)/1.08 var(--bx-serif);
+  color: var(--we-char);
+}
+body.dk[data-page="budaya.html"] #adat .ad-note p,
+body.dk[data-page="budaya.html"] #adat .ad-spread-item p {
+  margin: 0;
+  max-width: 34rem;
+  font: 400 .96rem/1.78 var(--sans);
+  color: var(--we-text);
+}
+
+/* Pemisah antar kelompok adat */
+body.dk[data-page="budaya.html"] #adat .ad-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+  padding-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+body.dk[data-page="budaya.html"] #adat .ad-divider::before,
+body.dk[data-page="budaya.html"] #adat .ad-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--we-line-strong);
+}
+body.dk[data-page="budaya.html"] #adat .ad-divider span {
+  font: 500 italic 1.15rem/1 var(--bx-serif);
+  letter-spacing: .04em;
+  color: var(--we-gold-ink);
+  white-space: nowrap;
+}
+
+/* Galeri Saibatin: spread majalah 2 kolom asimetris */
+body.dk[data-page="budaya.html"] #adat .ad-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+body.dk[data-page="budaya.html"] #adat .ad-spread-item figcaption {
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--we-line-strong);
+}
+body.dk[data-page="budaya.html"] #adat .ad-spread-b {
+  margin-top: clamp(0rem, 3vw, 2.5rem);
+}
+
+/* Penutup: akar budaya yang sama */
+body.dk[data-page="budaya.html"] #adat .ad-coda {
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--we-line-strong);
+  max-width: 52rem;
+  font: 500 clamp(1.45rem, 2.4vw, 2rem)/1.4 var(--bx-serif);
+  color: var(--we-char);
+}
+body.dk[data-page="budaya.html"] #adat .ad-coda span {
+  display: block;
+  margin-bottom: .6rem;
+  font: 600 .72rem/1.4 var(--sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--we-gold-ink);
+}
+body.dk[data-page="budaya.html"] #adat .ad-coda b {
+  font-weight: 600;
+  color: var(--we-char);
+}
+
+/* ---------- Responsif Tablet ---------- */
+@media (max-width: 960px) {
+  body.dk[data-page="budaya.html"] #adat .ad-feature,
+  body.dk[data-page="budaya.html"] #adat .ad-feature-reverse {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  body.dk[data-page="budaya.html"] #adat .ad-hero-fig {
+    max-width: 28rem;
+  }
+  body.dk[data-page="budaya.html"] #adat .ad-feature-reverse .ad-hero-fig {
+    order: -1;
+  }
+  body.dk[data-page="budaya.html"] #adat .ad-row,
+  body.dk[data-page="budaya.html"] #adat .ad-row-flip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+  body.dk[data-page="budaya.html"] #adat .ad-row-flip .ad-media {
+    order: -1;
+  }
+  body.dk[data-page="budaya.html"] #adat .ad-spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  body.dk[data-page="budaya.html"] #adat .ad-spread-b {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Responsif Mobile ---------- */
+@media (max-width: 600px) {
+  body.dk[data-page="budaya.html"] #adat .ad-subnav {
+    gap: .5rem 1.5rem;
+    margin-top: -.5rem;
+  }
+  body.dk[data-page="budaya.html"] #adat .ad-subnav a {
+    font-size: 1.15rem;
+  }
+  body.dk[data-page="budaya.html"] #adat .ad-hero-fig {
+    max-width: none;
+  }
+  body.dk[data-page="budaya.html"] #adat .ad-traits > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .2rem;
+    padding: .85rem 0;
+  }
+  body.dk[data-page="budaya.html"] #adat .ad-lead {
+    font-size: .97rem;
+    line-height: 1.75;
+  }
+  body.dk[data-page="budaya.html"] #adat .ad-divider span {
+    font-size: 1rem;
+  }
+  body.dk[data-page="budaya.html"] #adat .ad-saibatin {
+    padding: 2.5rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.dk[data-page="budaya.html"] #adat .ad-subnav a {
+    transition: none;
+  }
+}

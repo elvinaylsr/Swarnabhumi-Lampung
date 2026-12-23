@@ -1089,3 +1089,40 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
   if (document.readyState === "complete") init();
   else addEventListener("load", init);
 })();
+
+/* ===== Budaya — Bagian Adat: fallback ekstensi foto di folder asset/adat/ ===== */
+(function () {
+  var imgs = document.querySelectorAll("#adat img[data-ext-fallback]");
+  if (!imgs.length) return;
+
+  Array.prototype.forEach.call(imgs, function (im) {
+    var list = (im.getAttribute("data-ext-fallback") || "").split(",").map(function (s) {
+      return s.trim().replace(/^\./, "");
+    }).filter(Boolean);
+    var base = (im.getAttribute("src") || "").replace(/\.[^/.?#]+$/, "");
+    var idx = 0;
+
+    function tryNext() {
+      if (idx < list.length) {
+        im.src = base + "." + list[idx++];
+        return;
+      }
+      var box = im.closest(".bx-zoom");
+      if (box) {
+        box.classList.add("is-missing");
+        box.setAttribute("aria-disabled", "true");
+      }
+    }
+
+    im.addEventListener("error", tryNext);
+    if (im.getAttribute("loading") !== "lazy" && im.complete && im.naturalWidth === 0) tryNext();
+  });
+
+  document.addEventListener("click", function (e) {
+    var missing = e.target && e.target.closest && e.target.closest("#adat .bx-zoom.is-missing");
+    if (missing) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+})();

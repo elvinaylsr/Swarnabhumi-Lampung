@@ -6263,3 +6263,13 @@ body.home .nav:not(.scrolled) { background: rgba(30, 27, 25, .38); }
 @media (min-width: 961px) {
   body.dk[data-page="tentang.html"] .ab-intro { box-sizing: border-box; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
 }
+
+/* ===== TENTANG: hero di HP lebih rapat ===== */
+@media (max-width: 600px) {
+  body.dk[data-page="tentang.html"] .ab-intro .ab-hero { padding-block: .75rem 1rem; gap: 1.5rem; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-hero h1 em { display: inline; margin: 0; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-hero-text > p:not(.ab-kicker) { margin-top: .75rem; font-size: .98rem; line-height: 1.65; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-stats { margin-top: 1rem; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-jump { margin-top: 1rem; }
+  body.dk[data-page="tentang.html"] .ab-intro .ab-gallery { padding: .75rem; }
+}

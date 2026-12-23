@@ -6258,3 +6258,8 @@ body.home .nav:not(.scrolled) { background: rgba(30, 27, 25, .38); }
   body.dk[data-page="tentang.html"] .ab-intro .ab-gallery .ab-gal-main { width: 90%; }
   body.dk[data-page="tentang.html"] .ab-intro .ab-gallery .ab-gal-b { width: 75%; margin-top: 1rem; }
 }
+
+/* hero setinggi layar, supaya strip di bawahnya tidak mengintip setengah */
+@media (min-width: 961px) {
+  body.dk[data-page="tentang.html"] .ab-intro { box-sizing: border-box; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+}

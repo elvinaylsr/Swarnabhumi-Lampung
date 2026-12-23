@@ -880,7 +880,7 @@ window.LAMPUNG_GEO={"type":"FeatureCollection","features":[{"type":"Feature","pr
     Object.keys(markers).forEach(function(k){ var e=markers[k].getElement(); if(e) e.classList.toggle("active",k===id); });
     Object.keys(labels).forEach(function(k){ var e=labels[k].getElement(); if(e) e.classList.toggle("is-selected",k===id); });
     Object.keys(layers).forEach(function(k){ layers[k].setStyle(st(layers[k])); });
-    if(id&&layers[id]){ layers[id].bringToFront(); map.flyToBounds(layers[id].getBounds(),{padding:[24,24],maxZoom:11,duration:.8}); }
+    if(id&&layers[id]){ layers[id].bringToFront(); var b=layers[id].getBounds(); map.flyTo(b.getCenter(), Math.max(10, Math.min(11, map.getBoundsZoom(b))), {duration:.8}); }
     else map.flyToBounds(bounds,{duration:.8});
   }
   if(sel) sel.addEventListener("change",sync);

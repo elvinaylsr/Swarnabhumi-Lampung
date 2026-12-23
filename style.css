@@ -6273,3 +6273,7 @@ body.home .nav:not(.scrolled) { background: rgba(30, 27, 25, .38); }
   body.dk[data-page="tentang.html"] .ab-intro .ab-jump { margin-top: 1rem; }
   body.dk[data-page="tentang.html"] .ab-intro .ab-gallery { padding: .75rem; }
 }
+
+/* ===== TENTANG: peta berwarna asli (mirip Google Maps) ===== */
+body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet .leaflet-tile-pane { filter: none; opacity: 1; }
+body.dk[data-page="tentang.html"] #wilayah #lampungLeaflet { background: #AAD3DF; }

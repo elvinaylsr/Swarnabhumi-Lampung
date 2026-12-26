@@ -109,7 +109,7 @@
         <li><a href="#adat" data-target="adat">Adat<small>Pepadun dan Saibatin</small></a></li>
         <li><a href="#bahasa" data-target="bahasa">Bahasa<small>Dialek dan aksara</small></a></li>
         <li><a href="#seni" data-target="seni">Tarian<small>Enam tari tradisional</small></a></li>
-        <li><a href="kuliner/kuliner.html" onclick="event.stopPropagation(); event.stopImmediatePropagation()">Kuliner<small>Seruit, pindang, gulai taboh</small></a></li>
+        <li><a href="#kuliner" data-target="kuliner">Kuliner<small>Makanan dan oleh-oleh</small></a></li>
         <li><a href="#busana" data-target="busana">Tapis dan Siger<small>Kain dan mahkota</small></a></li>
         <li><a href="#rumah" data-target="rumah">Rumah adat<small>Balai adat dan rumah tinggal</small></a></li>
       </ol>
@@ -321,14 +321,22 @@
       <section class="bx-sec" id="kuliner" aria-labelledby="h-kuliner">
         <header>
           <h2 id="h-kuliner">Kuliner khas</h2>
-          <p>Tiga hidangan yang lekat dengan meja makan masyarakat Lampung.</p>
+          <p>Hidangan untuk dinikmati dan buah tangan untuk dibawa pulang.</p>
         </header>
-        <ul class="bx-food">
-          <li class="bx-card"><div class="bx-ph"><img src="asset/budaya/seruit.jpg" alt="Foto Seruit" loading="lazy" width="800" height="600"></div><div class="bx-card-body"><h3>Seruit</h3><em>Hidangan</em><p>Sambal terasi dengan ikan bakar atau goreng, disantap bersama lalapan dan nasi hangat.</p></div></li>
-          <li class="bx-card"><div class="bx-ph"><img src="asset/budaya/pindang.jpg" alt="Foto Pindang" loading="lazy" width="800" height="600"></div><div class="bx-card-body"><h3>Pindang</h3><em>Hidangan</em><p>Ikan berkuah segar dengan rasa asam dan pedas.</p></div></li>
-          <li class="bx-card"><div class="bx-ph"><img src="asset/budaya/gulai taboh.jpg" alt="Foto Gulai Taboh" loading="lazy" width="800" height="600"></div><div class="bx-card-body"><h3>Gulai Taboh</h3><em>Hidangan</em><p>Gulai khas Lampung berkuah santan dengan bumbu rempah yang kaya.</p></div></li>
-        </ul>
-        <p style="margin-top:32px"><a href="kuliner/kuliner.html" style="font-weight:700;text-decoration:underline">Lihat semua kuliner dan oleh-oleh</a></p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px">
+          <a href="kuliner/makanan-khas.html" style="display:block;color:inherit;text-decoration:none">
+            <img src="kuliner/makanan%20khas/seruit.jpg" alt="Seruit" style="display:block;width:100%;aspect-ratio:4/3;border-radius:0;object-fit:cover">
+            <h3 style="margin:18px 0 8px">Makanan Khas Lampung</h3>
+            <p style="margin:0 0 10px">Seruit, gulai taboh, umbu, gabing, geguduh, dan engkak ketan.</p>
+            <strong style="text-decoration:underline">Lihat daftar</strong>
+          </a>
+          <a href="kuliner/oleh-oleh.html" style="display:block;color:inherit;text-decoration:none">
+            <span style="display:block;width:100%;aspect-ratio:4/3;border-radius:0;display:grid;place-items:center;border:1px dashed currentColor">Foto oleh-oleh menyusul</span>
+            <h3 style="margin:18px 0 8px">Oleh-oleh Khas Lampung</h3>
+            <p style="margin:0 0 10px">Keripik pisang, kopi robusta, dan lempok durian.</p>
+            <strong style="text-decoration:underline">Lihat daftar</strong>
+          </a>
+        </div>
       </section>
 
       <!-- 6. TAPIS & SIGER -->

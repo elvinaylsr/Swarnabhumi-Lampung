@@ -37,7 +37,6 @@
   .ak-two { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; margin-bottom:16px; }
   #bahasa h4 { margin:24px 0 8px; }
   .ak-grid { list-style:none; margin:20px 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:12px; }
-  .ak-anak, .ak-kata { grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); }
   .ak-grid li { border:1px solid var(--line); border-radius:var(--r-sm); padding:10px; text-align:center; }
   .ak-grid p { margin:6px 0; font-size:var(--fs-caption); }
   .ak-img { position:relative; display:grid; place-items:center; aspect-ratio:4/3; margin-bottom:8px; border:1px dashed var(--line); border-radius:8px; }
@@ -45,33 +44,31 @@
   .ak-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#fff; border-radius:8px; }
   body.dk[data-page="budaya.html"] #bahasa h3.ak-h, body.dk[data-page="budaya.html"] #bahasa h4, body.dk[data-page="budaya.html"] #bahasa .ak-two p, body.dk[data-page="budaya.html"] #bahasa .ak-two em, body.dk[data-page="budaya.html"] #bahasa > p, body.dk[data-page="budaya.html"] #bahasa p, body.dk[data-page="budaya.html"] #bahasa li b, body.dk[data-page="budaya.html"] #bahasa li p, body.dk[data-page="budaya.html"] #bahasa li em, body.dk[data-page="budaya.html"] #bahasa strong, body.dk[data-page="budaya.html"] #bahasa small, body.dk[data-page="budaya.html"] #bahasa .ad-src, body.dk[data-page="budaya.html"] #bahasa .ad-src a { color:#ECE5DB; }
   body.dk[data-page="budaya.html"] #bahasa .ak-grid li, body.dk[data-page="budaya.html"] #bahasa .ak-img { border-color:#6E665C; }
-  /* Grid aksara */
-  body.dk[data-page="budaya.html"] #bahasa .ak-induk { grid-template-columns:repeat(5,minmax(0,1fr)); max-width:860px; margin-inline:auto; }
-  body.dk[data-page="budaya.html"] #bahasa .ak-induk .ak-img { aspect-ratio:1; }
-  body.dk[data-page="budaya.html"] #bahasa .ak-anak { grid-template-columns:repeat(3,minmax(0,1fr)); }
-  body.dk[data-page="budaya.html"] #bahasa .ak-anak li { display:grid; grid-template-columns:96px minmax(0,1fr); column-gap:12px; align-content:center; align-items:center; text-align:left; }
-  body.dk[data-page="budaya.html"] #bahasa .ak-anak .ak-img { grid-row:span 3; aspect-ratio:1; margin:0; text-align:center; }
-  body.dk[data-page="budaya.html"] #bahasa .ak-anak p { margin:2px 0; }
+  /* Contoh penulisan */
   body.dk[data-page="budaya.html"] #bahasa .ak-img small { text-align:center; padding:4px; }
-  @media (max-width:900px) {
-    body.dk[data-page="budaya.html"] #bahasa .ak-induk { grid-template-columns:repeat(4,minmax(0,1fr)); }
-    body.dk[data-page="budaya.html"] #bahasa .ak-anak { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  }
-  @media (max-width:600px) {
-    body.dk[data-page="budaya.html"] #bahasa .ak-induk { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    body.dk[data-page="budaya.html"] #bahasa .ak-anak { grid-template-columns:minmax(0,1fr); }
-  }
   @media (max-width:600px) { body.dk[data-page="budaya.html"] #bahasa .ak-kata { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   body.dk[data-page="budaya.html"] #bahasa .ak-kata { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  body.dk[data-page="budaya.html"] #bahasa .ak-kata .ak-img { aspect-ratio:3/1; background:#fff; }
+  body.dk[data-page="budaya.html"] #bahasa .ak-kata .ak-img { aspect-ratio:3/1; }
+  /* Tabel aksara: tinggi mengikuti gambar */
+  body.dk[data-page="budaya.html"] #bahasa .ak-tabel { display:block; width:100%; max-width:860px; height:auto; margin:20px auto; padding:0; aspect-ratio:auto; background:#fff; }
+  body.dk[data-page="budaya.html"] #bahasa .ak-tabel img { position:static; display:block; width:100%; height:auto; padding:.75rem; }
+  body.dk[data-page="budaya.html"] #bahasa .ak-lebar { max-width:1040px; }
+  /* Kartu tanpa gambar: tampil ringkas, huruf latin diperbesar */
+  body.dk[data-page="budaya.html"] #bahasa .ak-kata li.ak-kosong { padding:16px; }
   /* Jarak agar judul tidak tertutup navigasi */
   body.dk[data-page="budaya.html"] .bx-sec { scroll-margin-top:188px !important; }
   @media (max-width:900px) { body.dk[data-page="budaya.html"] .bx-sec { scroll-margin-top:164px !important; } }
   @media (max-width:600px) { body.dk[data-page="budaya.html"] .bx-sec { scroll-margin-top:148px !important; } }
 </style>
 <script>
-  function akCoba(img){ var e=['jpg','jpeg','webp'], i=+(img.dataset.i||0);
-    if(i<e.length){ img.dataset.i=i+1; img.src=img.src.replace(/\.[a-z]+$/,'.'+e[i]); } else img.remove(); }
+  function akCoba(img){
+    var e=['jpg','jpeg','png','webp'], i=+(img.dataset.i||0);
+    if(i<e.length){ img.dataset.i=i+1; img.src=img.getAttribute('src').replace(/\.[a-z]+$/,'.'+e[i]); return; }
+    /* gambar tidak ada: sembunyikan bingkainya agar tidak ada kotak kosong */
+    var li=img.closest('li'), bingkai=img.closest('.ak-img, .ak-tabel');
+    if(li) li.classList.add('ak-kosong');
+    if(bingkai) bingkai.remove();
+  }
 </script>
 </head>
 <body class="dk" data-page="budaya.html">
@@ -296,14 +293,18 @@
 
         <h3 class="ak-h">Huruf induk</h3>
         <p>Ada 20 huruf induk (<em>kelabai surat</em>). Setiap huruf mewakili satu suku kata berbunyi <em>a</em>, ditulis dari kiri ke kanan.</p>
-        <button type="button" class="bx-zoom contain" aria-label="Perbesar foto: Aksara Had Lampung">
-            <img src="asset/aksara.jpg" alt="Aksara Had Lampung" loading="lazy">
-          </button>
-        <ul class="ak-grid ak-induk"><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/ka.png" alt="Aksara ka" onerror="akCoba(this)"></span><b>ka</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/ga.png" alt="Aksara ga" onerror="akCoba(this)"></span><b>ga</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/nga.png" alt="Aksara nga" onerror="akCoba(this)"></span><b>nga</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/pa.png" alt="Aksara pa" onerror="akCoba(this)"></span><b>pa</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/ba.png" alt="Aksara ba" onerror="akCoba(this)"></span><b>ba</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/ma.png" alt="Aksara ma" onerror="akCoba(this)"></span><b>ma</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/ta.png" alt="Aksara ta" onerror="akCoba(this)"></span><b>ta</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/da.png" alt="Aksara da" onerror="akCoba(this)"></span><b>da</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/na.png" alt="Aksara na" onerror="akCoba(this)"></span><b>na</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/ca.png" alt="Aksara ca" onerror="akCoba(this)"></span><b>ca</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/ja.png" alt="Aksara ja" onerror="akCoba(this)"></span><b>ja</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/nya.png" alt="Aksara nya" onerror="akCoba(this)"></span><b>nya</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/ya.png" alt="Aksara ya" onerror="akCoba(this)"></span><b>ya</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/a.png" alt="Aksara a" onerror="akCoba(this)"></span><b>a</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/la.png" alt="Aksara la" onerror="akCoba(this)"></span><b>la</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/ra.png" alt="Aksara ra" onerror="akCoba(this)"></span><b>ra</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/sa.png" alt="Aksara sa" onerror="akCoba(this)"></span><b>sa</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/wa.png" alt="Aksara wa" onerror="akCoba(this)"></span><b>wa</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/ha.png" alt="Aksara ha" onerror="akCoba(this)"></span><b>ha</b></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/gha.png" alt="Aksara gha" onerror="akCoba(this)"></span><b>gha</b></li></ul>
+        <button type="button" class="bx-zoom contain ak-tabel" aria-label="Perbesar gambar: Induk aksara Lampung">
+          <img src="asset/aksara.jpg" alt="Tabel 20 induk aksara Lampung: ka, ga, nga, pa, ba, ma, ta, da, na, ca, ja, nya, ya, a, la, ra, sa, wa, ha, gha">
+        </button>
 
         <h3 class="ak-h">Anak huruf</h3>
         <p>Ada 12 anak huruf (<em>benah surat</em>) untuk mengubah, menambah, atau mematikan bunyi huruf induk.</p>
-        <h4>Di atas huruf induk</h4><ul class="ak-grid ak-anak"><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/ulan-i.png" alt="Anak huruf Ulan (i)" onerror="akCoba(this)"></span><b>Ulan (i)</b><p>Mengubah bunyi a menjadi i.</p><em>ka → ki</em></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/ulan-e.png" alt="Anak huruf Ulan (é)" onerror="akCoba(this)"></span><b>Ulan (é)</b><p>Mengubah bunyi a menjadi é.</p><em>ka → ké</em></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/bicek.png" alt="Anak huruf Bicek" onerror="akCoba(this)"></span><b>Bicek</b><p>Mengubah bunyi a menjadi e (pepet).</p><em>ka → ke</em></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/rejunjung.png" alt="Anak huruf Rejunjung" onerror="akCoba(this)"></span><b>Rejunjung</b><p>Menambah bunyi r di akhir.</p><em>ka → kar</em></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/tekelubang.png" alt="Anak huruf Tekelubang" onerror="akCoba(this)"></span><b>Tekelubang</b><p>Menambah bunyi ng di akhir.</p><em>ka → kang</em></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/datas.png" alt="Anak huruf Datas" onerror="akCoba(this)"></span><b>Datas</b><p>Menambah bunyi n di akhir.</p><em>ka → kan</em></li></ul><h4>Di bawah huruf induk</h4><ul class="ak-grid ak-anak"><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/bitan-u.png" alt="Anak huruf Bitan (u)" onerror="akCoba(this)"></span><b>Bitan (u)</b><p>Mengubah bunyi a menjadi u.</p><em>ka → ku</em></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/bitan-o.png" alt="Anak huruf Bitan (o)" onerror="akCoba(this)"></span><b>Bitan (o)</b><p>Mengubah bunyi a menjadi o.</p><em>ka → ko</em></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/tekelungau.png" alt="Anak huruf Tekelungau" onerror="akCoba(this)"></span><b>Tekelungau</b><p>Mengubah bunyi a menjadi au.</p><em>ka → kau</em></li></ul><h4>Di samping kanan huruf induk</h4><ul class="ak-grid ak-anak"><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/tekelingai.png" alt="Anak huruf Tekelingai" onerror="akCoba(this)"></span><b>Tekelingai</b><p>Mengubah bunyi a menjadi ai.</p><em>ka → kai</em></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/keleniah.png" alt="Anak huruf Keleniah" onerror="akCoba(this)"></span><b>Keleniah</b><p>Menambah bunyi h di akhir.</p><em>ka → kah</em></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/nengen.png" alt="Anak huruf Nengen" onerror="akCoba(this)"></span><b>Nengen</b><p>Tanda mati, menghilangkan bunyi a.</p><em>ka → k</em></li></ul>
+        <button type="button" class="bx-zoom contain ak-tabel ak-lebar" aria-label="Perbesar gambar: Daftar anak huruf">
+          <img src="asset/anak_huruf.jpeg" alt="Tabel anak huruf. Di atas huruf: bicek (e), ulan (i), ulan (é), datasan (n), rejunjung (r), tekelubang (ng). Di bawah huruf: bitan (u), bitan (o), tekelungau (au). Di samping huruf: tekelingai (ai), keleniah (h), nengen (tanda mati)">
+        </button>
+        <button type="button" class="bx-zoom contain ak-tabel ak-lebar" aria-label="Perbesar gambar: Perubahan bunyi dengan anak huruf">
+          <img src="asset/bunyi_anak_huruf.jpeg" alt="Contoh huruf pa dengan anak huruf: pi, pé, pe, pan, pang, par, pu, po, pau, pai, pah, dan p">
+        </button>
 
         <h3 class="ak-h">Contoh penulisan</h3>
         <ul class="ak-grid ak-kata"><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/contoh-mata.png" alt="Kata mata dalam aksara Lampung" onerror="akCoba(this)"></span><b>mata</b><p>ma + ta</p></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/contoh-kaca.png" alt="Kata kaca dalam aksara Lampung" onerror="akCoba(this)"></span><b>kaca</b><p>ka + ca</p></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/contoh-buku.png" alt="Kata buku dalam aksara Lampung" onerror="akCoba(this)"></span><b>buku</b><p>ba dengan bitan (u) + ka dengan bitan (u)</p></li><li><span class="ak-img"><small>Gambar belum tersedia</small><img src="asset/aksara/contoh-tapis.png" alt="Kata tapis dalam aksara Lampung" onerror="akCoba(this)"></span><b>tapis</b><p>ta + pa dengan ulan (i) + sa dengan nengen</p></li></ul>

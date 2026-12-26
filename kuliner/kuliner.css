@@ -13,4 +13,5 @@
 .kl-ph{display:grid;place-items:center;aspect-ratio:4/3;background:#E2D8C8;border:1px dashed #9C8B70;color:#5E554C;font-size:.9rem;text-align:center;padding:12px}
 .kl-more{display:inline-block;margin-top:6px;font-weight:700;color:var(--ink)}
 .kl-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;margin-top:32px;align-items:start}
-.kl .kl-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#E2D8C8;margin:0;padding:0;border:0}
+.kl .kl-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;background:#E2D8C8;margin:0;padding:0;border:0}
+.kl .kl-w{width:100%;margin-left:auto!important;margin-right:auto!important}

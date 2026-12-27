@@ -6660,3 +6660,13 @@ body.dk[data-page="budaya.html"] #adat .ad-coda b {
     transition: none;
   }
 }
+
+
+/* ===== Hero beranda tanpa gradasi. Hapus blok ini untuk kembali ===== */
+body.home .siger-hero .siger-visual::after,
+body.home .siger-hero .siger-text::before { display: none; }
+
+@media (min-width: 861px) {
+  /* atur terang foto di sini: 0.65 lebih gelap, 0.85 lebih terang */
+  body.home .siger-hero .siger-visual img { filter: brightness(.72) saturate(1.05); }
+}

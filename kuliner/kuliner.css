@@ -91,3 +91,14 @@
 .mk .ed-f .ed-photo .kl-img{aspect-ratio:4/3}
 .mk .ed-a .ed-photo .kl-img{aspect-ratio:1/1}
 }
+/* Pembuka: lebih naik dan berwarna */
+.kl.mk{padding-top:96px!important;margin-top:0!important}
+.kl.mk>.kl-w{padding-top:0!important;margin-top:0!important}
+.mk .ed-running{border-bottom:2px solid var(--clay)}
+.mk .ed-running span:last-child{color:var(--clay)}
+.mk .ed-open{grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin:20px 0 64px;padding:36px;background:var(--sand)}
+.mk .ed-open h1{font-size:clamp(2.8rem,5vw,4.5rem);margin:16px 0}
+.mk .ed-open .kl-img{aspect-ratio:5/4}
+.mk .ed-open .ed-toc{margin-top:24px;border-top-color:var(--rose)}
+.mk .ed-open .ed-toc a{border-bottom-color:var(--rose)}
+@media(max-width:860px){.kl.mk{padding-top:88px!important}.mk .ed-open{grid-template-columns:1fr;gap:28px;padding:22px 18px;margin-bottom:44px}}

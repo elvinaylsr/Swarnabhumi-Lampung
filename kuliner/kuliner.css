@@ -65,3 +65,6 @@
 .mk .mk-pair article{margin-bottom:56px}
 .mk .mk-pair article:last-child{margin-bottom:0}
 }
+.mk .mk-pair.mk-three{grid-template-columns:repeat(3,1fr);column-gap:28px}
+.mk .mk-three dl div{display:block}
+@media(max-width:860px){.mk .mk-pair.mk-three{grid-template-columns:1fr}}

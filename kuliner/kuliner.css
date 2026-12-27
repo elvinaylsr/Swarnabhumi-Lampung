@@ -75,3 +75,19 @@
 .mk .mk-next a{display:inline-block;padding:12px 0;font-weight:700;color:var(--ink);text-decoration:underline}
 .mk a:focus-visible{outline:3px solid var(--clay);outline-offset:4px}
 @media(max-width:600px){.mk .mk-next{margin:0 -18px;padding:56px 18px}.mk .ed-running{font-size:.85rem}}
+/* Perapian kolom */
+.mk .ed-btn{display:inline-block;margin-top:12px;padding:12px 22px;border:1px solid var(--ink);color:var(--ink);font-weight:700;text-decoration:none}
+.mk .ed-btn:hover{background:var(--ink);color:var(--bg)}
+.mk .ed-back{border-top:1px solid var(--ink);padding-top:24px}
+@media(min-width:861px){
+.mk .ed-open{grid-template-columns:5fr 7fr;align-items:center}
+.mk .ed-pair .ed-c,.mk .ed-pair .ed-d{flex:1 1 0;width:auto;padding:72px 0}
+.mk .ed-pair .ed-c{padding-right:32px}
+.mk .ed-pair .ed-d{padding-left:32px}
+.mk .ed-pair .ed-photo .kl-img{aspect-ratio:4/3}
+.mk .ed-e .ed-photo{grid-column:1/-1}
+.mk .ed-e .ed-photo .kl-img{aspect-ratio:16/9}
+.mk .ed-f .ed-photo{grid-column:6/13}
+.mk .ed-f .ed-photo .kl-img{aspect-ratio:4/3}
+.mk .ed-a .ed-photo .kl-img{aspect-ratio:1/1}
+}

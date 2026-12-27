@@ -16,55 +16,22 @@
 .kl .kl-w{width:100%;margin-left:auto!important;margin-right:auto!important}
 .kl .kl-crumb a{display:inline-block;padding:12px 0;font-weight:700}
 @media(max-width:600px){.kl{padding:104px 18px 64px}.kl .kl-grid{gap:36px;margin-top:28px;padding-top:28px}}
-
 /* Tambahan untuk makanan-khas.html */
 .kl.mk{padding-bottom:0}
 .mk article{min-width:0}
-.mk .mk-lead,.mk .mk-row{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
-.mk .mk-lead{margin-top:48px;padding-top:48px;border-top:1px solid var(--line)}
-.mk .mk-lead h2{font-size:clamp(2.6rem,5vw,3.8rem);margin:0 0 8px}
-.mk .mk-row{grid-template-columns:5fr 7fr;margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
-.mk .mk-row .kl-img{order:2}
-.mk .mk-row h2,.mk .mk-row .mk-text>:first-child{margin-top:0}
-.mk .mk-group{margin:88px 0 0;padding-top:24px;border-top:2px solid var(--ink)}
-.mk .mk-group>h2{font-size:2.2rem;margin:0}
-.mk .mk-pair{display:grid;grid-template-columns:1fr 1fr;gap:56px 40px;margin-top:28px}
-.mk .mk-pair h2{margin:20px 0 6px;font-size:2rem}
-.mk dl{margin:20px 0 0;border-top:1px solid var(--line)}
-.mk dl div{display:grid;grid-template-columns:7.5rem 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .mk dt{font-weight:700;color:var(--ink)}
 .mk dd{margin:0;color:var(--mut);line-height:1.65}
 .mk .mk-next{margin-top:96px;padding:80px 20px 96px;margin-left:-20px;margin-right:-20px;background:linear-gradient(var(--bg),#E2D8C8 55%)}
 .mk .mk-next h2{font-size:clamp(2rem,4vw,2.8rem);margin-top:0}
 .mk .mk-next a{display:inline-block;margin-top:8px;padding:12px 0;font-weight:700;color:var(--ink);text-decoration:underline}
 .mk a:focus-visible{outline:3px solid #7A5C2E;outline-offset:4px}
-@media(max-width:860px){
-.mk .mk-lead,.mk .mk-row,.mk .mk-pair{grid-template-columns:1fr;gap:24px}
-.mk .mk-pair{gap:56px}
-.mk .mk-row .kl-img{order:0}
-.mk .mk-row{margin-top:56px;padding-top:40px}
-}
-@media(max-width:600px){
 .mk .mk-next{margin-left:-18px;margin-right:-18px;padding:64px 18px}
-.mk dl div{grid-template-columns:1fr;gap:2px}
-}
-/* Penyeimbangan tata letak */
-.mk .mk-lead,.mk .mk-row{grid-template-areas:"foto teks" "info info";row-gap:28px;align-items:center}
-.mk .mk-row{grid-template-areas:"teks foto" "info info"}
-.mk .mk-lead>.kl-img,.mk .mk-row>.kl-img{grid-area:foto;order:0}
-.mk .mk-text{grid-area:teks}
-.mk .mk-text h2{margin-top:0}
-.mk .mk-lead>dl,.mk .mk-row>dl{grid-area:info;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:0;padding-top:4px}
-.mk .mk-lead>dl div,.mk .mk-row>dl div{display:block;border:0;padding:12px 0 0}
-.mk .mk-pair{row-gap:0}
-.mk .mk-pair article{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
-.mk .mk-pair p{margin-bottom:0}
-@media(max-width:860px){
-.mk .mk-lead,.mk .mk-row{grid-template-areas:"teks" "foto" "info";row-gap:20px}
-.mk .mk-lead>dl,.mk .mk-row>dl{grid-template-columns:1fr;gap:0}
-.mk .mk-pair article{margin-bottom:56px}
-.mk .mk-pair article:last-child{margin-bottom:0}
-}
-.mk .mk-pair.mk-three{grid-template-columns:repeat(3,1fr);column-gap:28px}
-.mk .mk-three dl div{display:block}
-@media(max-width:860px){.mk .mk-pair.mk-three{grid-template-columns:1fr}}
+.mk .mk-list{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;row-gap:0;margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
+.mk .mk-list article{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start;margin-bottom:64px}
+.mk .mk-list h2{margin:0 0 14px;font-size:2rem}
+.mk .mk-list p{margin-bottom:0}
+.mk dl{margin:20px 0 0;border-top:1px solid var(--line)}
+.mk dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.mk .mk-next{margin-top:32px}
+@media(max-width:900px){.mk .mk-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.mk .mk-list{grid-template-columns:1fr}.mk .mk-next{margin-left:-18px;margin-right:-18px;padding:64px 18px}}

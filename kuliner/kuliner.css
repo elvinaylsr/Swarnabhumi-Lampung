@@ -102,3 +102,11 @@
 .mk .ed-open .ed-toc{margin-top:24px;border-top-color:var(--rose)}
 .mk .ed-open .ed-toc a{border-bottom-color:var(--rose)}
 @media(max-width:860px){.kl.mk{padding-top:88px!important}.mk .ed-open{grid-template-columns:1fr;gap:28px;padding:22px 18px;margin-bottom:44px}}
+/* Perbaikan HP: satu kolom, tidak melebar */
+.mk .ed-running{flex-wrap:wrap}
+.mk h1,.mk h2,.mk p,.mk dd{overflow-wrap:break-word}
+@media(max-width:860px){
+.mk .ed{display:block}
+.mk .ed-open{grid-template-columns:minmax(0,1fr)}
+.mk .ed-open>*{min-width:0}
+}

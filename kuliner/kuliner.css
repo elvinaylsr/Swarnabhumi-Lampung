@@ -35,3 +35,6 @@
 .mk .mk-next{margin-top:32px}
 @media(max-width:900px){.mk .mk-list{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.mk .mk-list{grid-template-columns:1fr}.mk .mk-next{margin-left:-18px;margin-right:-18px;padding:64px 18px}}
+.kl.mk.mk-oleh{padding-bottom:96px}
+.mk .mk-src{font-size:.9rem}
+.mk .mk-src a{color:var(--ink)}

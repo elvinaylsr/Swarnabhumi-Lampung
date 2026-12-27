@@ -38,18 +38,3 @@
 .kl.mk.mk-oleh{padding-bottom:96px}
 .mk .mk-src{font-size:.9rem}
 .mk .mk-src a{color:var(--ink)}
-/* Kepala halaman dan aksen */
-.kl.mk{padding-top:0}
-.mk .mk-hero{margin:0 -20px;padding:136px 20px 0;background:#2A2521;border-bottom:14px solid #7A5C2E;border-image:repeating-linear-gradient(45deg,#7A5C2E 0 6px,#D9A441 6px 8px,#2A2521 8px 12px) 14;border-width:0 0 14px;border-style:solid}
-.mk .mk-hero h1{color:#F4EFE7;margin:8px 0}
-.mk .mk-hero p{color:#DDD3C4;font-size:1.1rem}
-.mk .mk-hero .kl-crumb a{color:#E8C77E}
-.mk .mk-tabs{display:flex;gap:32px;margin-top:28px}
-.mk .mk-tabs a{padding:14px 0;color:#DDD3C4;font-weight:700;text-decoration:none;border-bottom:3px solid transparent}
-.mk .mk-tabs a:hover,.mk .mk-tabs a[aria-current]{color:#F4EFE7;border-bottom-color:#D9A441}
-.mk .mk-hero a:focus-visible{outline-color:#E8C77E}
-.mk .mk-list{margin-top:56px;padding-top:0;border-top:0}
-.mk .mk-list .kl-img{border-radius:120px 120px 4px 4px;border-bottom:4px solid #7A5C2E}
-.mk .mk-list h2{text-align:center}
-.mk dt{color:#7A5C2E}
-@media(max-width:600px){.mk .mk-hero{margin:0 -18px;padding:100px 18px 0}.mk .mk-list .kl-img{border-radius:72px 72px 4px 4px}}

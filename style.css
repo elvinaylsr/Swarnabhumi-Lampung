@@ -6676,21 +6676,3 @@ body.home .siger-hero .siger-text::before { display: none; }
 @media (min-width: 901px) {
   html body .nav .menu { margin: 0 0 0 auto !important; justify-content: flex-end !important; }
 }
-
-
-/* ===== Hero Budaya: foto penuh + charcoal transparan (desktop). Hapus untuk kembali ===== */
-@media (min-width: 901px) and (min-aspect-ratio: 1001/1000) {
-  body.dk[data-page="budaya.html"] .bx-hero::before {
-    top: 0; left: 0; right: 0; width: 100%;
-    background-position: center 25%;
-    -webkit-mask-image: none; mask-image: none;
-  }
-  /* angka terakhir = kepekatan charcoal: .5 lebih tembus, .75 lebih gelap */
-  body.dk[data-page="budaya.html"] .bx-hero::after {
-    z-index: -1;
-    background: rgba(41, 37, 34, .62);
-  }
-  html body.dk[data-page="budaya.html"] .nav:not(.scrolled) {
-    background: rgba(41, 37, 34, .4) !important;
-  }
-}

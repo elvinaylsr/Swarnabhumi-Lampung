@@ -71,6 +71,45 @@
   #siger dt { font-size:.82rem; color:var(--we-text); }
   #siger dd { margin:.2rem 0 0; font-weight:700; color:var(--we-char); }
   @media (max-width:700px) { #siger .sg-grid { grid-template-columns:minmax(0,1fr); gap:3.5rem; } }
+  /* ===== PERAPIAN HALAMAN BUDAYA: hapus blok ini untuk kembali ===== */
+  html body.dk[data-page="budaya.html"] .bx-main > .bx-sec:not(#_) { padding:clamp(2.5rem,5vw,4rem) 0; }
+  html body.dk[data-page="budaya.html"] .bx-sec > header { margin-bottom:2rem; padding-top:0; border-top:0; align-items:end; }
+  html body.dk[data-page="budaya.html"] .bx-sec > header::before { margin-bottom:.75rem; }
+  html body.dk[data-page="budaya.html"] .bx-sec > header h2 { font-size:clamp(2.25rem,4.5vw,3.75rem); line-height:1.05; }
+  html body.dk[data-page="budaya.html"] #adat, html body.dk[data-page="budaya.html"] #seni, html body.dk[data-page="budaya.html"] #busana, html body.dk[data-page="budaya.html"] #rumah { --band:var(--we-ivory) !important; }
+  html body.dk[data-page="budaya.html"] #bahasa, html body.dk[data-page="budaya.html"] #kuliner, html body.dk[data-page="budaya.html"] #siger { --band:var(--we-cream) !important; }
+  html body.dk[data-page="budaya.html"] #bahasa :is(h2,h3,h4,p,li,em,strong,b,small,a), html body.dk[data-page="budaya.html"] #busana :is(h2,h3,p,small) { color:var(--we-char) !important; }
+  html body.dk[data-page="budaya.html"] #bahasa .ak-grid li { border-color:var(--we-line-strong) !important; }
+  html body.dk[data-page="budaya.html"] #busana .tp-btn { background:var(--we-char) !important; color:#ECE5DB !important; border-color:var(--we-char) !important; }
+  html body.dk[data-page="budaya.html"] #adat .ad-traditions, html body.dk[data-page="budaya.html"] #adat .ad-piil { margin-top:2rem; padding-top:1.5rem; }
+  html body.dk[data-page="budaya.html"] #adat .ad-divider { margin:2rem 0; padding:0; }
+  html body.dk[data-page="budaya.html"] #adat .ad-group, html body.dk[data-page="budaya.html"] #adat .ad-saibatin { padding-top:0; padding-bottom:0; margin:0; }
+  html body.dk[data-page="budaya.html"] #adat .ad-spread { gap:2rem; }
+  html body.dk[data-page="budaya.html"] #adat .ad-spread figure { margin:0; padding:0; }
+  html body.dk[data-page="budaya.html"] #adat .ad-hero-fig .bx-zoom { aspect-ratio:4/5 !important; min-height:0; }
+  html body.dk[data-page="budaya.html"] #adat .ad-spread .bx-zoom { aspect-ratio:4/3 !important; min-height:0; }
+  html body.dk[data-page="budaya.html"] #bahasa .ak-h { margin-top:2rem; }
+  html body.dk[data-page="budaya.html"] #bahasa .ak-tabel { max-width:720px !important; }
+  html body.dk[data-page="budaya.html"] .bx-dance, html body.dk[data-page="budaya.html"] .bx-houses { grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem 1.5rem; }
+  html body.dk[data-page="budaya.html"] .bx-dance > li:nth-child(n), html body.dk[data-page="budaya.html"] .bx-houses > li:nth-child(n) { grid-column:auto; display:flex; flex-direction:column; margin:0; padding:0; transform:none; }
+  html body.dk[data-page="budaya.html"] .bx-dance > li:nth-child(n) .bx-ph, html body.dk[data-page="budaya.html"] .bx-houses > li:nth-child(n) .bx-ph { aspect-ratio:4/3 !important; height:auto !important; min-height:0 !important; width:100%; }
+  html body.dk[data-page="budaya.html"] .bx-dance .bx-ph img, html body.dk[data-page="budaya.html"] .bx-houses .bx-ph img { width:100%; height:100%; object-fit:cover; }
+  html body.dk[data-page="budaya.html"] #busana .tp-preview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.5rem; align-items:center; margin:0; padding:0; background:none; border:0; }
+  html body.dk[data-page="budaya.html"] #busana .tp-slot { position:relative; aspect-ratio:4/3 !important; height:auto !important; min-height:0 !important; width:100%; margin:0; overflow:hidden; }
+  html body.dk[data-page="budaya.html"] #busana .tp-slot img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  html body.dk[data-page="budaya.html"] .bx-index ol { grid-template-columns:repeat(7,minmax(0,1fr)); }
+  @media (max-width:900px) {
+  html body.dk[data-page="budaya.html"] .bx-dance, html body.dk[data-page="budaya.html"] .bx-houses { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html body.dk[data-page="budaya.html"] .bx-index ol { display:flex; overflow-x:auto; }
+  html body.dk[data-page="budaya.html"] .bx-index li { flex:0 0 auto; }
+  }
+  @media (max-width:700px) {
+  html body.dk[data-page="budaya.html"] .bx-dance, html body.dk[data-page="budaya.html"] .bx-houses, html body.dk[data-page="budaya.html"] #busana .tp-preview, html body.dk[data-page="budaya.html"] #adat .ad-spread { grid-template-columns:minmax(0,1fr) !important; }
+  html body.dk[data-page="budaya.html"] .bx-sec > header { grid-template-columns:minmax(0,1fr); row-gap:1rem; }
+  }
+  html body.dk[data-page="budaya.html"] #adat .ad-saibatin { background:none; box-shadow:none; }
+  html body.dk[data-page="budaya.html"] #adat .ad-saibatin::before { content:none; }
+  html body.dk[data-page="budaya.html"] #adat .ad-saibatin .bx-zoom { background:var(--we-cream); }
 </style>
 <script>
   function akCoba(img){

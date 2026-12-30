@@ -45,7 +45,7 @@ document.title = t.nama + " — Swarnabhumi Lampung";
 document.getElementById("detail").innerHTML = `<div class="tp-detail"><div>${slot(dir + "utama", t.nama)}
 <div class="tp-extra">${[1,2,3].map(i => slot(dir + "tambahan-" + i, t.nama + ", foto " + i)).join("")}</div></div>
 <div><h1>${t.nama}</h1><p class="tp-lead">${t.ringkas}</p><dl>
-<dt>Deskripsi</dt><dd>Salah satu jenis Tapis Lampung, kain sarung bersulam yang dikelompokkan menurut pemakainya.</dd>
+<dt>Deskripsi</dt><dd>${t.nama} termasuk ragam Tapis Lampung, kain berbentuk sarung yang ditenun dari benang kapas lalu dihias dengan sulaman (cucuk) benang emas atau perak. Motif Tapis umumnya mengambil bentuk alam, flora, dan fauna. Kain ini dikerjakan secara tradisional oleh perempuan Lampung.</dd>
 <dt>Karakteristik motif</dt><dd>${t.motif || kosong}</dd>
 <dt>Makna</dt><dd>${t.makna || kosong}</dd>
 <dt>Fungsi</dt><dd>${t.fungsi}</dd></dl></div></div>

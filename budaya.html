@@ -70,6 +70,8 @@
     if(bingkai) bingkai.remove();
   }
 </script>
+<link rel="stylesheet" href="tapis.css">
+<script src="tapis-data.js"></script>
 </head>
 <body class="dk" data-page="budaya.html">
 <div class="progress" id="scrollProgress"></div>
@@ -110,7 +112,8 @@
         <li><a href="#bahasa" data-target="bahasa">Bahasa<small>Dialek dan aksara</small></a></li>
         <li><a href="#seni" data-target="seni">Tarian<small>Enam tari tradisional</small></a></li>
         <li><a href="#kuliner" data-target="kuliner">Kuliner<small>Makanan dan oleh-oleh</small></a></li>
-        <li><a href="#busana" data-target="busana">Tapis dan Siger<small>Kain dan mahkota</small></a></li>
+        <li><a href="#busana" data-target="busana">Kain Tapis<small>Wastra adat</small></a></li>
+        <li><a href="#siger" data-target="siger">Siger<small>Mahkota adat</small></a></li>
         <li><a href="#rumah" data-target="rumah">Rumah adat<small>Balai adat dan rumah tinggal</small></a></li>
       </ol>
     </nav>
@@ -339,27 +342,30 @@
         </div>
       </section>
 
-      <!-- 6. TAPIS & SIGER -->
+      <!-- 6. KAIN TAPIS -->
       <section class="bx-sec" id="busana" aria-labelledby="h-busana">
         <header>
-          <h2 id="h-busana">Tapis dan Siger</h2>
-          <p>Dua busana adat yang paling dikenal dari Lampung.</p>
+          <h2 id="h-busana">Kain Tapis</h2>
+          <p>Wastra bersulam yang dikenakan dalam upacara adat Lampung.</p>
         </header>
-        <div class="bx-pair">
-          <figure>
-            <button type="button" class="bx-zoom contain" aria-label="Perbesar foto: Kain Tapis Lampung">
-              <img src="asset/tapis.png" alt="Kain Tapis Lampung" loading="lazy">
-            </button>
-            <h3>Kain Tapis</h3>
-            <p>Kain Tapis Lampung memiliki beragam motif, seperti Wajik Bintang, Ketik Silver, Jerat Tajuk, Catur, dan Bintang Catur. Setiap motif memadukan pola geometris dan ornamen bintang dengan sulaman benang emas atau perak pada warna hitam dan merah.</p>
-          </figure>
-          <figure>
-            <button type="button" class="bx-zoom contain" aria-label="Perbesar foto: Siger khas Lampung">
+        <article class="tp-preview">
+          <div class="tp-slot"><span>Slot foto<small>asset/tapis/cover.jpg</small></span><img data-base="asset/tapis/cover" data-i="0" src="asset/tapis/cover.jpg" alt="Kain Tapis Lampung"></div>
+          <div>
+            <h3>Kain Tapis Lampung</h3>
+            <p>Mengenal ragam kain tenun tradisional yang menjadi bagian dari warisan budaya Lampung.</p>
+            <a class="tp-btn" href="tapis.html">Lihat Selengkapnya</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- SIGER -->
+      <section class="bx-sec" id="siger" aria-labelledby="h-siger">
+        <header><h2 id="h-siger">Siger</h2></header>
+        <div class="tp-siger">
+          <button type="button" class="bx-zoom contain" aria-label="Perbesar foto: Siger khas Lampung">
               <img src="asset/siger.png" alt="Siger khas Lampung" loading="lazy">
             </button>
-            <h3>Siger</h3>
-            <p>Mahkota adat berwarna emas dengan lekukan menyerupai tanduk. Siger melambangkan keagungan, kehormatan, dan kemuliaan, serta menjadi bagian penting busana adat pengantin perempuan Lampung.</p>
-          </figure>
+          <p>Mahkota adat berwarna emas dengan lekukan menyerupai tanduk. Siger melambangkan keagungan, kehormatan, dan kemuliaan, serta menjadi bagian penting busana adat pengantin perempuan Lampung.</p>
         </div>
       </section>
 

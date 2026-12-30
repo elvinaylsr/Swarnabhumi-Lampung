@@ -27,7 +27,7 @@
 .mj .mj-intro h2,.mj .mj-title h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:1.5rem}
 .mj .mj-intro h3{font-size:1.5rem;border-top:1px solid var(--line);padding-top:1.2rem;margin:1.6rem 0 .5rem}
 .mj-title{border-top:1px solid #292522;padding-top:3rem;max-width:36rem}
-.mj-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem 4rem;margin-top:2rem}
+.mj-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 4rem;margin-top:2rem}
 .mj-item{border-top:1px solid var(--line);padding-top:1.5rem;align-self:start;scroll-margin-top:7rem}
 .mj-no{display:block;font:italic 500 2rem 'Cormorant Garamond',serif;color:var(--clay);margin-bottom:.4rem}
 .mj .mj-item h2{font-size:2.4rem;margin:0 0 .8rem}
@@ -103,11 +103,11 @@ function foto(t) {
   const img = file ? `<img src="gambar kain tapis/tapis ${file}" alt="${t.nama}" loading="lazy" onerror="this.remove()">` : "";
   return `<div class="mj-ph"><span>Foto ${t.nama}</span>${img}</div>`;
 }
-const POLA = ["mj-wide","","mj-drop","mj-wide flip","","mj-drop","mj-wide","","mj-drop","mj-wide flip"];
+
 document.getElementById("list").innerHTML = TAPIS.map((t, i) => {
   const kunci = Object.keys(MOTIF).find(k => rapikan(t.nama).includes(k));
   const isi = [["Ciri khas motif", t.motif || MOTIF[kunci]], ["Makna", t.makna], ["Fungsi dan penggunaan", t.fungsi]];
-  return `<article class="mj-item ${POLA[i] || ""}" id="${t.slug}"><div>${foto(t)}</div><div><span class="mj-no">${String(i + 1).padStart(2, "0")}</span><h2>${t.nama}</h2><p>${t.ringkas}</p><dl>${isi.filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl></div></article>`;
+  return `<article class="mj-item mj-wide" id="${t.slug}"><div>${foto(t)}</div><div><span class="mj-no">${String(i + 1).padStart(2, "0")}</span><h2>${t.nama}</h2><p>${t.ringkas}</p><dl>${isi.filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl></div></article>`;
 }).join("");
 </script>
 <footer class="foot">

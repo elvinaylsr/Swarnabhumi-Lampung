@@ -40,7 +40,16 @@
 <p class="tp-src">Rujukan: <a href="https://www.inilampung.com/2021/02/mengenal-jenis-jenis-kain-tapis-lampung.html">Inilampung, "Mengenal Jenis-Jenis Kain Tapis Lampung"</a>.</p>
 </div></main>
 <script>
-document.getElementById("grid").innerHTML = TAPIS.map(t => `<li><a href="tapis-detail.html?jenis=${t.slug}">${slot(`gambar kain tapis/${t.slug}`, t.nama)}<h2>${t.nama}</h2><p>${t.ringkas}</p></a></li>`).join("");
+// Pasangkan setiap jenis Tapis dengan fotonya
+const FOTO = ["balak.jpg","cucuk andak.jpg","jung sarat.jpg","laut andak.jpg","laut linau.jpg","limar sekebar.jpg","pucuk rebung.jpg","raja medal.jpg","raja tunggal.jpg","silung.JPG"];
+const rapikan = s => s.toLowerCase().replace(/[^a-z]/g, "");
+function foto(t) {
+  const file = FOTO.find(f => rapikan(t.nama).includes(rapikan(f.slice(0, -4))));
+  return file
+    ? `<div class="tp-slot"><img src="gambar kain tapis/tapis ${file}" alt="${t.nama}"></div>`
+    : slot(`gambar kain tapis/${t.slug}`, t.nama);
+}
+document.getElementById("grid").innerHTML = TAPIS.map(t => `<li><a href="tapis-detail.html?jenis=${t.slug}">${foto(t)}<h2>${t.nama}</h2><p>${t.ringkas}</p></a></li>`).join("");
 </script>
 <footer class="foot">
   <div class="wrap foot-bar">

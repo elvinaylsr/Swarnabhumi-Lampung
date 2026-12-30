@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Kain Tapis — Swarnabhumi Lampung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="asset/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="tapis.css">
+<script src="tapis-data.js"></script>
+</head>
+<body class="dk tp-page" data-page="budaya.html">
+<div class="progress" id="scrollProgress"></div>
+<header class="nav" id="navbar">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand" aria-label="Swarnabhumi Lampung">
+      <img src="asset/logo.png" alt="" class="brand-logo" height="44">
+      <span class="brand-text">Swarnabhumi <em>Lampung</em></span>
+    </a>
+    <button class="burger" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="menu" id="navMenu">
+      <a class="nav-link" href="index.html">Beranda</a>
+      <a class="nav-link" href="tentang.html">Tentang Lampung</a>
+      <a class="nav-link active" href="budaya.html" aria-current="page">Budaya</a>
+      <a class="nav-link" href="potensi.html">Potensi Daerah</a>
+      <a class="nav-link" href="pariwisata.html">Pariwisata</a>
+    </nav>
+  </div>
+</header>
+
+<main><div class="wrap tp-main">
+<a class="tp-back" href="tapis.html">Kembali ke katalog Tapis</a>
+<div id="detail"></div>
+<p class="tp-src">Rujukan: <a href="https://www.inilampung.com/2021/02/mengenal-jenis-jenis-kain-tapis-lampung.html">Inilampung, "Mengenal Jenis-Jenis Kain Tapis Lampung"</a>.</p>
+</div></main>
+<script>
+const n = Math.max(0, TAPIS.findIndex(t => t.slug === new URLSearchParams(location.search).get("jenis")));
+const t = TAPIS[n], dir = `asset/tapis/${t.slug}/`, kosong = "Belum tersedia pada referensi yang digunakan.";
+const link = k => { const x = TAPIS[(n + k + TAPIS.length) % TAPIS.length]; return `<a href="tapis-detail.html?jenis=${x.slug}">${x.nama}</a>`; };
+document.title = t.nama + " — Swarnabhumi Lampung";
+document.getElementById("detail").innerHTML = `<div class="tp-detail"><div>${slot(dir + "utama", t.nama)}
+<div class="tp-extra">${[1,2,3].map(i => slot(dir + "tambahan-" + i, t.nama + ", foto " + i)).join("")}</div></div>
+<div><h1>${t.nama}</h1><p class="tp-lead">${t.ringkas}</p><dl>
+<dt>Deskripsi</dt><dd>Salah satu jenis Tapis Lampung, kain sarung bersulam yang dikelompokkan menurut pemakainya.</dd>
+<dt>Karakteristik motif</dt><dd>${t.motif || kosong}</dd>
+<dt>Makna</dt><dd>${t.makna || kosong}</dd>
+<dt>Fungsi</dt><dd>${t.fungsi}</dd></dl></div></div>
+<nav class="tp-pager">${link(-1)}${link(1)}</nav>`;
+</script>
+<footer class="foot">
+  <div class="wrap foot-bar">
+    <span class="foot-orn" aria-hidden="true"></span>
+    <p class="foot-name">Swarnabhumi <span>Lampung</span></p>
+    <p class="foot-copy">Copyright &copy; 2026 Swarnabhumi Lampung.</p>
+    <p class="foot-desc">Platform digital yang menyajikan informasi seputar Provinsi Lampung, mulai dari profil daerah, adat dan tradisi, hasil bumi, hingga destinasi wisata</p>
+  </div>
+</footer>
+
+<button type="button" class="to-top" id="toTop" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+
+<script src="script.js?v=16"></script>
+</body>
+</html>

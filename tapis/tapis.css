@@ -39,10 +39,10 @@ body.dk .tp-btn:hover{background:#C9B084;color:#292522}
 @media(max-width:700px){.tp-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* Ukuran foto seragam */
-.tp-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem 1.75rem}
-.tp-grid h2{font-size:1.5rem}
-body.tp-page .tp-grid .tp-slot,body.tp-page .tp-detail .tp-slot{width:100%;aspect-ratio:4/5}
+.tp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem 2.5rem}
+.tp-grid h2{font-size:1.75rem}
+body.tp-page .tp-grid .tp-slot{width:100%;aspect-ratio:1}
+body.tp-page .tp-detail .tp-slot{width:100%;aspect-ratio:4/5}
 body.tp-page .tp-slot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;object-position:center}
 body.tp-page .tp-detail>div:first-child{width:100%;max-width:28rem;justify-self:center}
-@media(max-width:900px){.tp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tp-grid{grid-template-columns:minmax(0,1fr)}}

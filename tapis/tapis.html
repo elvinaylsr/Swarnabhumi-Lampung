@@ -10,7 +10,40 @@
 <link rel="icon" href="../asset/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css?v=38">
-<link rel="stylesheet" href="tapis.css?v=3">
+<link rel="stylesheet" href="tapis.css?v=4">
+<style>
+.mj{--clay:#9B5A3C;--line:rgba(41,37,34,.22);--ink:#544D47;max-width:66rem;margin:0 auto;padding-bottom:6rem}
+.mj h1,.mj h2,.mj h3{font-family:'Cormorant Garamond',serif;color:#292522;font-weight:500;line-height:1.08;margin:0;text-align:left}
+.mj p{color:var(--ink);line-height:1.8;margin:0 0 1rem}
+.mj figure{margin:0}.mj figcaption{font-size:.8rem;color:var(--ink);margin-top:.7rem}
+.mj-back{text-decoration:underline;text-underline-offset:4px}
+.mj-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:4rem;align-items:end;padding:2.5rem 0 5rem}
+.mj .mj-hero h1{font-size:clamp(3rem,7vw,5.8rem);line-height:.98;margin-bottom:2rem}
+.mj-hero p{font-size:1.12rem;max-width:30rem}
+.mj-ph{position:relative;aspect-ratio:4/5;background:#E0D7CB;overflow:hidden;display:grid;place-items:center;text-align:center;font-size:.85rem}
+.mj-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mj-intro{display:grid;grid-template-columns:1fr 1.15fr;gap:4rem;border-top:1px solid #292522;padding:4rem 0 5rem}
+.mj-intro .mj-ph{aspect-ratio:3/4}.mj-intro .mj-ph img{transform:scale(2);transform-origin:85% 20%}
+.mj .mj-intro h2,.mj .mj-title h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:1.5rem}
+.mj .mj-intro h3{font-size:1.5rem;border-top:1px solid var(--line);padding-top:1.2rem;margin:1.6rem 0 .5rem}
+.mj-title{border-top:1px solid #292522;padding-top:3rem;max-width:36rem}
+.mj-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem 4rem;margin-top:2rem}
+.mj-item{border-top:1px solid var(--line);padding-top:1.5rem;align-self:start;scroll-margin-top:7rem}
+.mj-no{display:block;font:italic 500 2rem 'Cormorant Garamond',serif;color:var(--clay);margin-bottom:.4rem}
+.mj .mj-item h2{font-size:2.4rem;margin:0 0 .8rem}
+.mj-item .mj-ph{margin-bottom:1.5rem}
+.mj-item dl{margin:1.2rem 0 0}.mj-item dt{font-weight:600;font-size:.9rem;color:var(--clay)}
+.mj-item dd{margin:.2rem 0 1rem;color:var(--ink);line-height:1.7;font-size:.95rem}
+.mj-wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;background:#F6F1E9;border:0;padding:0}
+.mj-wide .mj-ph{margin:0;align-self:start}.mj-wide>div:last-child{align-self:center;padding:2rem 2rem 2rem 0}
+.mj-wide.flip>div:first-child{order:2}.mj-wide.flip>div:last-child{padding:2rem 0 2rem 2rem}
+.mj-drop{margin-top:4rem}
+.mj-end{margin-top:6rem;padding:4rem 0;border-top:1px solid #292522;border-bottom:1px solid var(--line);text-align:center}
+.mj .mj-end h2{font-size:2.8rem;text-align:center;margin-bottom:1.5rem}.mj-end p{max-width:38rem;margin-inline:auto}
+.mj .tp-src a{text-decoration:underline}
+@media(max-width:800px){.mj-hero,.mj-intro{grid-template-columns:1fr;gap:2.5rem}.mj-grid{gap:4rem 1.75rem}.mj-wide{gap:1.75rem}}
+@media(max-width:640px){.mj-grid,.mj-wide{grid-template-columns:1fr}.mj-wide.flip>div:first-child{order:0}.mj-wide>div:last-child,.mj-wide.flip>div:last-child{padding:0 1.25rem 1.5rem}.mj-drop{margin-top:0}}
+</style>
 <script src="tapis-data.js"></script>
 </head>
 <body class="dk tp-page" data-page="budaya.html">
@@ -32,24 +65,27 @@
   </div>
 </header>
 
-<main><div class="wrap tp-main">
-<a class="tp-back" href="../budaya.html#busana">Kembali ke Budaya</a>
-<h1>Kain Tapis Lampung</h1>
-<p class="tp-lead">Kain sarung tenun dari benang kapas, dihias sulaman benang emas atau perak. Berikut sepuluh jenisnya menurut pemakai dan penggunaannya.</p>
-<div class="tp-list" id="list"></div>
-<p class="tp-src">Sumber informasi: <a href="https://www.inilampung.com/2021/02/mengenal-jenis-jenis-kain-tapis-lampung.html">Inilampung, "Mengenal Jenis-Jenis Kain Tapis Lampung"</a>; <a href="https://www.kompas.com/skola/read/2022/10/25/140000869/10-jenis-kain-tapis-khas-lampung">Kompas.com, "10 Jenis Kain Tapis Khas Lampung"</a>; <a href="https://text-id.123dok.com/document/dzxvrl6wy-jenis-dan-motif-kain-tapis.html">123dok, "Jenis dan Motif Kain Tapis"</a>.</p>
-</div></main>
+<main><div class="wrap"><div class="mj">
+<a class="mj-back" href="../budaya.html#busana">Kembali ke Budaya</a>
+<header class="mj-hero"><div><h1>Benang emas di atas tenun Lampung</h1>
+<p>Kain Tapis adalah kain sarung tenun dari benang kapas, dihias sulaman benang emas atau perak. Inilah sepuluh jenisnya menurut pemakai dan penggunaannya.</p></div>
+<figure><div class="mj-ph"><img src="gambar kain tapis/tapis jung sarat.jpg" alt="Tapis Jung Sarat"></div><figcaption>Tapis Jung Sarat</figcaption></figure></header>
+<section class="mj-intro"><figure><div class="mj-ph"><img src="gambar kain tapis/tapis jung sarat.jpg" alt="Detail tenunan Tapis Jung Sarat"></div><figcaption>Detail tepi Tapis Jung Sarat</figcaption></figure>
+<div><h2>Mengenal Kain Tapis</h2>
+<p>Tapis dikenakan perempuan Lampung sebagai penutup tubuh bagian bawah. Kain ini ditenun dari benang kapas, lalu dihias dengan teknik sulam yang disebut cucuk.</p>
+<h3>Asal-usul</h3><p>Dilihat dari motifnya, sejarah tapis diperkirakan sudah ada sejak zaman Hindu sekitar abad ke-12 hingga ke-13, bahkan diyakini sejak zaman prasejarah. Pengaruh Islam setelah abad ke-15 turut memperkaya ragam hiasnya.</p>
+<h3>Karakteristik</h3><p>Motifnya umumnya mengambil bentuk alam, flora, dan fauna, disulam dengan benang emas atau perak. Pengerjaannya dilakukan secara tradisional oleh perempuan Lampung.</p>
+<h3>Nilai budaya</h3><p>Tapis lekat dengan upacara adat. Motifnya pun menyimpan pesan: pucuk rebung, misalnya, dimaknai sebagai hubungan kekeluargaan yang tidak terpisahkan.</p></div></section>
+<div class="mj-title"><h2>Sepuluh ragam Tapis</h2></div>
+<div class="mj-grid" id="list"></div>
+<section class="mj-end"><h2>Merawat yang diwariskan</h2>
+<p>Tapis bukan sekadar kain berhias. Di dalamnya ada keterampilan tangan, tata adat, dan ingatan bersama masyarakat Lampung. Melestarikannya bisa dimulai dari mengenali nama dan kegunaannya, menghargai para pengrajin, serta meneruskan pengetahuan itu kepada generasi berikutnya.</p></section>
+<p class="tp-src">Sumber informasi: <a href="https://www.inilampung.com/2021/02/mengenal-jenis-jenis-kain-tapis-lampung.html">Inilampung, "Mengenal Jenis-Jenis Kain Tapis Lampung"</a>; <a href="https://www.kompas.com/skola/read/2022/10/25/140000869/10-jenis-kain-tapis-khas-lampung">Kompas.com, "10 Jenis Kain Tapis Khas Lampung"</a>; <a href="https://text-id.123dok.com/document/dzxvrl6wy-jenis-dan-motif-kain-tapis.html">123dok, "Jenis dan Motif Kain Tapis"</a>; <a href="https://www.detik.com/sumbagsel/budaya/d-6877348/mengenal-kain-tapis-lampung-fungsi-dan-sejarahnya">detikSumbagsel, "Mengenal Kain Tapis Lampung"</a>; <a href="https://www.indonesiana.id/read/162317/kain-tapis-pesona-wastra-ikon-rupa-lampung">Indonesiana, "Kain Tapis, Pesona Wastra Ikon Rupa Lampung"</a>.</p>
+</div></div></main>
 <script>
 // Pasangkan setiap jenis Tapis dengan fotonya
 const FOTO = ["balak.jpg","cucuk andak.jpg","jung sarat.jpg","laut andak.jpg","laut linau.jpg","limar sekebar.jpg","pucuk rebung.jpg","raja medal.jpg","raja tunggal.jpg","silung.JPG"];
 const rapikan = s => s.toLowerCase().replace(/[^a-z]/g, "");
-function foto(t) {
-  const file = FOTO.find(f => rapikan(t.nama).includes(rapikan(f.slice(0, -4))));
-  return file
-    ? `<div class="tp-slot"><img src="gambar kain tapis/tapis ${file}" alt="${t.nama}"></div>`
-    : slot(`gambar kain tapis/${t.slug}`, t.nama);
-}
-// Motif tambahan, rujukan: Kompas.com dan 123dok
 const MOTIF = {
   balak: "Sasab dengan tajuk pada sasab kecil, pilin, naga, tajuk berayun, serta tempelan kaca dengan benang merah dan hijau.",
   lautandak: "Orang di atas rato (kereta kerajaan) yang ditarik orang, sasab bermotif pucuk rebung, dan tajuk beketik.",
@@ -62,12 +98,17 @@ const MOTIF = {
   cucukandak: "Sasab pucuk rebung, iluk keris, bunga, dan tempelan moci.",
   pucukrebung: "Sasab tegak dengan iluk keris sebagai pembatas bidang warna, pucuk rebung, dan belah ketupat."
 };
-function info(t) {
-  const kunci = Object.keys(MOTIF).find(k => rapikan(t.nama).includes(k));
-  const isi = [["Motif", t.motif || MOTIF[kunci]], ["Makna", t.makna], ["Fungsi", t.fungsi]];
-  return `<dl>${isi.filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl>`;
+function foto(t) {
+  const file = FOTO.find(f => rapikan(t.nama).includes(rapikan(f.slice(0, -4))));
+  const img = file ? `<img src="gambar kain tapis/tapis ${file}" alt="${t.nama}" loading="lazy" onerror="this.remove()">` : "";
+  return `<div class="mj-ph"><span>Foto ${t.nama}</span>${img}</div>`;
 }
-document.getElementById("list").innerHTML = TAPIS.map(t => `<section class="tp-detail" id="${t.slug}"><div>${foto(t)}</div><div><h2>${t.nama}</h2><p class="tp-lead">${t.ringkas}</p>${info(t)}</div></section>`).join("");
+const POLA = ["mj-wide","","mj-drop","mj-wide flip","","mj-drop","mj-wide","","mj-drop","mj-wide flip"];
+document.getElementById("list").innerHTML = TAPIS.map((t, i) => {
+  const kunci = Object.keys(MOTIF).find(k => rapikan(t.nama).includes(k));
+  const isi = [["Ciri khas motif", t.motif || MOTIF[kunci]], ["Makna", t.makna], ["Fungsi dan penggunaan", t.fungsi]];
+  return `<article class="mj-item ${POLA[i] || ""}" id="${t.slug}"><div>${foto(t)}</div><div><span class="mj-no">${String(i + 1).padStart(2, "0")}</span><h2>${t.nama}</h2><p>${t.ringkas}</p><dl>${isi.filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl></div></article>`;
+}).join("");
 </script>
 <footer class="foot">
   <div class="wrap foot-bar">

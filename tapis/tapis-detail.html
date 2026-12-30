@@ -38,12 +38,20 @@
 <p class="tp-src">Rujukan: <a href="https://www.inilampung.com/2021/02/mengenal-jenis-jenis-kain-tapis-lampung.html">Inilampung, "Mengenal Jenis-Jenis Kain Tapis Lampung"</a>.</p>
 </div></main>
 <script>
+// Pasangkan setiap jenis Tapis dengan fotonya
+const FOTO = ["balak.jpg","cucuk andak.jpg","jung sarat.jpg","laut andak.jpg","laut linau.jpg","limar sekebar.jpg","pucuk rebung.jpg","raja medal.jpg","raja tunggal.jpg","silung.JPG"];
+const rapikan = s => s.toLowerCase().replace(/[^a-z]/g, "");
+function foto(t) {
+  const file = FOTO.find(f => rapikan(t.nama).includes(rapikan(f.slice(0, -4))));
+  return file
+    ? `<div class="tp-slot"><img src="gambar kain tapis/tapis ${file}" alt="${t.nama}"></div>`
+    : slot(`gambar kain tapis/${t.slug}`, t.nama);
+}
 const n = Math.max(0, TAPIS.findIndex(t => t.slug === new URLSearchParams(location.search).get("jenis")));
-const t = TAPIS[n], dir = `gambar kain tapis/${t.slug}`, kosong = "Belum tersedia pada referensi yang digunakan.";
+const t = TAPIS[n], kosong = "Belum tersedia pada referensi yang digunakan.";
 const link = k => { const x = TAPIS[(n + k + TAPIS.length) % TAPIS.length]; return `<a href="tapis-detail.html?jenis=${x.slug}">${x.nama}</a>`; };
 document.title = t.nama + " — Swarnabhumi Lampung";
-document.getElementById("detail").innerHTML = `<div class="tp-detail"><div>${slot(dir, t.nama)}
-<div class="tp-extra">${[1,2,3].map(i => slot(dir + "-" + i, t.nama + ", foto " + i)).join("")}</div></div>
+document.getElementById("detail").innerHTML = `<div class="tp-detail"><div>${foto(t)}</div>
 <div><h1>${t.nama}</h1><p class="tp-lead">${t.ringkas}</p><dl>
 <dt>Deskripsi</dt><dd>${t.nama} termasuk ragam Tapis Lampung, kain berbentuk sarung yang ditenun dari benang kapas lalu dihias dengan sulaman (cucuk) benang emas atau perak. Motif Tapis umumnya mengambil bentuk alam, flora, dan fauna. Kain ini dikerjakan secara tradisional oleh perempuan Lampung.</dd>
 <dt>Karakteristik motif</dt><dd>${t.motif || kosong}</dd>

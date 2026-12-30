@@ -37,7 +37,7 @@
 <h1>Kain Tapis Lampung</h1>
 <p class="tp-lead">Kain sarung tenun dari benang kapas, dihias sulaman benang emas atau perak. Berikut sepuluh jenisnya menurut pemakai dan penggunaannya.</p>
 <div class="tp-list" id="list"></div>
-<p class="tp-src">Rujukan: <a href="https://www.inilampung.com/2021/02/mengenal-jenis-jenis-kain-tapis-lampung.html">Inilampung, "Mengenal Jenis-Jenis Kain Tapis Lampung"</a>; <a href="https://www.kompas.com/skola/read/2022/10/25/140000869/10-jenis-kain-tapis-khas-lampung">Kompas.com, "10 Jenis Kain Tapis Khas Lampung"</a>.</p>
+<p class="tp-src">Rujukan: <a href="https://www.inilampung.com/2021/02/mengenal-jenis-jenis-kain-tapis-lampung.html">Inilampung, "Mengenal Jenis-Jenis Kain Tapis Lampung"</a>; <a href="https://www.kompas.com/skola/read/2022/10/25/140000869/10-jenis-kain-tapis-khas-lampung">Kompas.com, "10 Jenis Kain Tapis Khas Lampung"</a>; <a href="https://text-id.123dok.com/document/dzxvrl6wy-jenis-dan-motif-kain-tapis.html">123dok, "Jenis dan Motif Kain Tapis"</a>.</p>
 </div></main>
 <script>
 // Pasangkan setiap jenis Tapis dengan fotonya
@@ -49,8 +49,11 @@ function foto(t) {
     ? `<div class="tp-slot"><img src="gambar kain tapis/tapis ${file}" alt="${t.nama}"></div>`
     : slot(`gambar kain tapis/${t.slug}`, t.nama);
 }
-// Motif tambahan, rujukan: Kompas.com
+// Motif tambahan, rujukan: Kompas.com dan 123dok
 const MOTIF = {
+  balak: "Sasab dengan tajuk pada sasab kecil, pilin, naga, tajuk berayun, serta tempelan kaca dengan benang merah dan hijau.",
+  lautandak: "Orang di atas rato (kereta kerajaan) yang ditarik orang, sasab bermotif pucuk rebung, dan tajuk beketik.",
+  limarsekebar: "Pucuk rebung, bunga limar, dan sasab bertajuk.",
   rajatunggal: "Orang di atas perahu, orang menunggang kuda, pucuk rebung, bintang, dan pilin.",
   rajamedal: "Orang di atas rato yang ditarik orang, ayam nyecak konci, dan pucuk rebung.",
   lautlinau: "Pucuk rebung, belah ketupat, sasab, dan kupu-kupu.",

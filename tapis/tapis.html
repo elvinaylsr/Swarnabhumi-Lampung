@@ -10,7 +10,7 @@
 <link rel="icon" href="../asset/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css?v=38">
-<link rel="stylesheet" href="tapis.css?v=2">
+<link rel="stylesheet" href="tapis.css?v=3">
 <script src="tapis-data.js"></script>
 </head>
 <body class="dk tp-page" data-page="budaya.html">
@@ -37,7 +37,7 @@
 <h1>Kain Tapis Lampung</h1>
 <p class="tp-lead">Kain sarung tenun dari benang kapas, dihias sulaman benang emas atau perak. Berikut sepuluh jenisnya menurut pemakai dan penggunaannya.</p>
 <div class="tp-list" id="list"></div>
-<p class="tp-src">Rujukan: <a href="https://www.inilampung.com/2021/02/mengenal-jenis-jenis-kain-tapis-lampung.html">Inilampung, "Mengenal Jenis-Jenis Kain Tapis Lampung"</a>.</p>
+<p class="tp-src">Rujukan: <a href="https://www.inilampung.com/2021/02/mengenal-jenis-jenis-kain-tapis-lampung.html">Inilampung, "Mengenal Jenis-Jenis Kain Tapis Lampung"</a>; <a href="https://www.kompas.com/skola/read/2022/10/25/140000869/10-jenis-kain-tapis-khas-lampung">Kompas.com, "10 Jenis Kain Tapis Khas Lampung"</a>.</p>
 </div></main>
 <script>
 // Pasangkan setiap jenis Tapis dengan fotonya
@@ -49,7 +49,22 @@ function foto(t) {
     ? `<div class="tp-slot"><img src="gambar kain tapis/tapis ${file}" alt="${t.nama}"></div>`
     : slot(`gambar kain tapis/${t.slug}`, t.nama);
 }
-document.getElementById("list").innerHTML = TAPIS.map(t => `<section class="tp-detail" id="${t.slug}"><div>${foto(t)}</div><div><h2>${t.nama}</h2><p class="tp-lead">${t.ringkas}</p></div></section>`).join("");
+// Motif tambahan, rujukan: Kompas.com
+const MOTIF = {
+  rajatunggal: "Orang di atas perahu, orang menunggang kuda, pucuk rebung, bintang, dan pilin.",
+  rajamedal: "Orang di atas rato yang ditarik orang, ayam nyecak konci, dan pucuk rebung.",
+  lautlinau: "Pucuk rebung, belah ketupat, sasab, dan kupu-kupu.",
+  silung: "Tajuk berayun, pucuk rebung susun, sasab, belah ketupat, dan bunga.",
+  jungsarat: "Pucuk rebung, sasab besar, iluk keris, mata kibau, dan pucuk rebung digayangkan.",
+  cucukandak: "Sasab pucuk rebung, iluk keris, bunga, dan tempelan moci.",
+  pucukrebung: "Sasab tegak dengan iluk keris sebagai pembatas bidang warna, pucuk rebung, dan belah ketupat."
+};
+function info(t) {
+  const kunci = Object.keys(MOTIF).find(k => rapikan(t.nama).includes(k));
+  const isi = [["Motif", t.motif || MOTIF[kunci]], ["Makna", t.makna], ["Fungsi", t.fungsi]];
+  return `<dl>${isi.filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl>`;
+}
+document.getElementById("list").innerHTML = TAPIS.map(t => `<section class="tp-detail" id="${t.slug}"><div>${foto(t)}</div><div><h2>${t.nama}</h2><p class="tp-lead">${t.ringkas}</p>${info(t)}</div></section>`).join("");
 </script>
 <footer class="foot">
   <div class="wrap foot-bar">

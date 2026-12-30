@@ -46,3 +46,8 @@ body.tp-page .tp-detail .tp-slot{width:100%;aspect-ratio:4/5}
 body.tp-page .tp-slot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;object-position:center}
 body.tp-page .tp-detail>div:first-child{width:100%;max-width:28rem;justify-self:center}
 @media(max-width:560px){.tp-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Satu halaman: foto dan deskripsi */
+.tp-list{margin-top:3rem}
+.tp-list .tp-detail{padding:3rem 0;border-top:1px solid rgba(41,37,34,.2)}
+.tp-list h2{font-size:clamp(2.2rem,4vw,3.5rem);margin-bottom:1rem}

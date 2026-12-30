@@ -59,6 +59,18 @@
   body.dk[data-page="budaya.html"] .bx-sec { scroll-margin-top:188px !important; }
   @media (max-width:900px) { body.dk[data-page="budaya.html"] .bx-sec { scroll-margin-top:164px !important; } }
   @media (max-width:600px) { body.dk[data-page="budaya.html"] .bx-sec { scroll-margin-top:148px !important; } }
+  /* SIGER: tata letak majalah, hanya berlaku di #siger */
+  #siger .sg-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,4vw,4rem); }
+  #siger .sg-card { min-width:0; display:flex; flex-direction:column; }
+  #siger figure { margin:0; }
+  body.dk[data-page="budaya.html"] #siger .sg-photo { aspect-ratio:4/3; width:100%; background:#F5F0E8; }
+  body.dk[data-page="budaya.html"] #siger .sg-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:clamp(.75rem,2vw,1.5rem); }
+  body.dk[data-page="budaya.html"] #siger h3 { margin:1.5rem 0 .75rem; font:600 clamp(2rem,3vw,2.75rem)/1.05 var(--bx-serif); color:var(--we-char); }
+  body.dk[data-page="budaya.html"] #siger .sg-card p { margin:0 0 1.5rem; font:400 1rem/1.8 var(--sans); color:var(--we-text); }
+  #siger dl { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:auto 0 0; padding-top:1rem; border-top:1px solid var(--we-line-strong); font-family:var(--sans); }
+  #siger dt { font-size:.82rem; color:var(--we-text); }
+  #siger dd { margin:.2rem 0 0; font-weight:700; color:var(--we-char); }
+  @media (max-width:700px) { #siger .sg-grid { grid-template-columns:minmax(0,1fr); gap:3.5rem; } }
 </style>
 <script>
   function akCoba(img){
@@ -360,12 +372,37 @@
 
       <!-- SIGER -->
       <section class="bx-sec" id="siger" aria-labelledby="h-siger">
-        <header><h2 id="h-siger">Siger</h2></header>
-        <div class="tp-siger">
-          <button type="button" class="bx-zoom contain" aria-label="Perbesar foto: Siger khas Lampung">
-              <img src="asset/siger.png" alt="Siger khas Lampung" loading="lazy">
-            </button>
-          <p>Mahkota adat berwarna emas dengan lekukan menyerupai tanduk. Siger melambangkan keagungan, kehormatan, dan kemuliaan, serta menjadi bagian penting busana adat pengantin perempuan Lampung.</p>
+        <header>
+          <h2 id="h-siger">Siger</h2>
+          <p>Siger adalah mahkota adat perempuan Lampung, dikenakan terutama oleh pengantin. Warna emas dan lekuknya yang menjulang melambangkan keagungan serta kehormatan. Dua kelompok adat memiliki bentuk siger yang berbeda.</p>
+        </header>
+        <div class="sg-grid">
+          <article class="sg-card" aria-labelledby="h-siger-saibatin">
+            <figure>
+              <button type="button" class="bx-zoom sg-photo" aria-label="Perbesar foto: Siger Saibatin">
+                <img src="asset/siger saibatin.jpg" alt="Siger Saibatin dengan tujuh lekuk" loading="lazy" decoding="async">
+              </button>
+            </figure>
+            <h3 id="h-siger-saibatin">Siger Saibatin</h3>
+            <p>Bertepi atas tujuh lekuk runcing. Dalam adat Saibatin, angka tujuh umumnya dikaitkan dengan tujuh tingkatan gelar adat (<em>adok</em>) yang diwariskan menurut garis keturunan.</p>
+            <dl>
+              <div><dt>Jumlah lekuk</dt><dd>Tujuh</dd></div>
+              <div><dt>Wilayah adat</dt><dd>Pesisir Lampung</dd></div>
+            </dl>
+          </article>
+          <article class="sg-card" aria-labelledby="h-siger-pepadun">
+            <figure>
+              <button type="button" class="bx-zoom sg-photo" aria-label="Perbesar foto: Siger Pepadun">
+                <img src="asset/siger pepadun.jpg" alt="Siger Pepadun dengan sembilan lekuk" loading="lazy" decoding="async">
+              </button>
+            </figure>
+            <h3 id="h-siger-pepadun">Siger Pepadun</h3>
+            <p>Bertepi atas sembilan lekuk sehingga tampak lebih rapat dan lebar. Sembilan lekuk ini umumnya dikaitkan dengan sembilan marga Abung Siwo Mego dalam adat Pepadun.</p>
+            <dl>
+              <div><dt>Jumlah lekuk</dt><dd>Sembilan</dd></div>
+              <div><dt>Wilayah adat</dt><dd>Pedalaman Lampung</dd></div>
+            </dl>
+          </article>
         </div>
       </section>
 

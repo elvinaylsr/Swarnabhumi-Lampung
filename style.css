@@ -6676,3 +6676,19 @@ body.home .siger-hero .siger-text::before { display: none; }
 @media (min-width: 901px) {
   html body .nav .menu { margin: 0 0 0 auto !important; justify-content: flex-end !important; }
 }
+
+/* hero: teks menyatu dengan foto */
+@media (min-width: 861px) {
+  body.home .siger-hero .siger-visual img { filter: brightness(.92) saturate(1.04); }
+  body.home .siger-hero .siger-visual::after {
+    content: ""; display: block;
+    background:
+      radial-gradient(ellipse 58% 75% at 14% 48%, rgba(30,26,22,.66) 0%, rgba(30,26,22,.48) 40%, rgba(30,26,22,.18) 72%, transparent 100%),
+      linear-gradient(180deg, transparent 72%, rgba(48,40,32,.45) 88%, #2F2B28 100%);
+  }
+  body.home .siger-hero .siger-text .lead { color: #F7F2E8; text-shadow: 0 1px 3px rgba(20,17,14,.85), 0 0 18px rgba(20,17,14,.6); }
+  body.home .nav:not(.scrolled) {
+    background: linear-gradient(180deg, rgba(30,26,22,.6), rgba(30,26,22,0));
+    -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent;
+  }
+}
